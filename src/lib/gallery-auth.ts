@@ -1,12 +1,14 @@
 /**
- * Private client galleries — shared, framework-free auth logic.
- * Used by netlify/functions/gallery*.mts and covered by unit tests.
+ * Private client galleries — shared, framework-free auth logic (WebCrypto only,
+ * so it runs unchanged in Cloudflare Pages Functions and in Node tests).
+ * Used by functions/api/gallery*.ts and covered by unit tests.
  *
- *  - Passwords are stored only as scrypt hashes ("scrypt$<N>$<salt>$<hash>").
+ *  - Passwords are stored only as keyed hashes: HMAC-SHA256(GALLERY_SECRET, "pw|<gallery>|<password>").
+ *    A leaked KV dump alone cannot be brute-forced without the server-side secret.
+ *    Rotating GALLERY_SECRET invalidates every gallery password and session (re-upload the galleries).
  *  - A successful login returns an HMAC-signed, expiring session token that the
  *    function sets as an HttpOnly cookie scoped to /api/gallery.
  */
-import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 
 export type GalleryItem = {
   type: "image" | "video";
@@ -32,39 +34,73 @@ export type GalleryManifest = {
 export type PublicGallery = Omit<GalleryManifest, "passwordHash">;
 
 export const GALLERY_ID = /^[a-z0-9][a-z0-9-]{2,63}$/;
-const N = 16384;
 
-export function hashPassword(password: string, salt = randomBytes(16).toString("hex")) {
-  const hash = scryptSync(password.normalize("NFKC"), salt, 32, { N, r: 8, p: 1 }).toString("hex");
-  return `scrypt$${N}$${salt}$${hash}`;
+const enc = new TextEncoder();
+
+const toHex = (b: ArrayBuffer | Uint8Array) => Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, "0")).join("");
+
+function toB64u(b: ArrayBuffer | Uint8Array) {
+  let s = "";
+  for (const x of new Uint8Array(b)) s += String.fromCharCode(x);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-export function verifyPassword(password: string, stored: string) {
-  const [alg, n, salt, hash] = stored.split("$");
-  if (alg !== "scrypt" || !salt || !hash) return false;
-  const expected = Buffer.from(hash, "hex");
-  const actual = scryptSync(password.normalize("NFKC"), salt, expected.length, { N: Number(n) || N, r: 8, p: 1 });
-  return expected.length === actual.length && timingSafeEqual(expected, actual);
+function fromB64u(s: string) {
+  const pad = "=".repeat((4 - (s.length % 4)) % 4);
+  const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/") + pad);
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
 }
 
-const b64u = (b: Buffer | string) => Buffer.from(b).toString("base64url");
+async function hmac(secret: string, data: string) {
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(data)));
+}
 
-export function signSession(galleryId: string, secret: string, ttlSeconds = 60 * 60 * 24 * 7, now = Date.now()) {
+/** Constant-time comparison of two byte arrays. */
+function bytesEqual(a: Uint8Array, b: Uint8Array) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
+/** Constant-time string comparison (both sides are hashed first, so lengths never leak). */
+export async function safeEqual(a: string, b: string) {
+  const [x, y] = await Promise.all([crypto.subtle.digest("SHA-256", enc.encode(a)), crypto.subtle.digest("SHA-256", enc.encode(b))]);
+  return bytesEqual(new Uint8Array(x), new Uint8Array(y));
+}
+
+function requireSecret(secret: string) {
   if (!secret || secret.length < 32) throw new Error("GALLERY_SECRET must be at least 32 characters");
-  const payload = b64u(JSON.stringify({ g: galleryId, exp: Math.floor(now / 1000) + ttlSeconds }));
-  const sig = b64u(createHmac("sha256", secret).update(payload).digest());
-  return `${payload}.${sig}`;
 }
 
-export function verifySession(token: string | undefined, galleryId: string, secret: string, now = Date.now()) {
+export async function hashPassword(galleryId: string, password: string, secret: string) {
+  requireSecret(secret);
+  return `hmac$${toHex(await hmac(secret, `pw|${galleryId}|${password.normalize("NFKC")}`))}`;
+}
+
+export async function verifyPassword(galleryId: string, password: string, stored: string, secret: string) {
+  requireSecret(secret);
+  const [alg, hash] = stored.split("$");
+  if (alg !== "hmac" || !hash || !/^[0-9a-f]{64}$/.test(hash)) return false;
+  const actual = await hmac(secret, `pw|${galleryId}|${password.normalize("NFKC")}`);
+  return bytesEqual(actual, Uint8Array.from(hash.match(/../g) ?? [], (h) => parseInt(h, 16)));
+}
+
+export async function signSession(galleryId: string, secret: string, ttlSeconds = 60 * 60 * 24 * 7, now = Date.now()) {
+  requireSecret(secret);
+  const payload = toB64u(enc.encode(JSON.stringify({ g: galleryId, exp: Math.floor(now / 1000) + ttlSeconds })));
+  return `${payload}.${toB64u(await hmac(secret, `session|${payload}`))}`;
+}
+
+export async function verifySession(token: string | undefined, galleryId: string, secret: string, now = Date.now()) {
   if (!token || !secret) return false;
   const [payload, sig] = token.split(".");
   if (!payload || !sig) return false;
-  const expected = createHmac("sha256", secret).update(payload).digest();
-  const given = Buffer.from(sig, "base64url");
-  if (given.length !== expected.length || !timingSafeEqual(given, expected)) return false;
   try {
-    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as { g: string; exp: number };
+    const expected = await hmac(secret, `session|${payload}`);
+    if (!bytesEqual(fromB64u(sig), expected)) return false;
+    const data = JSON.parse(new TextDecoder().decode(fromB64u(payload))) as { g: string; exp: number };
     return data.g === galleryId && data.exp * 1000 > now;
   } catch {
     return false;

@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects. "/" (language detection) and the private gallery pages are Pages Functions, see functions/.
+# Old / likely URLs → real pages (add your own here)
+/cv /cv/idres-alsharif-cv.pdf 301
+/hire /en/hire/ 301

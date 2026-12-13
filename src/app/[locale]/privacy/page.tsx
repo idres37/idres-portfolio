@@ -16,7 +16,7 @@ const body = {
   ar: [
     "يحترم هذا الموقع خصوصيتك. لا نستخدم ملفات تعريف الارتباط (الكوكيز) للتتبع أو الإعلانات.",
     "التحليلات: نستخدم أداة تحليلات تحترم الخصوصية (Plausible أو Umami) تحسب الزيارات بشكل مجهّل دون كوكيز ودون جمع بيانات شخصية.",
-    "نموذج التواصل: عند إرسال النموذج تُخزَّن بياناتك (الاسم، وسيلة التواصل، تفاصيل المشروع) لدى Netlify Forms وتُرسَل إليّ بالبريد الإلكتروني، وتُستخدم فقط للرد على طلبك. يمكنك طلب حذفها في أي وقت.",
+    "نموذج التواصل: عند إرسال النموذج تُخزَّن بياناتك (الاسم، وسيلة التواصل، تفاصيل المشروع) على خوادم Cloudflare وتُرسَل إليّ بالبريد الإلكتروني، وتُستخدم فقط للرد على طلبك. يمكنك طلب حذفها في أي وقت.",
     "واتساب: عند الضغط على زر واتساب تنتقل إلى تطبيق واتساب وتخضع لسياسة خصوصيته.",
     "الفيديوهات: مقاطع يوتيوب تُحمَّل عبر youtube-nocookie.com فقط عند الضغط على التشغيل.",
     "المعارض الخاصة: ملفات العملاء محمية بكلمة مرور ولا تُفهرَس في محركات البحث.",
@@ -25,7 +25,7 @@ const body = {
   en: [
     "This website respects your privacy. We don't use cookies for tracking or advertising.",
     "Analytics: we use privacy-friendly analytics (Plausible or Umami) that count visits anonymously, without cookies or personal data.",
-    "Contact form: when you submit the form, your details (name, contact, project details) are stored by Netlify Forms and emailed to me. They are only used to reply to you. You can ask me to delete them at any time.",
+    "Contact form: when you submit the form, your details (name, contact, project details) are stored on Cloudflare servers and emailed to me. They are only used to reply to you. You can ask me to delete them at any time.",
     "WhatsApp: the WhatsApp button opens WhatsApp, which has its own privacy policy.",
     "Videos: YouTube videos load from youtube-nocookie.com only when you press play.",
     "Private galleries: client files are password-protected and never indexed by search engines.",

@@ -9,6 +9,7 @@
     "build": "next build",
     "postbuild": "node scripts/postbuild.mjs",
     "preview": "node scripts/serve-out.mjs",
+    "dev:functions": "npm run build && npx wrangler pages dev out",
     "images": "node scripts/optimize-images.mjs && node scripts/og-images.mjs",
     "placeholders": "node scripts/generate-placeholders.mjs",
     "lint": "eslint",
@@ -16,14 +17,12 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "cv:pdf": "node scripts/cv-pdf.mjs",
-    "gallery:hash": "node scripts/gallery-hash.mjs",
     "gallery:upload": "node scripts/gallery-upload.mjs"
   },
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
-    "@netlify/blobs": "^11.1.13",
     "marked": "^18.4.1",
     "next": "16.5.1",
     "next-intl": "^4.17.2",
@@ -33,7 +32,6 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@netlify/functions": "^7.0.0",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24.19.5",

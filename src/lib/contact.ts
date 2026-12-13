@@ -35,7 +35,7 @@ export function validateContact(v: ContactValues): ContactErrors {
   return e;
 }
 
-/** application/x-www-form-urlencoded body, as Netlify Forms expects. */
+/** application/x-www-form-urlencoded body, as the /api/contact function expects. */
 export function encodeForm(data: Record<string, string>) {
   return Object.entries(data)
     .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)

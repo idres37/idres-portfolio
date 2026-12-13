@@ -10,8 +10,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 }
 
 /**
- * /[locale]/client/ and /[locale]/client/<gallery-id>/ (Netlify rewrite).
- * The gallery content is fetched from a Netlify Function after password check —
+ * /[locale]/client/ and /[locale]/client/<gallery-id>/ (served by a Pages Function, see functions/[locale]/client).
+ * The gallery content is fetched from a Cloudflare Pages Function after password check —
  * nothing private is in this static page.
  */
 export default async function ClientAreaPage({ params }: { params: Promise<{ locale: Locale }> }) {

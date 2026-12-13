@@ -1,27 +1,29 @@
-import type { Config } from "@netlify/functions";
-import { createHash, timingSafeEqual } from "node:crypto";
+import { safeEqual } from "../../src/lib/gallery-auth";
+import { hit, isThrottled, json, type Ctx } from "../_lib";
 
 /**
- * POST /api/insights { password } → which projects get the most clicks (last 30 days)
+ * POST /api/insights { password } → which projects get the most clicks (last 30 days).
  * Proxies Plausible's Stats API v2 so the API key never reaches the browser.
  * Env: ADMIN_PASSWORD, PLAUSIBLE_API_KEY, NEXT_PUBLIC_PLAUSIBLE_DOMAIN (site id),
  *      optional PLAUSIBLE_API_HOST (self-hosted Plausible).
  */
-const sha = (s: string) => createHash("sha256").update(s).digest();
-
-const insights = async (req: Request) => {
-  const admin = process.env.ADMIN_PASSWORD ?? "";
-  const key = process.env.PLAUSIBLE_API_KEY ?? "";
-  const site = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ?? "";
+export const onRequestPost = async ({ request, env }: Ctx) => {
+  const admin = env.ADMIN_PASSWORD ?? "";
+  const key = env.PLAUSIBLE_API_KEY ?? "";
+  const site = env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ?? "";
   if (!admin || !key || !site) return json({ error: "not_configured" }, 503);
+  if (await isThrottled(env, request, "insights", 10)) return json({ error: "too_many" }, 429);
 
   let password = "";
   try {
-    password = String(((await req.json()) as { password?: string }).password ?? "");
+    password = String(((await request.json()) as { password?: string }).password ?? "");
   } catch {}
-  if (!timingSafeEqual(sha(password), sha(admin))) return json({ error: "unauthorized" }, 401);
+  if (!(await safeEqual(password, admin))) {
+    await hit(env, request, "insights");
+    return json({ error: "unauthorized" }, 401);
+  }
 
-  const host = process.env.PLAUSIBLE_API_HOST || "https://plausible.io";
+  const host = env.PLAUSIBLE_API_HOST || "https://plausible.io";
   const query = async (goal: string, prop: string) => {
     const res = await fetch(`${host}/api/v2/query`, {
       method: "POST",
@@ -47,19 +49,4 @@ const insights = async (req: Request) => {
   } catch (e) {
     return json({ error: "upstream", detail: String(e) }, 502);
   }
-};
-
-function json(data: unknown, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
-  });
-}
-
-export default insights;
-
-export const config: Config = {
-  path: "/api/insights",
-  method: "POST",
-  rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ["ip", "domain"] },
 };

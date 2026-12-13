@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Minimal static server for the `out/` folder that mimics Netlify:
+ * Minimal static server for the `out/` folder that mimics Cloudflare Pages:
  *  - /path/ → /path/index.html
  *  - "/"   → 302 to /ar/ (or /en/ if Accept-Language prefers English)
- *  - POST /__forms.html → 200 (stand-in for Netlify Forms in local tests)
+ *  - POST /api/contact → 200 (stand-in for the contact Pages Function in local tests)
  *  - unknown /ar/* or /en/* → that locale's 404 page
  * Usage: npm run preview  [PORT=3100]
  */
@@ -48,7 +48,7 @@ http
       let body = "";
       req.on("data", (c) => (body += c));
       req.on("end", () => {
-        if (p === "/__forms.html" && body.includes("form-name=")) {
+        if (p === "/api/contact" && body.includes("name=")) {
           res.writeHead(200, { "Content-Type": "text/plain" });
           res.end("ok");
         } else if (p.startsWith("/api/")) {
@@ -83,13 +83,13 @@ http
 
     if (fs.existsSync(file) && fs.statSync(file).isFile()) return send(res, file);
 
-    // mirrors the netlify.toml rewrite for private galleries
+    // mirrors functions/[locale]/client (private gallery pages)
     const gal = p.match(/^\/(ar|en)\/client\/[^/]+\/?$/);
     if (gal) return send(res, path.join(ROOT, gal[1], "client", "index.html"));
-    // gallery API isn't available locally (Netlify Functions) — answer like an unconfigured deploy
+    // the APIs aren't available locally (Pages Functions) — answer like an unconfigured deploy
     if (p.startsWith("/api/")) {
       res.writeHead(503, { "Content-Type": "application/json" });
-      return res.end('{"error":"functions not available in local preview — use `netlify dev`"}');
+      return res.end('{"error":"functions not available in local preview — use `npm run dev:functions`"}');
     }
 
     const locale = p.startsWith("/en") ? "en" : p.startsWith("/ar") ? "ar" : null;

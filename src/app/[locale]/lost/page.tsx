@@ -5,8 +5,8 @@ import type { Locale } from "@/i18n/routing";
 import { lp } from "@/lib/paths";
 
 /**
- * Locale-aware 404. Netlify serves this with status 404 for unknown
- * /ar/* and /en/* URLs (see netlify.toml).
+ * Locale-aware 404. The host serves a copy of this (scripts/postbuild.mjs → out/404.html) with status 404 for unknown
+ * /ar/* and /en/* URLs.
  */
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 

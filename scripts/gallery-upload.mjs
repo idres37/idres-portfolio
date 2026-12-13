@@ -1,18 +1,16 @@
 #!/usr/bin/env node
 /**
- * Upload (or update) a private client gallery to Netlify Blobs.
+ * Upload (or update / delete) a private client gallery on the live site.
  *
  *   npm run gallery:upload -- private-galleries/ahmed-wedding.json
+ *   npm run gallery:upload -- private-galleries/ahmed-wedding.json --delete
  *
- * The JSON file stays on YOUR computer (private-galleries/ is git-ignored).
- * Put a plain "password" in it — this script hashes it (scrypt) and uploads
- * only the hash. Needs NETLIFY_SITE_ID and NETLIFY_AUTH_TOKEN (personal access
- * token from app.netlify.com → User settings → Applications) in your shell or .env.
+ * The JSON file stays on YOUR computer (private-galleries/ is git-ignored). Put a plain "password" in it:
+ * the server hashes it (HMAC with GALLERY_SECRET) and stores only the hash. Needs SITE_URL and
+ * ADMIN_PASSWORD (the same value as on Cloudflare) in your shell or .env.local — see .env.example.
  */
 import fs from "node:fs";
 import path from "node:path";
-import { randomBytes, scryptSync } from "node:crypto";
-import { getStore } from "@netlify/blobs";
 
 // Tiny .env loader (no dependency)
 for (const f of [".env.local", ".env"]) {
@@ -28,9 +26,10 @@ if (!file) {
   console.error("Usage: npm run gallery:upload -- private-galleries/<id>.json   (add --delete to remove)");
   process.exit(1);
 }
-const { NETLIFY_SITE_ID: siteID, NETLIFY_AUTH_TOKEN: token } = process.env;
-if (!siteID || !token) {
-  console.error("Set NETLIFY_SITE_ID and NETLIFY_AUTH_TOKEN (see .env.example).");
+const site = (process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
+const admin = process.env.ADMIN_PASSWORD;
+if (!site || !admin) {
+  console.error("Set SITE_URL and ADMIN_PASSWORD (see .env.example).");
   process.exit(1);
 }
 
@@ -41,32 +40,30 @@ if (!/^[a-z0-9][a-z0-9-]{2,63}$/.test(id)) {
   process.exit(1);
 }
 
-const store = getStore({ name: "galleries", siteID, token });
-
-if (process.argv.includes("--delete")) {
-  await store.delete(id);
-  console.log(`Deleted gallery "${id}".`);
-  process.exit(0);
+const del = process.argv.includes("--delete");
+if (!del) {
+  if (!data.password || String(data.password).length < 8) {
+    console.error('Add a "password" (8+ characters) to the JSON file.');
+    process.exit(1);
+  }
+  if (!Array.isArray(data.items) || data.items.length === 0) {
+    console.error('Add at least one item to "items".');
+    process.exit(1);
+  }
 }
 
-let passwordHash = data.passwordHash;
-if (data.password) {
-  const N = 16384;
-  const salt = randomBytes(16).toString("hex");
-  const hash = scryptSync(String(data.password).normalize("NFKC"), salt, 32, { N, r: 8, p: 1 }).toString("hex");
-  passwordHash = `scrypt$${N}$${salt}$${hash}`;
-}
-if (!passwordHash) {
-  console.error('Add a "password" to the JSON file.');
+const res = await fetch(`${site}/api/admin/gallery`, {
+  method: del ? "DELETE" : "PUT",
+  headers: { Authorization: `Bearer ${admin}`, "Content-Type": "application/json" },
+  body: JSON.stringify(del ? { id } : { ...data, id }),
+});
+const out = await res.json().catch(() => ({}));
+if (!res.ok) {
+  console.error(`Failed (${res.status}): ${out.error || "unknown error"}`);
   process.exit(1);
 }
-if (!Array.isArray(data.items) || data.items.length === 0) {
-  console.error('Add at least one item to "items".');
-  process.exit(1);
+if (del) console.log(`Deleted gallery "${id}".`);
+else {
+  console.log(`✓ Gallery "${id}" uploaded (${out.files} files).`);
+  console.log(`  Link for the client:  ${site}/ar/client/${id}/   (send the password separately)`);
 }
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const { password, ...rest } = data;
-await store.setJSON(id, { ...rest, id, passwordHash });
-console.log(`✓ Gallery "${id}" uploaded (${data.items.length} files).`);
-console.log(`  Link for the client:  https://YOUR-DOMAIN/ar/client/${id}/   (send the password separately)`);

@@ -19,8 +19,8 @@ declare global {
 const empty: ContactValues = { name: "", contact: "", type: "", budget: "", date: "", details: "" };
 
 /**
- * Netlify Forms (AJAX) — detected at deploy time from public/__forms.html.
- * Spam protection: honeypot + Netlify's Akismet filter + optional reCAPTCHA v2
+ * Posts (AJAX) to the /api/contact Pages Function (functions/api/contact.ts), which stores the message
+ * and emails it. Spam protection: honeypot + rate limit + optional reCAPTCHA v2
  * (loaded lazily on first interaction, so it never slows the page).
  */
 export function ContactForm() {
@@ -57,7 +57,7 @@ export function ContactForm() {
     captchaLoading.current = true;
     window.__onRecaptcha = () => {
       if (captchaRef.current && window.grecaptcha)
-        captchaId.current = window.grecaptcha.render(captchaRef.current, { sitekey: RECAPTCHA_KEY, theme: "dark" });
+        captchaId.current = window.grecaptcha.render(captchaRef.current, { sitekey: RECAPTCHA_KEY, theme: "light" });
     };
     const s = document.createElement("script");
     s.src = `https://www.google.com/recaptcha/api.js?onload=__onRecaptcha&render=explicit&hl=${locale}`;
@@ -85,11 +85,10 @@ export function ContactForm() {
 
     setStatus("sending");
     try {
-      const res = await fetch("/__forms.html", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: encodeForm({
-          "form-name": "contact",
           "bot-field": honeypot,
           ...values,
           language: locale,
@@ -142,17 +141,12 @@ export function ContactForm() {
 
   return (
     <form
-      name="contact"
-      method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
       noValidate
       onSubmit={onSubmit}
       onFocus={loadCaptcha}
       className="grid gap-5 sm:grid-cols-2"
       data-testid="contact-form"
     >
-      <input type="hidden" name="form-name" value="contact" />
       <p className="hidden" aria-hidden="true">
         <label>
           Don&apos;t fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />
@@ -214,7 +208,7 @@ export function ContactForm() {
         {err("details")}
       </div>
 
-      {RECAPTCHA_KEY && <div ref={captchaRef} className="sm:col-span-2" data-netlify-recaptcha="true" />}
+      {RECAPTCHA_KEY && <div ref={captchaRef} className="sm:col-span-2" />}
 
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-muted">{t("privacyNote")}</p>

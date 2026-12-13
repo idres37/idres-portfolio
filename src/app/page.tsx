@@ -1,6 +1,6 @@
 /**
- * "/" — Netlify redirects this by browser language before it is ever served
- * (see netlify.toml). This page is the fallback for other hosts / local preview.
+ * "/" — Cloudflare redirects this by browser language before it is ever served
+ * (see functions/index.ts). This page is the fallback for other hosts / local preview.
  */
 export const metadata = { robots: { index: false } };
 

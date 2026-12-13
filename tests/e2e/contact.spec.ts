@@ -17,10 +17,10 @@ test.describe("contact form", () => {
     await expect(page.getByTestId("err-details")).toBeVisible();
   });
 
-  test("submits to Netlify Forms and shows the success state (Arabic)", async ({ page }) => {
+  test("submits to /api/contact and shows the success state (Arabic)", async ({ page }) => {
     let body = "";
     page.on("request", (r) => {
-      if (r.method() === "POST" && r.url().endsWith("/__forms.html")) body = r.postData() ?? "";
+      if (r.method() === "POST" && r.url().endsWith("/api/contact")) body = r.postData() ?? "";
     });
     await page.goto("/ar/contact/");
     await page.locator("#cf-name").fill("أحمد");
@@ -32,7 +32,6 @@ test.describe("contact form", () => {
 
     await expect(page.getByTestId("form-success")).toBeVisible();
     const sent = new URLSearchParams(body);
-    expect(sent.get("form-name")).toBe("contact");
     expect(sent.get("name")).toBe("أحمد");
     expect(sent.get("type")).toBe("reels");
     expect(sent.get("language")).toBe("ar");
@@ -40,7 +39,7 @@ test.describe("contact form", () => {
   });
 
   test("shows an error with a WhatsApp fallback when sending fails", async ({ page }) => {
-    await page.route("**/__forms.html", (route) => route.fulfill({ status: 500, body: "fail" }));
+    await page.route("**/api/contact", (route) => route.fulfill({ status: 500, body: "fail" }));
     await page.goto("/en/contact/");
     await page.locator("#cf-name").fill("Sara");
     await page.locator("#cf-contact").fill("sara@example.com");

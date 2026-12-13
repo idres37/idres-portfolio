@@ -34,7 +34,7 @@ test("digital card offers a vCard and a QR code", async ({ page, request }) => {
 
 test("client gallery asks for a password and never shows private content", async ({ page }) => {
   await page.goto("/en/client/demo-gallery/");
-  // In local preview the Netlify Functions are absent → "not configured" message.
+  // In local preview the Pages Functions are absent → "not configured" message.
   await expect(page.getByText(/not configured/i)).toBeVisible();
 });
 
