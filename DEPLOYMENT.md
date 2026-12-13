@@ -1,7 +1,7 @@
-# Deployment (Cloudflare Pages)
+# Deployment (Cloudflare Workers)
 
-The site is a static export, built into `out/`. Cloudflare Pages serves it, and the small server-side parts
-(contact form, private galleries, insights, dashboard login) run as **Pages Functions** from `functions/`.
+The site is a static export, built into `out/`. Cloudflare serves it, and the small server-side parts
+(contact form, private galleries, insights, dashboard login) run in one Worker (`worker/index.ts`, handlers in `functions/`).
 Everything below fits in Cloudflare's **free** plan: unlimited bandwidth, 500 builds a month, 100,000 function calls a day.
 
 ## Before the first deploy
@@ -28,27 +28,37 @@ npm run test:e2e
 `.gitignore` already keeps out `node_modules`, the build output, generated images, `.env*` files, raw video files and your private gallery files.
 The repository for this site is `idres37/idres-portfolio` (public, so no paid plan is needed anywhere).
 
-## 2. Create the Pages project (connected to GitHub)
+## 2. Deploy (Cloudflare Workers + GitHub Actions)
 
-1. https://dash.cloudflare.com → **Workers & Pages → Create → Pages → Connect to Git** → pick the repository and the `main` branch.
-2. Build settings:
-   - Framework preset: **None**
-   - Build command: `npm run images && npm test && npm run build`
-   - Build output directory: `out`
-   - Environment variables: `NODE_VERSION = 22` and `NEXT_PUBLIC_SITE_URL = https://YOUR-DOMAIN`
-3. **Save and Deploy**. The first build takes about 3–5 minutes because it encodes every image.
-4. `wrangler.toml` in the repo declares the KV storage binding (`DATA`) and the public GitHub app id, so you do not set those by hand.
-   Create the KV namespace once with `npx wrangler kv namespace create idres-portfolio-data` and put its id in `wrangler.toml`.
+The live site is a Cloudflare **Worker with static assets**: `wrangler.toml` points at `out/` (the site), `worker/index.ts` (the server-side routes)
+and the KV namespace `DATA`. Address: https://idres-alsharif.e-alsharife.workers.dev
 
-A project created with "Direct Upload" (`wrangler pages deploy`) can never be connected to Git later, so always create it from Git.
-Every push to `main` (including each "Publish" in the dashboard) rebuilds the site in about 2–4 minutes.
+**Automatic deploys (every push, including dashboard "Publish")** use `.github/workflows/deploy.yml`. One-time setup:
+
+1. Cloudflare dashboard → **My Profile → API Tokens → Create Token** → template **Edit Cloudflare Workers** → account: yours → create, and copy the token.
+2. GitHub → the repository → **Settings → Secrets and variables → Actions → New repository secret**: name `CLOUDFLARE_API_TOKEN`, value = the token.
+3. Push anything (or **Actions → Deploy to Cloudflare → Run workflow**). The first run takes about 5 minutes.
+
+The workflow runs the unit tests before deploying, so a bad value saved from the dashboard stops the deploy and the live site keeps its previous version.
+
+**Manual deploy** from your computer (after `npx wrangler login`):
+
+```powershell
+npm run build
+```
+
+```powershell
+npx wrangler deploy
+```
+
+Create the KV namespace once with `npx wrangler kv namespace create idres-portfolio-data` and put its id in `wrangler.toml`.
 
 ## 3. Variables and secrets
 
 Secrets are set from a terminal, one at a time (the value is asked for, never stored in the repo):
 
 ```powershell
-npx wrangler pages secret put GALLERY_SECRET --project-name idres-alsharif
+npx wrangler secret put GALLERY_SECRET
 ```
 
 | Name | Needed for |
@@ -60,18 +70,17 @@ npx wrangler pages secret put GALLERY_SECRET --project-name idres-alsharif
 | `RECAPTCHA_SECRET` | Optional reCAPTCHA on the contact form |
 | `PLAUSIBLE_API_KEY`, `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | `/insights/` dashboard data |
 
-Build-time values (`NEXT_PUBLIC_*`, see `.env.example`) go in **Settings → Variables and Secrets → Build** in the Cloudflare dashboard.
-After changing one, trigger a new deploy.
+Build-time values (`NEXT_PUBLIC_*`, see `.env.example`) go in `.github/workflows/deploy.yml` (`env:`). After changing one, push to redeploy.
 
 ## 4. Domain and HTTPS
 
-1. **Custom domains → Set up a custom domain**, e.g. `idres-alsharif.com`. If the domain is not on Cloudflare yet, Cloudflare guides you to add it (free) and change the nameservers at your registrar.
+1. Worker → **Settings → Domains & Routes → Add → Custom domain**, e.g. `idres-alsharif.com`. If the domain is not on Cloudflare yet, Cloudflare guides you to add it (free) and change the nameservers at your registrar.
 2. HTTPS is automatic.
 3. Update `NEXT_PUBLIC_SITE_URL`, `base_url` and `site_url` in `public/admin/config.yml`, and the redirect URI of your GitHub OAuth app (`https://YOUR-DOMAIN/api/callback`), then redeploy.
 
 ## 5. Redirects and headers
 
-Redirects live in `public/_redirects` (static) and `functions/` (dynamic); headers live in `public/_headers`.
+Redirects live in `public/_redirects` (static) and `functions/` (dynamic); headers live in `public/_headers`. Unknown URLs get `out/404.html`.
 
 | From | To |
 | --- | --- |
@@ -79,7 +88,7 @@ Redirects live in `public/_redirects` (static) and `functions/` (dynamic); heade
 | `/ar/client/<id>/`, `/en/client/<id>/` | the gallery page (`functions/[locale]/client`) |
 | `/cv` | the CV PDF |
 | `/hire` | `/en/hire/` |
-| unknown URLs | a bilingual 404 page (`out/404.html`, written by `scripts/postbuild.mjs`) |
+| unknown URLs | a bilingual 404 page (`out/404.html`, written by `scripts/postbuild.mjs`), status 404 |
 
 Add your own short links in `public/_redirects` (e.g. `/ig https://instagram.com/idres_alsharif 302`).
 

@@ -1,12 +1,12 @@
 # Decap CMS — GitHub backend (no Netlify Identity / Git Gateway).
-# Every save is a commit to the repo → Cloudflare Pages rebuilds the site automatically.
+# Every save is a commit to the repo → Cloudflare redeploys the site automatically (GitHub Actions).
 # Setup steps: CONTENT_GUIDE.md → "Editing without code (Decap CMS)".
 backend:
   name: github
   repo: idres37/idres-portfolio
   branch: main
-  # GitHub login is handled by the Pages Functions in functions/api/auth.ts + callback.ts (no Netlify needed).
-  base_url: https://idres-alsharif.pages.dev
+  # GitHub login is handled by the Worker routes in functions/api/auth.ts + callback.ts (no Netlify needed).
+  base_url: https://idres-alsharif.e-alsharife.workers.dev
   auth_endpoint: api/auth
   auth_scope: public_repo
   commit_messages:
@@ -24,7 +24,7 @@ local_backend: true
 
 media_folder: public/uploads
 public_folder: /uploads
-site_url: https://idres-alsharif.pages.dev # change when you add a custom domain
+site_url: https://idres-alsharif.e-alsharife.workers.dev # change when you add a custom domain
 logo_url: /icons/icon.svg
 # Dashboard interface language
 locale: ar

@@ -16,7 +16,7 @@ type Status = "available" | "limited" | "booked";
  */
 export const site = {
   /** Production URL, no trailing slash. Overridden by NEXT_PUBLIC_SITE_URL. */
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://idres-alsharif.pages.dev",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://idres-alsharif.e-alsharife.workers.dev",
 
   name: settings.name,
   shortName: "Idres",

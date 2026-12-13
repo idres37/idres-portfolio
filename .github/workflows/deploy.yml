@@ -1,0 +1,36 @@
+# Builds the site and deploys it to Cloudflare (Workers + static assets) on every push to main,
+# including every "Publish" from the /admin/ dashboard (which is a commit).
+# One-time setup: add the repository secret CLOUDFLARE_API_TOKEN (see DEPLOYMENT.md, section 2).
+name: Deploy to Cloudflare
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 3489b4f7f39a9657f63d745f93ec8b6a
+      NEXT_PUBLIC_SITE_URL: https://idres-alsharif.e-alsharife.workers.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Tests run first: an invalid value saved from the dashboard stops the deploy and the live site stays as it was.
+      - run: npm run images && npm test && npm run build
+      - name: Deploy
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npx wrangler deploy
+      - name: Deploy skipped
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::warning::Add the CLOUDFLARE_API_TOKEN repository secret to enable deploys (DEPLOYMENT.md, section 2)."

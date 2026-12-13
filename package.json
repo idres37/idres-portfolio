@@ -9,7 +9,7 @@
     "build": "next build",
     "postbuild": "node scripts/postbuild.mjs",
     "preview": "node scripts/serve-out.mjs",
-    "dev:functions": "npm run build && npx wrangler pages dev out",
+    "dev:functions": "npm run build && npx wrangler dev",
     "images": "node scripts/optimize-images.mjs && node scripts/og-images.mjs",
     "placeholders": "node scripts/generate-placeholders.mjs",
     "lint": "eslint",

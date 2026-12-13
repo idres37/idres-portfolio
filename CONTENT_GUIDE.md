@@ -5,7 +5,7 @@ How to add work, update the site and deliver files to clients. There are two way
 - **In the browser**: `https://YOUR-DOMAIN/admin/` (Decap CMS). It is easiest on a laptop. Setup is at the end of this guide.
 - **In the files**: edit the JSON in `content/` and drop images in `public/uploads/`. Then commit and push.
 
-Either way, every change is a Git commit, and Cloudflare Pages rebuilds the site in about 2–4 minutes.
+Either way, every change is a Git commit, and Cloudflare redeploys the site in about 3–5 minutes.
 
 > Replace the sample content first. Every sample file has `"placeholder": true` and a visible "placeholder" note.
 > Change it to `false` (or delete the sample project) when you add real work.
@@ -146,12 +146,12 @@ Deliver photos and videos to a client on a password-protected page with download
 
 - The files live on external storage, not in the repo or the public site.
 - The gallery list (titles, links) is stored in **Cloudflare KV**, together with a *hash* of the password, never the password itself.
-- The page `/ar/client/<gallery-id>/` asks for the password. A Cloudflare Pages Function checks it and sets a secure 7-day cookie, and only then returns the file list.
+- The page `/ar/client/<gallery-id>/` asks for the password. A Cloudflare Worker route checks it and sets a secure 7-day cookie, and only then returns the file list.
 - Wrong guesses are rate-limited (8 per minute).
 
 **One-time setup**
 
-1. `GALLERY_SECRET` (a random string of 32+ characters) and `ADMIN_PASSWORD` are Cloudflare secrets, set with `npx wrangler pages secret put NAME --project-name idres-alsharif` (see DEPLOYMENT.md, section 3).
+1. `GALLERY_SECRET` (a random string of 32+ characters) and `ADMIN_PASSWORD` are Cloudflare secrets, set with `npx wrangler secret put NAME` (see DEPLOYMENT.md, section 3).
 2. In your local `.env.local` add `SITE_URL` and the same `ADMIN_PASSWORD` (see `.env.example`). The upload script on your computer uses them to talk to your site.
 3. Pick file storage. **Cloudflare R2** (10 GB free, no download fees) or **Bunny Storage** (very cheap) both give direct links. Google Drive / Dropbox links work too, but downloads are less smooth.
 
@@ -202,7 +202,7 @@ You log in with your GitHub account, through a GitHub OAuth app, with two small 
    Create it, then generate a **client secret**.
 3. Put the Client ID in `wrangler.toml` (`GITHUB_CLIENT_ID`), and set the secret from a terminal (it asks for the value):
    ```powershell
-   npx wrangler pages secret put GITHUB_CLIENT_SECRET --project-name idres-alsharif
+   npx wrangler secret put GITHUB_CLIENT_SECRET
    ```
    Also set `base_url` in `public/admin/config.yml` to your site address.
 4. Open `https://YOUR-DOMAIN/admin/` → "Login with GitHub". Only people with write access to the repository can save.

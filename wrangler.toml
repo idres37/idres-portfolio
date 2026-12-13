@@ -1,9 +1,18 @@
-# Cloudflare Pages configuration (the site is a static export in out/, plus Pages Functions in functions/).
+# Cloudflare Workers configuration: the static site in out/ is served by the assets layer, and the
+# small server-side parts (contact form, private galleries, insights, dashboard login) run in worker/index.ts.
 # Secrets (GALLERY_SECRET, ADMIN_PASSWORD, GITHUB_CLIENT_SECRET, RESEND_API_KEY, ...) are NOT stored here:
-# set them with `npx wrangler pages secret put NAME --project-name idres-alsharif`. See DEPLOYMENT.md.
+# set them with `npx wrangler secret put NAME`. See DEPLOYMENT.md.
 name = "idres-alsharif"
-pages_build_output_dir = "out"
+main = "worker/index.ts"
 compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./out"
+binding = "ASSETS"
+# Unknown URLs get out/404.html (bilingual) with status 404.
+not_found_handling = "404-page"
+# Only these paths wake the Worker; everything else is a free static-file hit.
+run_worker_first = ["/", "/api/*", "/ar/client/*", "/en/client/*"]
 
 # One KV namespace for private galleries, gallery comments, contact-form backups and rate limits.
 [[kv_namespaces]]

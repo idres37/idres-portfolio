@@ -10,7 +10,7 @@ The site is built to turn visitors into **WhatsApp messages, booking requests an
 | Guide | For |
 | --- | --- |
 | [CONTENT_GUIDE.md](CONTENT_GUIDE.md) | Adding projects, photos, reels and journal posts, editing without code (Decap CMS), private client galleries |
-| [DEPLOYMENT.md](DEPLOYMENT.md) | Cloudflare Pages setup, domain, contact form, secrets, post-deploy checklist, Google Business Profile |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Cloudflare Workers setup, domain, contact form, secrets, post-deploy checklist, Google Business Profile |
 | [.env.example](.env.example) | Every optional setting and secret |
 
 ---
@@ -23,8 +23,8 @@ The site is built to turn visitors into **WhatsApp messages, booking requests an
 | **Tailwind CSS v4** | Design tokens live in one place (`src/app/globals.css`). |
 | **next-intl** | Arabic and English routes (`/ar/…`, `/en/…`), `dir="rtl"`/`ltr`, translated UI strings, hreflang. |
 | **JSON content + zod** | Content is plain files in `content/`. It is validated at build time, so a typo fails the build instead of breaking a page. |
-| **Decap CMS (GitHub backend)** | Edit content in the browser at `/admin/`. Every save is a commit. Login runs through two small Pages Functions (`functions/api/auth.ts`, `callback.ts`). It does not use Netlify Identity or Git Gateway. |
-| **Cloudflare Pages** | Static hosting plus **Pages Functions** (`functions/`: contact form, private galleries, insights, dashboard login) and one **KV** namespace (gallery data, comments, form backups). The free tier is enough. |
+| **Decap CMS (GitHub backend)** | Edit content in the browser at `/admin/`. Every save is a commit. Login runs through two small Worker routes (`functions/api/auth.ts`, `callback.ts`). It does not use Netlify Identity or Git Gateway. |
+| **Cloudflare Workers** | Static hosting plus one Worker (`worker/index.ts`, handlers in `functions/`: contact form, private galleries, insights, dashboard login) and one **KV** namespace (gallery data, comments, form backups). The free tier is enough. |
 | **sharp** build pipeline | Every image becomes AVIF/WebP/JPG at up to 4 widths, with a blur placeholder. Open Graph images are generated for each project. |
 | **No animation library** | Fades, slide-ups, image zoom and page transitions are CSS plus one IntersectionObserver, and they respect `prefers-reduced-motion`. Framer Motion was skipped on purpose to keep JavaScript small for phones on slow networks. |
 
@@ -42,7 +42,7 @@ npm run build
 npm run preview
 ```
 
-`build` optimises the images, generates the OG images and exports the site to `./out`. `preview` serves `./out` like Cloudflare Pages on http://localhost:3100.
+`build` optimises the images, generates the OG images and exports the site to `./out`. `preview` serves `./out` like Cloudflare on http://localhost:3100.
 
 | Script | What it does |
 | --- | --- |
@@ -77,8 +77,9 @@ src/messages/ar.json en.json ← UI text
 src/app/[locale]/…       ← pages
 src/components/          ← server components (client/ = interactive ones)
 src/lib/                 ← content loading, SEO/schema.org, WhatsApp, quote maths, gallery auth
-functions/                ← Cloudflare Pages Functions: contact, galleries, insights, CMS login
-wrangler.toml            ← Pages project settings (KV binding)
+worker/ + functions/       ← Cloudflare Worker: contact, galleries, insights, CMS login
+wrangler.toml            ← Worker settings (assets, KV binding)
+.github/workflows/       ← automatic deploy on every push
 public/_headers, _redirects ← security headers, caching, redirects
 private-galleries/       ← your local gallery definitions (git-ignored)
 tests/unit tests/e2e     ← Vitest + Playwright

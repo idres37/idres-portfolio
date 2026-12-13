@@ -1,5 +1,5 @@
-# Cloudflare Pages headers (replaces the [[headers]] blocks of the old netlify.toml).
-# Note: these apply to static files only; Pages Functions set their own headers.
+# Cloudflare static-asset headers (replaces the [[headers]] blocks of the old netlify.toml).
+# Note: these apply to static files only; Worker routes set their own headers.
 
 /*
   X-Frame-Options: DENY
