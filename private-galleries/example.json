@@ -1,0 +1,25 @@
+{
+  "id": "example-client-2027",
+  "title": "Saffron Kitchen — Ramadan shoot",
+  "client": "Saffron Kitchen",
+  "password": "change-me-to-a-long-random-password",
+  "expires": "2027-03-31",
+  "message": "Thank you! Here are your edited photos and reels. Leave revision notes below.",
+  "zip": "https://files.example.com/galleries/example-client-2027/all-files.zip",
+  "items": [
+    {
+      "type": "image",
+      "name": "IMG_0001.jpg",
+      "thumb": "https://files.example.com/galleries/example-client-2027/thumbs/IMG_0001.jpg",
+      "full": "https://files.example.com/galleries/example-client-2027/IMG_0001.jpg",
+      "download": "https://files.example.com/galleries/example-client-2027/IMG_0001.jpg"
+    },
+    {
+      "type": "video",
+      "name": "reel-01.mp4",
+      "thumb": "https://files.example.com/galleries/example-client-2027/thumbs/reel-01.jpg",
+      "full": "https://files.example.com/galleries/example-client-2027/reel-01.mp4",
+      "download": "https://files.example.com/galleries/example-client-2027/reel-01.mp4"
+    }
+  ]
+}

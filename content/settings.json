@@ -1,0 +1,47 @@
+{
+  "name": {
+    "ar": "إدريس الشريف",
+    "en": "Idres Alsharif"
+  },
+  "availability": {
+    "status": "available",
+    "from": {
+      "ar": "يناير 2027",
+      "en": "January 2027"
+    },
+    "bookingFor": {
+      "ar": "يناير – فبراير 2027",
+      "en": "January – February 2027"
+    }
+  },
+  "contact": {
+    "whatsapp": "218910000000",
+    "phoneDisplay": "+218 91 000 0000",
+    "email": "hello@idres-alsharif.example.com"
+  },
+  "social": {
+    "instagram": "https://instagram.com/idres.placeholder",
+    "instagramHandle": "@idres.placeholder",
+    "linkedin": "https://www.linkedin.com/in/idres-placeholder",
+    "behance": "https://www.behance.net/idres-placeholder",
+    "youtube": "https://www.youtube.com/@idres-placeholder"
+  },
+  "location": {
+    "primary": {
+      "ar": "بنغازي، ليبيا",
+      "en": "Benghazi, Libya"
+    },
+    "secondary": {
+      "ar": "البيضاء، ليبيا",
+      "en": "Al-Bayda, Libya"
+    }
+  },
+  "showreelYoutubeId": "",
+  "introVideoYoutubeId": "",
+  "stats": {
+    "projects": 120,
+    "clients": 45,
+    "views": 3500000,
+    "years": 4
+  }
+}

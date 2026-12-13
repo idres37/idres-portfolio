@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* ───────── Design tokens (light, monochrome) ───────── */
+@theme {
+  --color-bg: #f4f4f5;
+  --color-surface: #ffffff;
+  --color-surface-2: #e7e7ea;
+  --color-line: rgb(20 20 22 / 0.09);
+  --color-fg: #141416;
+  --color-muted: #5f5f66;
+  /* second line of display headings (large text, ≥ 3:1 on the hero card) */
+  --color-soft: #808088;
+  --color-accent: #141416;
+  --color-accent-strong: #34343a;
+  --color-on-accent: #ffffff;
+  --color-danger: #b42318;
+  --color-success: #15803d;
+
+  --font-sans: var(--font-stack);
+  --font-display: var(--font-display-stack);
+  --radius-card: 1.25rem;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light;
+  --font-stack: var(--font-latin), var(--font-arabic), system-ui, sans-serif;
+  --font-display-stack: var(--font-serif-latin), var(--font-serif-arabic), Georgia, serif;
+}
+:root[lang="ar"] {
+  --font-stack: var(--font-arabic), var(--font-latin), system-ui, sans-serif;
+  --font-display-stack: var(--font-serif-arabic), var(--font-serif-latin), serif;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+}
+body {
+  font-family: var(--font-stack);
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+:root[lang="ar"] body {
+  line-height: 1.85;
+}
+
+/* Max two weights site-wide: 400 + 600 */
+h1, h2, h3, h4, strong, b, th { font-weight: 600; }
+
+::selection { background: var(--color-accent); color: var(--color-on-accent); }
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ───────── Reusable bits ───────── */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold
+    transition-[background-color,color,border-color,transform] duration-200
+    active:scale-[0.98] min-h-12 select-none disabled:opacity-60;
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .section { @apply py-20 sm:py-28; }
+  .eyebrow { @apply text-xs tracking-[0.2em] uppercase text-muted; }
+  :root[lang="ar"] .eyebrow { @apply tracking-normal text-sm normal-case; }
+  .h-display { @apply font-display text-4xl leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl text-balance; }
+  .h-section { @apply font-display text-3xl sm:text-4xl leading-tight tracking-tight text-balance; }
+  :root[lang="ar"] .h-display, :root[lang="ar"] .h-section { @apply tracking-normal leading-[1.35]; }
+  .divider { @apply border-t border-line; }
+  .prose-site { @apply text-muted leading-relaxed; }
+  .prose-site h2 { @apply text-fg text-xl mt-8 mb-3; }
+  .prose-site p { @apply mb-4; }
+  .prose-site ul { @apply list-disc ps-5 mb-4; }
+
+  .btn-primary { @apply btn bg-accent text-on-accent hover:bg-accent-strong; }
+  .btn-ghost { @apply btn border border-line bg-surface text-fg hover:border-fg/40; }
+  .link-accent { @apply text-accent underline-offset-4 hover:underline; }
+
+  .card { @apply rounded-(--radius-card) bg-surface border border-line; }
+  /* Glass panel (hero "available" card) */
+  .glass { @apply rounded-2xl border border-white/15 bg-fg/55 text-white backdrop-blur-xl; }
+
+  .field {
+    @apply w-full rounded-xl bg-surface border border-line px-4 py-3 text-fg placeholder:text-muted/60
+      transition-colors focus:border-accent focus:outline-none min-h-12;
+  }
+  .label { @apply block text-sm mb-2 text-fg; }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line px-4 py-2 text-sm text-muted
+      transition-colors hover:text-fg hover:border-fg/30 min-h-10;
+  }
+  .chip[aria-pressed="true"], .chip[aria-current="page"] { @apply bg-fg text-bg border-fg; }
+}
+
+/* Image zoom on hover */
+.zoom-media img, .zoom-media video { transition: transform 700ms var(--ease-out-soft); }
+.zoom-media:hover img, .zoom-media:focus-within img,
+.zoom-media:hover video { transform: scale(1.04); }
+
+/* ───────── Motion: subtle, opt-out friendly ───────── */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 700ms var(--ease-out-soft), transform 700ms var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.page-transition { animation: page-in 260ms var(--ease-out-soft) both; }
+
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.pulse-dot { animation: pulse-dot 2.4s ease-in-out infinite; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 40s linear infinite; }
+:root[dir="rtl"] .marquee-track { animation-name: marquee-rtl; }
+@keyframes marquee-rtl { from { transform: translateX(0); } to { transform: translateX(50%); } }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+  .zoom-media:hover img { transform: none; }
+}
+
+/* Native dialog */
+dialog::backdrop { background: rgb(10 10 12 / 0.82); backdrop-filter: blur(4px); }
+dialog[open] { animation: page-in 220ms var(--ease-out-soft) both; }
+
+/* Hide scrollbar on horizontal rails */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ───────── Print (portfolio PDF + CV) ───────── */
+.print-only { display: none; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .no-print, [data-site-header], [data-site-footer], [data-wa-float] { display: none !important; }
+  .print-only { display: block !important; }
+  .print-page { break-after: page; }
+  .print-avoid { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+  .text-muted { color: #555 !important; }
+  .border-line { border-color: #ddd !important; }
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+}

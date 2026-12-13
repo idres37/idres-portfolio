@@ -1,0 +1,25 @@
+{
+  "gear": [
+    { "name": "Sony A7 IV", "type": { "ar": "كاميرا رئيسية", "en": "Main camera" }, "image": "/uploads/gear/sony-a7iv.jpg",
+      "why": { "ar": "حساس 33 ميغابكسل وتصوير 4K 10-bit بـ S-Log3 — صورة وفيديو بنفس الجسم.", "en": "33MP sensor and 4K 10-bit S-Log3 — stills and video in one body." },
+      "specs": [ { "label": { "ar": "الحساس", "en": "Sensor" }, "value": "33MP full-frame BSI" }, { "label": { "ar": "الفيديو", "en": "Video" }, "value": "4K 60p 10-bit 4:2:2, S-Log3" }, { "label": { "ar": "التثبيت", "en": "Stabilisation" }, "value": "5-axis IBIS" } ] },
+    { "name": "Sigma 24-70mm f/2.8 DG DN II Art", "type": { "ar": "عدسة", "en": "Lens" }, "image": "/uploads/gear/sigma-24-70.jpg",
+      "why": { "ar": "عدسة واحدة تغطي 80% من العمل: مقابلات، منتجات، فعاليات.", "en": "One lens for 80% of the work: interviews, products, events." },
+      "specs": [ { "label": { "ar": "البعد البؤري", "en": "Focal length" }, "value": "24–70mm" }, { "label": { "ar": "الفتحة", "en": "Aperture" }, "value": "f/2.8 constant" } ] },
+    { "name": "Nanlite PavoTube II 15C", "type": { "ar": "إضاءة RGB", "en": "RGB light" }, "image": "/uploads/gear/pavotube.jpg",
+      "why": { "ar": "أنبوب RGB خفيف لإضاءة الخلفيات وألوان الريلز.", "en": "A light RGB tube for backgrounds and reel colour accents." },
+      "specs": [ { "label": { "ar": "الطول", "en": "Length" }, "value": "2 ft" }, { "label": { "ar": "الألوان", "en": "Colour" }, "value": "RGBWW, 2700–12000K" } ] },
+    { "name": "Nanlite FC-120", "type": { "ar": "إضاءة رئيسية", "en": "Key light" }, "image": "/uploads/gear/fc-120.jpg",
+      "why": { "ar": "إضاءة رئيسية قوية للمقابلات وتصوير المنتجات.", "en": "A strong key light for interviews and product shoots." },
+      "specs": [ { "label": { "ar": "القدرة", "en": "Power" }, "value": "120W" }, { "label": { "ar": "حرارة اللون", "en": "Colour temp." }, "value": "Bi-colour 2700–6500K" } ] },
+    { "name": "Godox V1", "type": { "ar": "فلاش", "en": "Flash" }, "image": "/uploads/gear/godox-v1.jpg",
+      "why": { "ar": "رأس دائري يعطي ضوءاً طبيعياً في الأعراس والفعاليات.", "en": "A round head that gives natural-looking light at weddings and events." },
+      "specs": [ { "label": { "ar": "الرأس", "en": "Head" }, "value": "Round, 76Ws" }, { "label": { "ar": "اللاسلكي", "en": "Wireless" }, "value": "Godox X 2.4GHz" } ] },
+    { "name": "RØDE Wireless GO II", "type": { "ar": "صوت", "en": "Audio" }, "image": "/uploads/gear/rode-go2.jpg",
+      "why": { "ar": "ميكروفونان لاسلكيان لمقابلات بصوت نظيف.", "en": "Two wireless mics for clean interview audio." },
+      "specs": [ { "label": { "ar": "القنوات", "en": "Channels" }, "value": "Dual-channel" }, { "label": { "ar": "التسجيل الداخلي", "en": "On-board recording" }, "value": "Yes, 40h+" } ] },
+    { "name": "DJI Air 3S", "type": { "ar": "درون", "en": "Drone" }, "image": "/uploads/gear/dji-air-3s.jpg",
+      "why": { "ar": "لقطات جوية للعقارات والوثائقيات بكاميرتين.", "en": "Aerials for real estate and documentaries, with two cameras." },
+      "specs": [ { "label": { "ar": "الكاميرا", "en": "Camera" }, "value": "1\" main + medium tele" }, { "label": { "ar": "الفيديو", "en": "Video" }, "value": "4K 60fps HDR, D-Log M" } ] }
+  ]
+}

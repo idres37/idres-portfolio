@@ -1,0 +1,387 @@
+# Decap CMS — GitHub backend (no Netlify Identity / Git Gateway).
+# Every save is a commit to the repo → Netlify rebuilds the site automatically.
+# Setup steps: CONTENT_GUIDE.md → "Editing without code (Decap CMS)".
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/idres-portfolio # TODO(placeholder): your GitHub "owner/repo"
+  branch: main
+  # Netlify's OAuth proxy: add a GitHub OAuth app in Netlify → Site configuration → Access & security → OAuth
+  base_url: https://api.netlify.com
+  commit_messages:
+    create: "content: create {{collection}} “{{slug}}”"
+    update: "content: update {{collection}} “{{slug}}”"
+    delete: "content: delete {{collection}} “{{slug}}”"
+    uploadMedia: "media: upload “{{path}}”"
+    deleteMedia: "media: delete “{{path}}”"
+
+# Run `npx decap-server` next to `npm run dev` to edit locally without GitHub login.
+local_backend: true
+
+# Optional: drafts → review → publish workflow (opens a pull request per entry)
+# publish_mode: editorial_workflow
+
+media_folder: public/uploads
+public_folder: /uploads
+site_url: https://idres-alsharif.netlify.app # change when you add a custom domain
+logo_url: /icons/icon.svg
+# Dashboard interface language
+locale: ar
+
+collections:
+  # ───────────────────────── Settings & prices ─────────────────────────
+  - name: settings
+    label: "الإعدادات / Settings"
+    editor: { preview: false }
+    files:
+      - name: general
+        label: "التواصل والحالة والأرقام / Contact, availability & numbers"
+        file: content/settings.json
+        format: json
+        fields:
+          - { name: name, label: "الاسم / Name", widget: object, fields: [{ name: ar, label: AR, widget: string }, { name: en, label: EN, widget: string }] }
+          - name: availability
+            label: "الحالة (شارة أعلى الموقع) / Availability badge"
+            widget: object
+            fields:
+              - { name: status, label: "الحالة / Status", widget: select, options: [{ label: "متاح / Available", value: available }, { label: "أماكن محدودة / Limited", value: limited }, { label: "محجوز / Booked", value: booked }] }
+              - { name: from, label: "متاح من (مثال: يناير 2027) / Available from", widget: object, fields: [{ name: ar, label: AR, widget: string }, { name: en, label: EN, widget: string }] }
+              - { name: bookingFor, label: "أستقبل الحجوزات لـ / Currently booking for", widget: object, fields: [{ name: ar, label: AR, widget: string }, { name: en, label: EN, widget: string }] }
+          - name: contact
+            label: "التواصل / Contact"
+            widget: object
+            fields:
+              - { name: whatsapp, label: "رقم واتساب — أرقام فقط مع رمز الدولة بدون + (مثال 218912345678)", widget: string, pattern: ["^[0-9]{8,15}$", "أرقام فقط مع رمز الدولة، بدون + أو مسافات"] }
+              - { name: phoneDisplay, label: "الرقم كما يظهر للزائر (مثال +218 91 234 5678)", widget: string }
+              - { name: email, label: "البريد الإلكتروني / Email", widget: string }
+          - name: social
+            label: "روابط التواصل الاجتماعي / Social links"
+            widget: object
+            fields:
+              - { name: instagram, label: "Instagram URL", widget: string }
+              - { name: instagramHandle, label: "Instagram @handle", widget: string }
+              - { name: linkedin, label: "LinkedIn URL", widget: string }
+              - { name: behance, label: "Behance URL", widget: string }
+              - { name: youtube, label: "YouTube URL", widget: string }
+          - name: location
+            label: "الموقع / Location"
+            widget: object
+            fields:
+              - { name: primary, label: "المدينة الأساسية / Primary", widget: object, fields: [{ name: ar, label: AR, widget: string }, { name: en, label: EN, widget: string }] }
+              - { name: secondary, label: "المدينة الثانية / Secondary", widget: object, fields: [{ name: ar, label: AR, widget: string }, { name: en, label: EN, widget: string }] }
+          - { name: showreelYoutubeId, label: "معرّف فيديو الشوريل على يوتيوب (اختياري) / Showreel YouTube ID", widget: string, required: false }
+          - { name: introVideoYoutubeId, label: "معرّف فيديو التعريف لصفحة وظّفني (اختياري) / Intro video YouTube ID", widget: string, required: false }
+          - name: stats
+            label: "الأرقام / Numbers"
+            widget: object
+            fields:
+              - { name: projects, label: "عدد المشاريع / Projects", widget: number, value_type: int }
+              - { name: clients, label: "عدد العملاء / Clients", widget: number, value_type: int }
+              - { name: views, label: "المشاهدات / Views generated", widget: number, value_type: int }
+              - { name: years, label: "سنوات الخبرة / Years", widget: number, value_type: int }
+
+      - name: pricing
+        label: "أسعار حاسبة العرض / Quote builder prices"
+        file: content/pricing.json
+        format: json
+        fields:
+          - { name: currency, label: "العملة / Currency", widget: hidden, default: LYD }
+          - { name: usdRate, label: "سعر الصرف: 1 دينار = كم دولار / 1 LYD in USD", widget: number, value_type: float, step: 0.01 }
+          - { name: roundTo, label: "التقريب لأقرب / Round prices to", widget: number, value_type: int }
+          - { name: travel, label: "تكلفة السفر خارج بنغازي/البيضاء [أقل، أعلى] / Travel [min, max]", widget: list, collapsed: false, min: 2, max: 2, field: { name: v, label: LYD, widget: number, value_type: int } }
+          - { name: rushFactor, label: "مضاعف التسليم المستعجل (1.25 = +25%) / Rush factor", widget: number, value_type: float, step: 0.05 }
+          - name: services
+            label: "الخدمات / Services"
+            widget: list
+            summary: "{{fields.label.ar}} / {{fields.label.en}}"
+            fields:
+              - { name: id, label: "ID (english, dashes)", widget: string }
+              - { name: label, label: "الاسم / Name", widget: object, fields: [{ name: ar, label: AR, widget: string }, { name: en, label: EN, widget: string }] }
+              - { name: base, label: "السعر الأساسي بالدينار [أقل، أعلى] / Base range LYD", widget: list, collapsed: false, min: 2, max: 2, field: { name: v, label: LYD, widget: number, value_type: int } }
+              - name: durations
+                label: "المدد / Durations"
+                widget: list
+                fields:
+                  - { name: id, label: ID, widget: string }
+                  - { name: label, label: "الاسم / Label", widget: object, fields: [{ name: ar, label: AR, widget: string }, { name: en, label: EN, widget: string }] }
+                  - { name: factor, label: "مضاعف السعر (1 = السعر الأساسي) / Price factor", widget: number, value_type: float, step: 0.1 }
+              - name: deliverables
+                label: "الإضافات / Extras"
+                widget: list
+                fields:
+                  - { name: id, label: ID, widget: string }
+                  - { name: label, label: "الاسم / Label", widget: object, fields: [{ name: ar, label: AR, widget: string }, { name: en, label: EN, widget: string }] }
+                  - { name: price, label: "السعر بالدينار / Price LYD", widget: number, value_type: int }
+                  - { name: perUnit, label: "السعر لكل وحدة؟ / Per unit?", widget: boolean, required: false, default: false }
+                  - { name: max, label: "أقصى كمية / Max quantity", widget: number, value_type: int, required: false }
+
+  # ───────────────────────── Projects ─────────────────────────
+  - name: projects
+    label: "المشاريع / Projects"
+    label_singular: Project
+    folder: content/projects
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: slug
+    summary: "{{en.title}} — {{year}} ({{category}})"
+    sortable_fields: [year, order, category]
+    media_folder: /public/uploads/projects/{{slug}}
+    public_folder: /uploads/projects/{{slug}}
+    fields:
+      - { name: slug, label: "URL slug (english, lowercase-with-dashes)", widget: string, pattern: ["^[a-z0-9-]+$", "lowercase letters, numbers and dashes only"] }
+      - { name: placeholder, label: "Placeholder? (turn OFF for real projects)", widget: boolean, default: false }
+      - { name: year, label: Year, widget: number, value_type: int, min: 2015 }
+      - { name: category, label: Category, widget: select, options: [photography, video, reels, branding, design] }
+      - { name: industries, label: Industries, widget: select, multiple: true, required: false, options: [restaurants, clinics, real-estate, events, brands] }
+      - { name: featured, label: "Show on home page", widget: boolean, default: false }
+      - { name: order, label: "Order (lower = first)", widget: number, value_type: int, default: 100 }
+      - { name: cover, label: "Cover image (16:9 or 4:3, ≥1600px wide)", widget: image }
+      - { name: previewVideo, label: "Hover preview MP4 (3–6 s, muted, <1.5 MB, optional)", widget: file, required: false }
+      - { name: tools, label: "Tools / gear used", widget: list, required: false }
+      - name: video
+        label: "Main video (optional)"
+        widget: object
+        required: false
+        collapsed: true
+        fields: &videoFields
+          - { name: provider, label: Provider, widget: select, options: [youtube, vimeo, file], default: youtube }
+          - { name: id, label: "YouTube/Vimeo ID or MP4 URL", widget: string }
+          - { name: vertical, label: "Vertical 9:16 (reel)", widget: boolean, default: false }
+          - { name: poster, label: Poster image, widget: image, required: false }
+          - { name: captions, label: "Captions .vtt (MP4 only)", widget: file, required: false }
+          - name: chapters
+            label: Chapters
+            widget: list
+            required: false
+            fields:
+              - { name: time, label: "Time (seconds)", widget: number, value_type: int }
+              - { name: label, label: Label, widget: string }
+      - name: ar
+        label: "العربية"
+        widget: object
+        fields: &projectLocale
+          - { name: title, label: Title, widget: string }
+          - { name: summary, label: "One-line summary", widget: string }
+          - { name: client, label: Client, widget: string }
+          - { name: role, label: "My role", widget: string }
+          - { name: brief, label: "The brief", widget: markdown, buttons: [bold, italic, link, bulleted-list] }
+          - { name: process, label: "The process", widget: markdown, buttons: [bold, italic, link, bulleted-list] }
+          - { name: result, label: "The result", widget: markdown, buttons: [bold, italic, link, bulleted-list] }
+          - { name: whatIDid, label: "What I did (bullet list)", widget: list, required: false }
+          - { name: coverAlt, label: "Cover alt text (describe the image)", widget: string }
+          - name: metrics
+            label: "Metrics (animated counters)"
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: value, label: "Number", widget: number, value_type: float }
+              - { name: prefix, label: "Prefix (e.g. +)", widget: string, required: false }
+              - { name: suffix, label: "Suffix (e.g. %, K)", widget: string, required: false }
+          - name: gallery
+            label: Gallery
+            widget: list
+            required: false
+            fields:
+              - { name: src, label: Image, widget: image }
+              - { name: alt, label: "Alt text", widget: string }
+              - { name: caption, label: Caption, widget: string, required: false }
+          - name: beforeAfter
+            label: "Before / after sliders"
+            widget: list
+            required: false
+            fields:
+              - { name: before, label: Before, widget: image }
+              - { name: after, label: After, widget: image }
+              - { name: label, label: Label, widget: string }
+      - { name: en, label: "English", widget: object, fields: *projectLocale }
+
+  # ───────────────────────── Journal ─────────────────────────
+  - name: journal
+    label: "المدونة / Journal"
+    label_singular: Post
+    folder: content/journal
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: slug
+    summary: "{{date}} — {{en.title}}"
+    fields:
+      - { name: slug, label: "URL slug", widget: string, pattern: ["^[a-z0-9-]+$", "lowercase letters, numbers and dashes only"] }
+      - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { name: cover, label: Cover, widget: image }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: bts, label: "Behind the scenes (shows on About page)", widget: boolean, default: false }
+      - { name: placeholder, label: Placeholder?, widget: boolean, default: false }
+      - name: ar
+        label: "العربية"
+        widget: object
+        fields: &postLocale
+          - { name: title, label: Title, widget: string }
+          - { name: excerpt, label: Excerpt, widget: text }
+          - { name: coverAlt, label: "Cover alt text", widget: string }
+          - { name: body, label: Body, widget: markdown }
+      - { name: en, label: English, widget: object, fields: *postLocale }
+
+  # ───────────────────────── Single files ─────────────────────────
+  - name: site
+    label: "محتوى الصفحات / Page content"
+    editor: { preview: false }
+    files:
+      - name: about
+        label: "عني ووظّفني والسيرة / About, Hire me & CV"
+        file: content/about.json
+        format: json
+        fields:
+          - { name: portrait, label: Portrait, widget: image }
+          - { name: portraitAlt, label: "Portrait alt", widget: object, fields: &loc [{ name: ar, label: "AR", widget: string }, { name: en, label: "EN", widget: string }] }
+          - { name: story, label: Story, widget: object, fields: &locText [{ name: ar, label: "AR", widget: markdown }, { name: en, label: "EN", widget: markdown }] }
+          - name: timeline
+            label: Timeline
+            widget: list
+            fields:
+              - { name: year, label: Year, widget: string }
+              - { name: title, label: Title, widget: object, fields: *loc }
+              - { name: body, label: Text, widget: object, fields: *loc }
+          - { name: skills, label: Skills, widget: object, fields: &locList [{ name: ar, label: "AR", widget: list }, { name: en, label: "EN", widget: list }] }
+          - name: tools
+            label: Tools
+            widget: list
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: level, label: Level, widget: object, fields: *loc }
+          - name: hire
+            label: "Hire me page / CV"
+            widget: object
+            fields:
+              - { name: headline, label: Headline, widget: object, fields: *loc }
+              - { name: summary, label: Summary, widget: object, fields: [{ name: ar, label: AR, widget: text }, { name: en, label: EN, widget: text }] }
+              - { name: results, label: "Key results", widget: object, fields: *locList }
+              - { name: roles, label: Roles, widget: object, fields: *locList }
+              - { name: languages, label: Languages, widget: object, fields: *locList }
+
+      - name: services
+        label: "الخدمات والباقات وخطوات العمل والأسئلة / Services & FAQ"
+        file: content/services.json
+        format: json
+        fields:
+          - name: services
+            label: Services
+            widget: list
+            allow_add: false
+            fields:
+              - { name: id, label: ID, widget: hidden }
+              - { name: icon, label: Icon, widget: select, options: [camera, film, scissors, phone, pen] }
+              - { name: title, label: Title, widget: object, fields: *loc }
+              - { name: description, label: Description, widget: object, fields: *loc }
+          - name: packages
+            label: Packages
+            widget: list
+            fields:
+              - { name: id, label: "ID (english, dashes)", widget: string }
+              - { name: service, label: Service, widget: select, options: [photography, video, editing, reels, branding] }
+              - { name: name, label: Name, widget: object, fields: *loc }
+              - { name: price, label: "Price label (e.g. from 1,500 LYD)", widget: object, fields: *loc }
+              - { name: description, label: Description, widget: object, fields: *loc }
+              - { name: includes, label: "What's included", widget: object, fields: *locList }
+              - { name: highlight, label: "Most popular?", widget: boolean, default: false }
+          - name: process
+            label: "Process (4 steps)"
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: object, fields: *loc }
+              - { name: body, label: Text, widget: object, fields: *loc }
+              - { name: duration, label: "Typical time", widget: object, fields: *loc }
+          - name: faq
+            label: FAQ
+            widget: list
+            fields:
+              - { name: q, label: Question, widget: object, fields: *loc }
+              - { name: a, label: Answer, widget: object, fields: [{ name: ar, label: AR, widget: text }, { name: en, label: EN, widget: text }] }
+
+      - name: testimonials
+        label: "آراء العملاء وشعاراتهم / Testimonials & logos"
+        file: content/testimonials.json
+        format: json
+        fields:
+          - name: testimonials
+            label: Testimonials
+            widget: list
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: role, label: "Role / company", widget: object, fields: *loc }
+              - { name: quote, label: Quote, widget: object, fields: [{ name: ar, label: AR, widget: text }, { name: en, label: EN, widget: text }] }
+              - { name: avatar, label: Photo, widget: image, required: false }
+              - { name: video, label: "Video testimonial (optional)", widget: object, required: false, collapsed: true, fields: *videoFields }
+              - { name: placeholder, label: Placeholder?, widget: boolean, default: false }
+          - name: clients
+            label: "Client logos"
+            widget: list
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: logo, label: "Logo (SVG or PNG, dark colour on transparent)", widget: image }
+              - { name: url, label: Website, widget: string, required: false }
+
+      - name: industries
+        label: "صفحات القطاعات / Industry pages"
+        file: content/industries.json
+        format: json
+        fields:
+          - name: industries
+            label: Industries
+            widget: list
+            allow_add: false
+            fields:
+              - { name: id, label: ID, widget: hidden }
+              - { name: cover, label: Cover, widget: image }
+              - { name: title, label: Title, widget: object, fields: *loc }
+              - { name: headline, label: Headline, widget: object, fields: *loc }
+              - { name: pitch, label: Pitch, widget: object, fields: [{ name: ar, label: AR, widget: text }, { name: en, label: EN, widget: text }] }
+              - { name: points, label: "Bullet points", widget: object, fields: *locList }
+              - { name: seoTitle, label: "SEO title", widget: object, fields: *loc }
+              - { name: seoDescription, label: "SEO description", widget: object, fields: *loc }
+              - { name: keywords, label: "SEO keywords", widget: object, fields: *locList }
+
+      - name: gear
+        label: "المعدات / Gear"
+        file: content/gear.json
+        format: json
+        fields:
+          - name: gear
+            label: Gear
+            widget: list
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: type, label: Type, widget: object, fields: *loc }
+              - { name: image, label: Photo, widget: image }
+              - { name: why, label: "Why I use it", widget: object, fields: *loc }
+              - name: specs
+                label: Specs
+                widget: list
+                fields:
+                  - { name: label, label: Label, widget: object, fields: *loc }
+                  - { name: value, label: Value, widget: string }
+
+      - name: social
+        label: "شبكة إنستغرام والريلز / Instagram & reels"
+        file: content/social.json
+        format: json
+        fields:
+          - name: instagram
+            label: "Instagram grid (6 posts)"
+            widget: list
+            fields:
+              - { name: image, label: Image, widget: image }
+              - { name: alt, label: "Alt text", widget: object, fields: *loc }
+              - { name: url, label: "Post URL", widget: string }
+              - { name: kind, label: Kind, widget: select, options: [post, reel], default: post }
+          - name: reels
+            label: "Reels (9:16)"
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: object, fields: *loc }
+              - { name: poster, label: "Poster (9:16)", widget: image }
+              - { name: views, label: Views, widget: number, value_type: int, required: false }
+              - { name: video, label: Video, widget: object, fields: *videoFields }

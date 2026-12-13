@@ -1,0 +1,51 @@
+{
+  "slug": "benghazi-book-fair-posters",
+  "placeholder": true,
+  "year": 2023,
+  "category": "design",
+  "industries": ["events"],
+  "featured": false,
+  "order": 8,
+  "cover": "/uploads/projects/benghazi-book-fair-posters/cover.jpg",
+  "tools": ["Illustrator", "Photoshop"],
+  "ar": {
+    "title": "معرض بنغازي للكتاب — ملصقات وهوية فعالية",
+    "summary": "سلسلة ملصقات ومنشورات سوشيال لفعالية ثقافية.",
+    "client": "فعالية ثقافية (اسم تجريبي)",
+    "role": "تصميم جرافيك",
+    "brief": "هوية فعالية تجذب الشباب إلى معرض كتاب، تعمل على الملصقات واللافتات والسوشيال ميديا.",
+    "process": "نظام تصميم يعتمد على الخط العربي الحديث وألوان جريئة، مع قوالب قابلة للتكرار لبرنامج الفعالية اليومي.",
+    "result": "أكثر من 40 تصميماً خلال أسبوعين، وتفاعل أعلى بنسبة 3 أضعاف مقارنة بالدورة السابقة.",
+    "whatIDid": ["الملصق الرئيسي", "قوالب البرنامج اليومي", "لافتات وطباعة", "منشورات وستوريز"],
+    "coverAlt": "ملصق معرض الكتاب بخط عربي حديث",
+    "metrics": [
+      { "label": "تصميم", "value": 40, "suffix": "+" },
+      { "label": "تفاعل أعلى", "value": 3, "suffix": "×" }
+    ],
+    "gallery": [
+      { "src": "/uploads/projects/benghazi-book-fair-posters/g1.jpg", "alt": "مجموعة الملصقات" },
+      { "src": "/uploads/projects/benghazi-book-fair-posters/g2.jpg", "alt": "قالب ستوري للبرنامج اليومي" }
+    ],
+    "beforeAfter": []
+  },
+  "en": {
+    "title": "Benghazi Book Fair — posters & event identity",
+    "summary": "A poster series and social posts for a cultural event.",
+    "client": "Cultural event (sample name)",
+    "role": "Graphic design",
+    "brief": "An event identity that draws young people to a book fair, across posters, banners and social media.",
+    "process": "A design system built on modern Arabic lettering and bold colour, with repeatable templates for the daily programme.",
+    "result": "40+ designs in two weeks and three times the engagement of the previous edition.",
+    "whatIDid": ["Key poster", "Daily programme templates", "Banners & print", "Posts & stories"],
+    "coverAlt": "Book fair poster with modern Arabic lettering",
+    "metrics": [
+      { "label": "Designs", "value": 40, "suffix": "+" },
+      { "label": "More engagement", "value": 3, "suffix": "×" }
+    ],
+    "gallery": [
+      { "src": "/uploads/projects/benghazi-book-fair-posters/g1.jpg", "alt": "The poster series" },
+      { "src": "/uploads/projects/benghazi-book-fair-posters/g2.jpg", "alt": "Daily programme story template" }
+    ],
+    "beforeAfter": []
+  }
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!--
+  Netlify Forms detection file. Netlify scans this static HTML at deploy time to register the
+  "contact" form. The real form is the React component (src/components/client/ContactForm.tsx),
+  which POSTs to /__forms.html. Keep the field names here in sync with that component.
+
+  reCAPTCHA (optional): set NEXT_PUBLIC_RECAPTCHA_SITE_KEY, SITE_RECAPTCHA_KEY and
+  SITE_RECAPTCHA_SECRET in Netlify, then add  data-netlify-recaptcha="true"  to the form below
+  and redeploy. Do NOT add the attribute without the keys: Netlify would reject AJAX posts.
+-->
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>Forms</title></head>
+  <body>
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="contact" />
+      <input name="type" />
+      <input name="budget" />
+      <input name="date" />
+      <textarea name="details"></textarea>
+      <input name="language" />
+      <input name="source" />
+    </form>
+  </body>
+</html>

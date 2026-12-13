@@ -1,0 +1,59 @@
+{
+  "industries": [
+    {
+      "id": "restaurants",
+      "cover": "/uploads/projects/saffron-kitchen-reels/cover.jpg",
+      "title": { "ar": "المطاعم والطعام", "en": "Restaurants & food" },
+      "headline": { "ar": "محتوى يجعل الناس جائعين — ويحجزون طاولة", "en": "Content that makes people hungry — and book a table" },
+      "pitch": { "ar": "تصوير أطباق وريلز عمودية وفيديوهات أجواء لمطاعم ومقاهي بنغازي والبيضاء. إضاءة تُبرز البخار والقوام، ومونتاج سريع مصمم لإنستغرام وتيك توك.", "en": "Food photography, vertical reels and atmosphere films for restaurants and cafés in Benghazi and Al-Bayda. Lighting that shows steam and texture, and fast edits built for Instagram and TikTok." },
+      "points": { "ar": ["تصوير المنيو كاملاً في يوم واحد", "باقات ريلز شهرية", "محتوى المواسم ورمضان", "تصوير الفريق والمطبخ"], "en": ["Full menu shoot in one day", "Monthly reels packages", "Seasonal & Ramadan content", "Team and kitchen stories"] },
+      "seoTitle": { "ar": "تصوير طعام ومطاعم في بنغازي | ريلز ومحتوى سوشيال", "en": "Restaurant & Food Photography in Benghazi | Reels & Social Content" },
+      "seoDescription": { "ar": "مصوّر طعام وصانع ريلز في بنغازي وليبيا: تصوير منيو، فيديوهات مطاعم، ومحتوى إنستغرام يزيد الحجوزات.", "en": "Food photographer and reels creator in Benghazi, Libya: menu photography, restaurant videos and Instagram content that drives bookings." },
+      "keywords": { "ar": ["تصوير طعام بنغازي", "تصوير مطاعم ليبيا", "ريلز مطاعم", "تصوير منيو"], "en": ["food photographer Benghazi", "restaurant video Libya", "restaurant reels", "menu photography"] }
+    },
+    {
+      "id": "clinics",
+      "cover": "/uploads/projects/al-noor-clinic-brand-film/cover.jpg",
+      "title": { "ar": "العيادات والمستشفيات", "en": "Clinics & hospitals" },
+      "headline": { "ar": "فيديو يبني الثقة قبل أول موعد", "en": "Video that builds trust before the first appointment" },
+      "pitch": { "ar": "أفلام تعريفية ومقابلات مع الأطباء وتصوير الأجهزة والمرافق، بأسلوب هادئ يحترم خصوصية المرضى.", "en": "Brand films, doctor interviews and facility photography, in a calm style that respects patient privacy." },
+      "points": { "ar": ["مقابلات بصوت احترافي", "تصوير المرافق والأجهزة", "محتوى توعوي قصير", "نسخ إعلانية ممولة"], "en": ["Interviews with pro audio", "Facilities & equipment", "Short educational content", "Paid-ad cutdowns"] },
+      "seoTitle": { "ar": "تصوير فيديو للعيادات والمستشفيات في بنغازي", "en": "Video Production for Clinics & Hospitals in Benghazi" },
+      "seoDescription": { "ar": "إنتاج أفلام تعريفية ومحتوى طبي للعيادات والمستشفيات في بنغازي وليبيا.", "en": "Brand films and medical content for clinics and hospitals in Benghazi and across Libya." },
+      "keywords": { "ar": ["تصوير عيادات بنغازي", "فيديو طبي ليبيا", "فيلم تعريفي عيادة"], "en": ["clinic video Benghazi", "medical video production Libya", "hospital brand film"] }
+    },
+    {
+      "id": "real-estate",
+      "cover": "/uploads/projects/corniche-residences/cover.jpg",
+      "title": { "ar": "العقارات", "en": "Real estate" },
+      "headline": { "ar": "صور وجولات تبيع العقار قبل الزيارة", "en": "Photos and tours that sell before the visit" },
+      "pitch": { "ar": "تصوير داخلي HDR، ولقطات جوية بالدرون، وفيديوهات جولات للمطوّرين والوكلاء العقاريين.", "en": "HDR interiors, drone aerials and walkthrough videos for developers and agents." },
+      "points": { "ar": ["تصوير جوي بالدرون", "دمج HDR للنوافذ", "جولات فيديو", "تسليم خلال 48–96 ساعة"], "en": ["Drone aerials", "HDR window blends", "Walkthrough videos", "48–96 hour delivery"] },
+      "seoTitle": { "ar": "تصوير عقارات وتصوير جوي بالدرون في بنغازي", "en": "Real Estate & Drone Photography in Benghazi" },
+      "seoDescription": { "ar": "تصوير عقاري احترافي وتصوير جوي وفيديو جولات للعقارات في بنغازي وليبيا.", "en": "Professional real estate photography, aerials and walkthrough videos in Benghazi, Libya." },
+      "keywords": { "ar": ["تصوير عقارات بنغازي", "تصوير درون ليبيا", "تصوير شقق"], "en": ["real estate photographer Benghazi", "drone photography Libya", "property video"] }
+    },
+    {
+      "id": "events",
+      "cover": "/uploads/projects/layla-omar-wedding-film/cover.jpg",
+      "title": { "ar": "المناسبات والأعراس", "en": "Events & weddings" },
+      "headline": { "ar": "اللحظات كما شعرتم بها", "en": "Moments the way you felt them" },
+      "pitch": { "ar": "تغطية أعراس ومؤتمرات وفعاليات بالصورة والفيديو، مع ريل سريع خلال 48 ساعة.", "en": "Photo and video coverage of weddings, conferences and events — with a highlight reel in 48 hours." },
+      "points": { "ar": ["فيلم سينمائي", "ريل خلال 48 ساعة", "ألبوم معدّل", "تغطية مؤتمرات وفعاليات"], "en": ["Cinematic film", "Reel in 48 hours", "Edited album", "Conference & event coverage"] },
+      "seoTitle": { "ar": "تصوير أعراس ومناسبات في بنغازي والبيضاء", "en": "Wedding & Event Videography in Benghazi and Al-Bayda" },
+      "seoDescription": { "ar": "تصوير أعراس وحفلات ومؤتمرات بالفيديو والصور في بنغازي والبيضاء.", "en": "Wedding, party and conference video and photography in Benghazi and Al-Bayda." },
+      "keywords": { "ar": ["تصوير أعراس بنغازي", "تصوير مناسبات البيضاء", "فيديو زفاف ليبيا"], "en": ["wedding videographer Benghazi", "event photographer Libya"] }
+    },
+    {
+      "id": "brands",
+      "cover": "/uploads/projects/oud-perfume-product/cover.jpg",
+      "title": { "ar": "العلامات التجارية والمنتجات", "en": "Brands & products" },
+      "headline": { "ar": "منتجك يستحق أن يبدو بمستوى عالمي", "en": "Your product deserves to look world-class" },
+      "pitch": { "ar": "تصوير منتجات، إعلانات فيديو، وهويات بصرية للعلامات المحلية التي تنافس إقليمياً.", "en": "Product photography, video ads and identities for local brands competing regionally." },
+      "points": { "ar": ["تصوير منتجات للمتاجر", "إعلانات فيديو قصيرة", "هوية وشعار", "محتوى إطلاق منتج"], "en": ["E-commerce product shots", "Short video ads", "Identity & logo", "Product launch content"] },
+      "seoTitle": { "ar": "تصوير منتجات وإعلانات فيديو في ليبيا", "en": "Product Photography & Video Ads in Libya" },
+      "seoDescription": { "ar": "تصوير منتجات احترافي وإعلانات فيديو وهويات بصرية للعلامات التجارية في بنغازي وليبيا.", "en": "Professional product photography, video ads and branding for brands in Benghazi and Libya." },
+      "keywords": { "ar": ["تصوير منتجات بنغازي", "إعلان فيديو ليبيا", "تصميم شعار بنغازي"], "en": ["product photographer Libya", "video ads Benghazi", "logo design Benghazi"] }
+    }
+  ]
+}

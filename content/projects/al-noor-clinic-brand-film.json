@@ -1,0 +1,66 @@
+{
+  "slug": "al-noor-clinic-brand-film",
+  "placeholder": true,
+  "year": 2026,
+  "category": "video",
+  "industries": ["clinics"],
+  "featured": true,
+  "order": 2,
+  "cover": "/uploads/projects/al-noor-clinic-brand-film/cover.jpg",
+  "tools": ["Sony A7 IV", "Sigma 24-70 f/2.8 II", "RØDE Wireless GO II", "Premiere Pro", "After Effects"],
+  "video": {
+    "provider": "youtube",
+    "id": "R6MlUcmOul8",
+    "vertical": false,
+    "chapters": [
+      { "time": 0, "label": "Opening" },
+      { "time": 20, "label": "Doctor interview" },
+      { "time": 65, "label": "Patient journey" },
+      { "time": 110, "label": "Closing" }
+    ]
+  },
+  "ar": {
+    "title": "عيادة النور — فيلم تعريفي",
+    "summary": "فيلم تعريفي مدته دقيقتان يبني الثقة بعيادة أسنان جديدة في بنغازي.",
+    "client": "عيادة النور لطب الأسنان (اسم تجريبي)",
+    "role": "إخراج، تصوير، صوت، مونتاج",
+    "brief": "عيادة جديدة تحتاج إلى فيلم يقدّم الأطباء والأجهزة الحديثة ويطمئن المرضى، للاستخدام على الموقع والإعلانات الممولة.",
+    "process": "مقابلات مع الطبيب المؤسس بإضاءة ناعمة، لقطات تفصيلية للأجهزة، ورحلة مريض من الاستقبال حتى الابتسامة الأخيرة. صوت نظيف بميكروفونات لاسلكية.",
+    "result": "استُخدم الفيلم في حملة ممولة حققت تكلفة أقل لكل رسالة مقارنة بالإعلانات المصورة، وأصبح المقطع الأساسي في صفحة العيادة.",
+    "whatIDid": ["كتابة الهيكل والأسئلة", "إخراج المقابلات", "تصوير وصوت", "مونتاج ونسخ قصيرة للإعلانات", "ترجمة عربي/إنجليزي"],
+    "coverAlt": "طبيب أسنان يبتسم في عيادة حديثة بإضاءة ناعمة",
+    "metrics": [
+      { "label": "مشاهدة الإعلان", "value": 240000 },
+      { "label": "انخفاض تكلفة الرسالة", "value": 42, "suffix": "%" },
+      { "label": "نسخ قصيرة", "value": 6 }
+    ],
+    "gallery": [
+      { "src": "/uploads/projects/al-noor-clinic-brand-film/g1.jpg", "alt": "كادر من مقابلة الطبيب" },
+      { "src": "/uploads/projects/al-noor-clinic-brand-film/g2.jpg", "alt": "لقطة تفصيلية لأدوات طب الأسنان" },
+      { "src": "/uploads/projects/al-noor-clinic-brand-film/g3.jpg", "alt": "منطقة الاستقبال في العيادة" }
+    ],
+    "beforeAfter": []
+  },
+  "en": {
+    "title": "Al-Noor Clinic — brand film",
+    "summary": "A two-minute brand film that builds trust in a new dental clinic in Benghazi.",
+    "client": "Al-Noor Dental Clinic (sample name)",
+    "role": "Direction, camera, sound, editing",
+    "brief": "A new clinic needed a film introducing its doctors and modern equipment and reassuring patients — for the website and paid ads.",
+    "process": "Soft-lit interviews with the founding doctor, detail shots of the equipment, and a patient journey from reception to the final smile. Clean audio with wireless mics.",
+    "result": "The film powered a paid campaign with a lower cost per message than the clinic's photo ads, and became the main video on its page.",
+    "whatIDid": ["Structure & interview questions", "Directed interviews", "Camera & sound", "Edit + short ad cutdowns", "Arabic/English subtitles"],
+    "coverAlt": "Smiling dentist in a modern, softly lit clinic",
+    "metrics": [
+      { "label": "Ad views", "value": 240000 },
+      { "label": "Lower cost per message", "value": 42, "suffix": "%" },
+      { "label": "Ad cutdowns", "value": 6 }
+    ],
+    "gallery": [
+      { "src": "/uploads/projects/al-noor-clinic-brand-film/g1.jpg", "alt": "Frame from the doctor interview" },
+      { "src": "/uploads/projects/al-noor-clinic-brand-film/g2.jpg", "alt": "Detail shot of dental tools" },
+      { "src": "/uploads/projects/al-noor-clinic-brand-film/g3.jpg", "alt": "The clinic reception area" }
+    ],
+    "beforeAfter": []
+  }
+}

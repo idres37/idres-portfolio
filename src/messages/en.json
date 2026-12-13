@@ -1,0 +1,305 @@
+{
+  "meta": {
+    "siteTitle": "Idres Alsharif — Photographer, Videographer & Designer in Benghazi",
+    "siteDescription": "Photography, video production, reels and branding for restaurants, clinics, real estate and brands in Benghazi and Al-Bayda, Libya. Available for Gulf opportunities.",
+    "titleTemplate": "%s — Idres Alsharif"
+  },
+  "nav": {
+    "home": "Home",
+    "work": "Work",
+    "reels": "Reels",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact",
+    "hire": "Hire me",
+    "journal": "Journal",
+    "menu": "Menu",
+    "close": "Close",
+    "skip": "Skip to content",
+    "switchTo": "العربية",
+    "switchLabel": "Switch to Arabic",
+    "startProject": "Start a project"
+  },
+  "availability": {
+    "available": "Available from {date}",
+    "limited": "Limited spots for {date}",
+    "booked": "Fully booked — next opening {date}",
+    "bookingFor": "Currently booking for {period}"
+  },
+  "cta": {
+    "whatsapp": "WhatsApp me",
+    "viewWork": "View work",
+    "requestQuote": "Request a quote",
+    "contact": "Get in touch",
+    "seeAll": "See all",
+    "viewProject": "View project",
+    "downloadCv": "Download CV (PDF)",
+    "back": "Back"
+  },
+  "home": {
+    "eyebrow": "Photographer · Videographer · Designer",
+    "headline": "Visuals that make businesses seen — and chosen.",
+    "sub": "Photos, films and reels for restaurants, clinics, real estate and brands in Benghazi and beyond.",
+    "featured": "Selected work",
+    "clients": "Trusted by",
+    "services": "What I do",
+    "testimonials": "Kind words",
+    "results": "In numbers",
+    "finalTitle": "Have a project in mind?",
+    "finalBody": "Tell me what you need. I usually reply within a few hours.",
+    "playReel": "Play showreel",
+    "reelsTitle": "Reels",
+    "reelsBody": "Vertical content is what most businesses need now. Here's a selection.",
+    "instagram": "On Instagram",
+    "industries": "Who I work with",
+    "headline1": "Visuals that sell,",
+    "headline2": "stories that stay.",
+    "availableTitle": "Available for projects",
+    "availableBody": "Tell me what you need and I'll reply with ideas, a price range and dates.",
+    "yearsShort": "Years"
+  },
+  "stats": {
+    "projects": "Projects",
+    "clients": "Clients",
+    "views": "Views generated",
+    "years": "Years experience"
+  },
+  "work": {
+    "title": "Work",
+    "intro": "Photography, films, reels and design — filter by what you need.",
+    "all": "All",
+    "photography": "Photography",
+    "video": "Video",
+    "reels": "Reels & Social",
+    "branding": "Branding & Logos",
+    "design": "Graphic Design",
+    "empty": "No projects in this category yet.",
+    "count": "{count, plural, one {# project} other {# projects}}"
+  },
+  "project": {
+    "client": "Client",
+    "year": "Year",
+    "role": "My role",
+    "tools": "Tools",
+    "brief": "The brief",
+    "process": "The process",
+    "result": "The result",
+    "whatIDid": "What I did",
+    "gallery": "Gallery",
+    "beforeAfter": "Before / after",
+    "watch": "Watch the film",
+    "chapters": "Chapters",
+    "prev": "Previous project",
+    "next": "Next project",
+    "results": "Results",
+    "similar": "Want something similar?",
+    "placeholder": "Placeholder project — replace with real work",
+    "before": "Before",
+    "after": "After",
+    "sliderLabel": "Drag to compare before and after"
+  },
+  "services": {
+    "title": "Services & packages",
+    "intro": "Clear packages, honest pricing. Every project can be tailored.",
+    "packages": "Packages",
+    "includes": "What's included",
+    "process": "My process in 4 steps",
+    "faq": "Frequently asked questions",
+    "popular": "Most popular"
+  },
+  "quote": {
+    "title": "Instant quote builder",
+    "intro": "Pick a service and get an estimated price range in seconds.",
+    "service": "Service",
+    "duration": "Scope",
+    "extras": "Extras",
+    "travel": "Location outside Benghazi / Al-Bayda",
+    "rush": "Rush delivery",
+    "estimate": "Estimated range",
+    "approx": "≈ {range} USD",
+    "disclaimer": "An estimate, not a final price. I confirm the exact quote in writing.",
+    "sendWhatsapp": "Send on WhatsApp",
+    "sendForm": "Continue to form",
+    "qty": "Quantity"
+  },
+  "finder": {
+    "title": "Which package fits my project?",
+    "intro": "Answer three quick questions.",
+    "q1": "What's your main goal?",
+    "q1a": "More bookings or sales on social media",
+    "q1b": "Introduce my business and build trust",
+    "q1c": "Better photos for my store or listings",
+    "q1d": "A new logo or brand look",
+    "q1e": "I already have footage to edit",
+    "q2": "How often do you need content?",
+    "q2a": "Every month",
+    "q2b": "One project",
+    "q3": "What's your budget?",
+    "q3a": "Under 1,000 LYD",
+    "q3b": "1,000 – 3,000 LYD",
+    "q3c": "Over 3,000 LYD",
+    "result": "My recommendation",
+    "restart": "Start again",
+    "next": "Next",
+    "why": "Why: {reason}",
+    "reasonReels": "monthly vertical content is what moves bookings on Instagram and TikTok.",
+    "reasonFilm": "a short film builds trust faster than any post.",
+    "reasonPhoto": "great product and space photos sell before people visit.",
+    "reasonBrand": "a consistent identity makes everything else look professional.",
+    "reasonEdit": "you have the footage — I'll make it clear and cinematic.",
+    "budgetNote": "With this budget, start smaller and grow — ask me about a pilot."
+  },
+  "about": {
+    "title": "About",
+    "story": "My story",
+    "timeline": "Timeline",
+    "skills": "Skills",
+    "tools": "Tools",
+    "gear": "Gear",
+    "gearLink": "See my full camera kit",
+    "bts": "Behind the scenes"
+  },
+  "gear": {
+    "title": "The kit",
+    "intro": "You found the gear room. Here's everything in the bag — and why.",
+    "why": "Why I use it"
+  },
+  "contact": {
+    "title": "Contact & booking",
+    "intro": "The fastest way is WhatsApp. Prefer a form? Fill it in below.",
+    "name": "Your name",
+    "email": "Email or phone",
+    "type": "Type of project",
+    "typeOptions": {
+      "photography": "Photography",
+      "video": "Video production",
+      "editing": "Editing",
+      "reels": "Reels & social",
+      "branding": "Branding & logo",
+      "job": "Job opportunity",
+      "other": "Other"
+    },
+    "budget": "Budget range",
+    "budgetOptions": {
+      "lt1000": "Under 1,000 LYD",
+      "1000-3000": "1,000 – 3,000 LYD",
+      "3000-6000": "3,000 – 6,000 LYD",
+      "gt6000": "Over 6,000 LYD",
+      "unsure": "Not sure yet"
+    },
+    "date": "Preferred date",
+    "details": "Project details",
+    "detailsHint": "What, where, when — and anything else I should know.",
+    "submit": "Send request",
+    "sending": "Sending…",
+    "required": "Required",
+    "invalidContact": "Enter a valid email or phone number",
+    "tooShort": "Please add a few more details (at least 10 characters)",
+    "successTitle": "Thank you! Your request is in.",
+    "successBody": "I'll reply within 24 hours — usually much sooner. For anything urgent, message me on WhatsApp.",
+    "error": "Something went wrong. Please try again or message me on WhatsApp.",
+    "another": "Send another request",
+    "location": "Location",
+    "socials": "Elsewhere",
+    "book": "Book a call",
+    "bookIntro": "Pick a time that suits you for a 30-minute call.",
+    "openCalendar": "Open calendar",
+    "privacyNote": "Your details are used only to reply to you."
+  },
+  "hire": {
+    "title": "Hire me",
+    "eyebrow": "For employers & agencies",
+    "intro": "Watch intro",
+    "results": "Key results",
+    "roles": "Roles I'm a fit for",
+    "languages": "Languages",
+    "skills": "Skills",
+    "tools": "Tools",
+    "selected": "Selected projects",
+    "linkedin": "LinkedIn profile",
+    "buildPdf": "Build a custom portfolio PDF",
+    "relocation": "Open to relocation in the Gulf (UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman).",
+    "profile": "Profile"
+  },
+  "pdf": {
+    "title": "Portfolio PDF builder",
+    "intro": "Choose projects, then save as PDF from the print dialog (choose 'Save as PDF').",
+    "select": "Selected projects",
+    "generate": "Generate PDF",
+    "selectAll": "Select all",
+    "none": "Select at least one project.",
+    "contact": "Contact"
+  },
+  "card": {
+    "title": "Digital business card",
+    "save": "Save contact",
+    "scan": "Scan to open this card",
+    "portfolio": "Portfolio"
+  },
+  "industry": {
+    "samples": "Sample work",
+    "cta": "Let's talk about your project",
+    "other": "Other industries"
+  },
+  "journal": {
+    "title": "Journal",
+    "intro": "Notes on photography, video and content for businesses in Libya.",
+    "read": "Read",
+    "bts": "Behind the scenes"
+  },
+  "gallery": {
+    "title": "Client gallery",
+    "intro": "Enter the password I sent you to see and download your files.",
+    "password": "Password",
+    "galleryId": "Gallery code",
+    "open": "Open gallery",
+    "wrong": "Wrong code or password.",
+    "rateLimited": "Too many attempts. Please wait a minute.",
+    "download": "Download",
+    "downloadAll": "Download all (ZIP)",
+    "comments": "Comments & revision notes",
+    "commentPlaceholder": "e.g. Photo 12: please brighten a little",
+    "send": "Send comment",
+    "logout": "Lock gallery",
+    "expires": "Available until {date}",
+    "noComments": "No comments yet.",
+    "notConfigured": "Galleries are not configured on this deployment yet."
+  },
+  "testimonials": {
+    "watch": "Watch video testimonial"
+  },
+  "video": {
+    "close": "Close video",
+    "play": "Play {title}",
+    "views": "{count} views"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "privacy": "Privacy",
+    "card": "Business card",
+    "clientArea": "Client area",
+    "builtFor": "Based in Benghazi & Al-Bayda — working across Libya and the Gulf."
+  },
+  "privacy": {
+    "title": "Privacy note"
+  },
+  "notFound": {
+    "title": "This page is out of frame.",
+    "body": "The page you're looking for doesn't exist or has moved.",
+    "home": "Back to home"
+  },
+  "offline": {
+    "title": "You're offline",
+    "body": "Pages you've already visited are still available. Reconnect to see the rest."
+  },
+  "insights": {
+    "title": "Project insights",
+    "intro": "Which projects get the most clicks (last 30 days).",
+    "password": "Admin password",
+    "load": "Load stats",
+    "project": "Project",
+    "clicks": "Clicks",
+    "whatsapp": "WhatsApp clicks",
+    "empty": "No data yet."
+  }
+}

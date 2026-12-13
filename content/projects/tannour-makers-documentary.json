@@ -1,0 +1,69 @@
+{
+  "slug": "tannour-makers-documentary",
+  "placeholder": true,
+  "year": 2026,
+  "category": "video",
+  "industries": [],
+  "featured": true,
+  "order": 4,
+  "cover": "/uploads/projects/tannour-makers-documentary/cover.jpg",
+  "tools": ["Sony A7 IV", "Sigma 24-70 f/2.8 II", "DJI Air 3S", "RØDE Wireless GO II", "Premiere Pro"],
+  "video": {
+    "provider": "youtube",
+    "id": "eRsGyueVLvQ",
+    "vertical": false,
+    "chapters": [
+      { "time": 0, "label": "The clay" },
+      { "time": 60, "label": "The hands" },
+      { "time": 150, "label": "The fire" }
+    ]
+  },
+  "ar": {
+    "title": "صنّاع التنّور — فيلم وثائقي قصير",
+    "summary": "وثائقي قصير عن حرفة صناعة التنانير الطينية في الجبل الأخضر.",
+    "client": "مشروع شخصي",
+    "role": "إخراج، تصوير، مونتاج، تلوين",
+    "brief": "توثيق حرفة تقليدية مهددة بالاندثار قبل أن تختفي، بلغة بصرية هادئة تحترم أصحابها.",
+    "process": "مرافقة الحرفيين أياماً عدة من جمع الطين حتى أول نار، تصوير بالضوء الطبيعي، ولقطات جوية للقرية. مونتاج يعتمد على أصوات المكان بدلاً من الموسيقى.",
+    "result": "عُرض الفيلم في أمسية ثقافية محلية وشاركته صفحات تراثية ليبية، وفتح لي أبواب مشاريع وثائقية تجارية.",
+    "whatIDid": ["بحث ومقابلات", "تصوير أرضي وجوي", "تسجيل صوت ميداني", "مونتاج وتلوين سينمائي"],
+    "coverAlt": "يدا حرفي مغطاتان بالطين تشكّلان حافة تنّور",
+    "metrics": [
+      { "label": "مشاهدة", "value": 85000 },
+      { "label": "مشاركة", "value": 3200 },
+      { "label": "أيام تصوير", "value": 5 }
+    ],
+    "gallery": [
+      { "src": "/uploads/projects/tannour-makers-documentary/g1.jpg", "alt": "حرفي يعجن الطين في الصباح الباكر" },
+      { "src": "/uploads/projects/tannour-makers-documentary/g2.jpg", "alt": "تنانير طينية تجف تحت الشمس" },
+      { "src": "/uploads/projects/tannour-makers-documentary/g3.jpg", "alt": "أول نار داخل التنّور الجديد" }
+    ],
+    "beforeAfter": [
+      { "before": "/uploads/projects/tannour-makers-documentary/ba-before.jpg", "after": "/uploads/projects/tannour-makers-documentary/ba-after.jpg", "label": "تلوين من S-Log3: قبل وبعد" }
+    ]
+  },
+  "en": {
+    "title": "The Tannour Makers — short documentary",
+    "summary": "A short documentary about the craft of clay tannour ovens in the Green Mountain.",
+    "client": "Personal project",
+    "role": "Director, camera, editor, colourist",
+    "brief": "Document a traditional craft at risk of disappearing, in a calm visual language that respects the people who keep it alive.",
+    "process": "Several days with the craftsmen from gathering clay to the first fire, shot in natural light, with aerials of the village. Edited around the sounds of the place rather than music.",
+    "result": "Screened at a local cultural evening, shared by Libyan heritage pages, and it led to paid documentary work.",
+    "whatIDid": ["Research & interviews", "Ground and aerial camera", "Field sound recording", "Edit & cinematic grade"],
+    "coverAlt": "Clay-covered hands shaping the rim of a tannour oven",
+    "metrics": [
+      { "label": "Views", "value": 85000 },
+      { "label": "Shares", "value": 3200 },
+      { "label": "Shoot days", "value": 5 }
+    ],
+    "gallery": [
+      { "src": "/uploads/projects/tannour-makers-documentary/g1.jpg", "alt": "Craftsman kneading clay in early morning light" },
+      { "src": "/uploads/projects/tannour-makers-documentary/g2.jpg", "alt": "Clay tannours drying in the sun" },
+      { "src": "/uploads/projects/tannour-makers-documentary/g3.jpg", "alt": "First fire inside a new tannour" }
+    ],
+    "beforeAfter": [
+      { "before": "/uploads/projects/tannour-makers-documentary/ba-before.jpg", "after": "/uploads/projects/tannour-makers-documentary/ba-after.jpg", "label": "Grade from S-Log3: before / after" }
+    ]
+  }
+}

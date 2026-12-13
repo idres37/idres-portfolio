@@ -1,0 +1,20 @@
+{
+  "slug": "bts-tannour-documentary",
+  "date": "2026-08-18",
+  "cover": "/uploads/journal/bts-tannour.jpg",
+  "tags": ["documentary", "behind-the-scenes"],
+  "bts": true,
+  "placeholder": true,
+  "ar": {
+    "title": "كواليس: خمسة أيام مع صنّاع التنّور",
+    "excerpt": "كيف صوّرت وثائقياً بكاميرا واحدة وميكروفونين ودرون.",
+    "coverAlt": "إدريس يصوّر حرفياً بجانب تنّور طيني",
+    "body": "## المعدات\nكاميرا Sony A7 IV مع عدسة Sigma 24-70، ميكروفونا RØDE Wireless GO II، ودرون DJI Air 3S للقطات القرية.\n\n## الضوء\nصوّرت كل شيء بالضوء الطبيعي: الصباح الباكر للعجن، والظهيرة للتجفيف، والمساء للنار.\n\n## الصوت أولاً\nقررت أن يُبنى الفيلم على أصوات المكان — الطين، الريح، النار — بدلاً من الموسيقى.\n\n*[مقال تجريبي — استبدله بمحتواك]*"
+  },
+  "en": {
+    "title": "Behind the scenes: five days with the tannour makers",
+    "excerpt": "How I shot a documentary with one camera, two mics and a drone.",
+    "coverAlt": "Idres filming a craftsman next to a clay tannour",
+    "body": "## The kit\nA Sony A7 IV with the Sigma 24-70, two RØDE Wireless GO II mics, and a DJI Air 3S for village aerials.\n\n## The light\nEverything in natural light: early morning for kneading, midday for drying, evening for the fire.\n\n## Sound first\nI decided the film would be built on the sounds of the place — clay, wind, fire — instead of music.\n\n*[Placeholder article — replace with your own]*"
+  }
+}

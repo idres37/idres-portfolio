@@ -1,0 +1,34 @@
+{
+  "testimonials": [
+    {
+      "placeholder": true,
+      "name": "Ahmed B.",
+      "role": { "ar": "مالك مطعم، بنغازي", "en": "Restaurant owner, Benghazi" },
+      "quote": { "ar": "الريلز التي صنعها إدريس غيّرت طريقة وصول الناس إلينا. الحجوزات تضاعفت في رمضان. [شهادة تجريبية]", "en": "The reels Idres made changed how people find us. Bookings doubled during Ramadan. [Placeholder testimonial]" },
+      "avatar": "/uploads/site/avatar-1.jpg"
+    },
+    {
+      "placeholder": true,
+      "name": "Dr. Salma K.",
+      "role": { "ar": "طبيبة أسنان ومؤسسة عيادة", "en": "Dentist & clinic founder" },
+      "quote": { "ar": "محترف وهادئ ويعرف كيف يجعل الطبيب مرتاحاً أمام الكاميرا. الفيلم بنى ثقة حقيقية مع المرضى. [شهادة تجريبية]", "en": "Professional, calm, and knows how to make a doctor comfortable on camera. The film built real trust with patients. [Placeholder testimonial]" },
+      "avatar": "/uploads/site/avatar-2.jpg",
+      "video": { "provider": "youtube", "id": "R6MlUcmOul8", "vertical": false, "chapters": [] }
+    },
+    {
+      "placeholder": true,
+      "name": "Faraj M.",
+      "role": { "ar": "مدير تسويق، شركة عقارية", "en": "Marketing manager, real estate" },
+      "quote": { "ar": "سلّم الصور قبل الموعد، والجودة تنافس ما نراه في الخليج. [شهادة تجريبية]", "en": "Delivered ahead of schedule, and the quality competes with what we see in the Gulf. [Placeholder testimonial]" },
+      "avatar": "/uploads/site/avatar-3.jpg"
+    }
+  ],
+  "clients": [
+    { "name": "Saffron Kitchen", "logo": "/uploads/clients/client-1.svg" },
+    { "name": "Al-Noor Clinic", "logo": "/uploads/clients/client-2.svg" },
+    { "name": "Corniche Dev", "logo": "/uploads/clients/client-3.svg" },
+    { "name": "Atlas Coffee", "logo": "/uploads/clients/client-4.svg" },
+    { "name": "Oud House", "logo": "/uploads/clients/client-5.svg" },
+    { "name": "Book Fair", "logo": "/uploads/clients/client-6.svg" }
+  ]
+}

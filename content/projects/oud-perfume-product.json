@@ -1,0 +1,55 @@
+{
+  "slug": "oud-perfume-product",
+  "placeholder": true,
+  "year": 2025,
+  "category": "photography",
+  "industries": ["brands"],
+  "featured": false,
+  "order": 7,
+  "cover": "/uploads/projects/oud-perfume-product/cover.jpg",
+  "tools": ["Sony A7 IV", "Godox V1", "Nanlite FC-120", "Photoshop"],
+  "ar": {
+    "title": "عطر عود — تصوير منتجات",
+    "summary": "صور منتج فاخرة لعطر محلي، جاهزة للمتجر الإلكتروني والإعلانات.",
+    "client": "دار عطور محلية (اسم تجريبي)",
+    "role": "تصوير منتجات، إضاءة، ريتاتش",
+    "brief": "صور تنافس العلامات الخليجية الكبرى: انعكاسات نظيفة، ذهب دافئ، وخلفيات بسيطة.",
+    "process": "إضاءة مركّبة لإبراز الزجاج، دمج عدة لقطات للتحكم في الانعكاسات، ثم ريتاتش دقيق لإزالة الغبار والخدوش.",
+    "result": "استُخدمت الصور في المتجر والإعلانات، وارتفع معدل إضافة المنتج إلى السلة بنحو 25%.",
+    "whatIDid": ["تصميم الإضاءة", "تصوير 12 زاوية", "ريتاتش متقدم", "صور بخلفية بيضاء وخلفية داكنة"],
+    "coverAlt": "زجاجة عطر عود ذهبية على سطح حجري داكن",
+    "metrics": [
+      { "label": "زيادة الإضافة للسلة", "value": 25, "suffix": "%" },
+      { "label": "صورة نهائية", "value": 36 }
+    ],
+    "gallery": [
+      { "src": "/uploads/projects/oud-perfume-product/g1.jpg", "alt": "زجاجة العطر مع دخان خفيف" },
+      { "src": "/uploads/projects/oud-perfume-product/g2.jpg", "alt": "تفصيل غطاء الزجاجة الذهبي" }
+    ],
+    "beforeAfter": [
+      { "before": "/uploads/projects/oud-perfume-product/ba-before.jpg", "after": "/uploads/projects/oud-perfume-product/ba-after.jpg", "label": "ريتاتش المنتج: قبل وبعد" }
+    ]
+  },
+  "en": {
+    "title": "Oud perfume — product photography",
+    "summary": "Premium product shots for a local perfume house, ready for e-commerce and ads.",
+    "client": "Local perfume house (sample name)",
+    "role": "Product photography, lighting, retouching",
+    "brief": "Images that compete with the big Gulf brands: clean reflections, warm gold, simple backgrounds.",
+    "process": "Layered lighting to sculpt the glass, multiple frames blended to control reflections, and detailed retouching to remove dust and scratches.",
+    "result": "Used on the store and in ads; add-to-cart rate rose by about 25%.",
+    "whatIDid": ["Lighting design", "12 angles", "Advanced retouch", "White and dark background sets"],
+    "coverAlt": "Golden oud perfume bottle on a dark stone surface",
+    "metrics": [
+      { "label": "Add-to-cart uplift", "value": 25, "suffix": "%" },
+      { "label": "Final images", "value": 36 }
+    ],
+    "gallery": [
+      { "src": "/uploads/projects/oud-perfume-product/g1.jpg", "alt": "Perfume bottle with soft smoke" },
+      { "src": "/uploads/projects/oud-perfume-product/g2.jpg", "alt": "Detail of the golden bottle cap" }
+    ],
+    "beforeAfter": [
+      { "before": "/uploads/projects/oud-perfume-product/ba-before.jpg", "after": "/uploads/projects/oud-perfume-product/ba-after.jpg", "label": "Product retouch: before / after" }
+    ]
+  }
+}

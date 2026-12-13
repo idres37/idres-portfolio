@@ -1,0 +1,343 @@
+{
+  "currency": "LYD",
+  "usdRate": 0.18,
+  "roundTo": 50,
+  "travel": [
+    300,
+    800
+  ],
+  "rushFactor": 1.25,
+  "services": [
+    {
+      "id": "photography",
+      "label": {
+        "ar": "تصوير فوتوغرافي",
+        "en": "Photography"
+      },
+      "base": [
+        600,
+        900
+      ],
+      "durations": [
+        {
+          "id": "2h",
+          "label": {
+            "ar": "ساعتان",
+            "en": "2 hours"
+          },
+          "factor": 1
+        },
+        {
+          "id": "half",
+          "label": {
+            "ar": "نصف يوم (4 ساعات)",
+            "en": "Half day (4h)"
+          },
+          "factor": 1.7
+        },
+        {
+          "id": "full",
+          "label": {
+            "ar": "يوم كامل (8 ساعات)",
+            "en": "Full day (8h)"
+          },
+          "factor": 3
+        }
+      ],
+      "deliverables": [
+        {
+          "id": "photos",
+          "label": {
+            "ar": "صور معدّلة إضافية (لكل 10)",
+            "en": "Extra edited photos (per 10)"
+          },
+          "price": 150,
+          "perUnit": true,
+          "max": 10
+        },
+        {
+          "id": "retouch",
+          "label": {
+            "ar": "ريتاتش متقدم (لكل صورة)",
+            "en": "Advanced retouch (per photo)"
+          },
+          "price": 40,
+          "perUnit": true,
+          "max": 30
+        },
+        {
+          "id": "raw",
+          "label": {
+            "ar": "تسليم ملفات RAW",
+            "en": "RAW files delivery"
+          },
+          "price": 200
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "label": {
+        "ar": "إنتاج فيديو",
+        "en": "Video production"
+      },
+      "base": [
+        1800,
+        2800
+      ],
+      "durations": [
+        {
+          "id": "half",
+          "label": {
+            "ar": "نصف يوم تصوير",
+            "en": "Half-day shoot"
+          },
+          "factor": 1
+        },
+        {
+          "id": "full",
+          "label": {
+            "ar": "يوم تصوير كامل",
+            "en": "Full-day shoot"
+          },
+          "factor": 1.7
+        },
+        {
+          "id": "two",
+          "label": {
+            "ar": "يومان تصوير",
+            "en": "Two-day shoot"
+          },
+          "factor": 3
+        }
+      ],
+      "deliverables": [
+        {
+          "id": "cutdowns",
+          "label": {
+            "ar": "نسخ قصيرة 15–30 ثانية",
+            "en": "15–30s cutdowns"
+          },
+          "price": 250,
+          "perUnit": true,
+          "max": 6
+        },
+        {
+          "id": "drone",
+          "label": {
+            "ar": "تصوير جوي (درون)",
+            "en": "Aerial (drone) footage"
+          },
+          "price": 500
+        },
+        {
+          "id": "subtitles",
+          "label": {
+            "ar": "ترجمة وتسميات (عربي/إنجليزي)",
+            "en": "Subtitles (AR/EN)"
+          },
+          "price": 200
+        },
+        {
+          "id": "voiceover",
+          "label": {
+            "ar": "تعليق صوتي",
+            "en": "Voice-over"
+          },
+          "price": 350
+        }
+      ]
+    },
+    {
+      "id": "editing",
+      "label": {
+        "ar": "مونتاج فقط",
+        "en": "Editing only"
+      },
+      "base": [
+        400,
+        700
+      ],
+      "durations": [
+        {
+          "id": "short",
+          "label": {
+            "ar": "حتى دقيقة",
+            "en": "Up to 1 min"
+          },
+          "factor": 1
+        },
+        {
+          "id": "mid",
+          "label": {
+            "ar": "1–3 دقائق",
+            "en": "1–3 min"
+          },
+          "factor": 1.8
+        },
+        {
+          "id": "long",
+          "label": {
+            "ar": "3–10 دقائق",
+            "en": "3–10 min"
+          },
+          "factor": 3.2
+        }
+      ],
+      "deliverables": [
+        {
+          "id": "grade",
+          "label": {
+            "ar": "تصحيح ألوان سينمائي",
+            "en": "Cinematic colour grade"
+          },
+          "price": 250
+        },
+        {
+          "id": "motion",
+          "label": {
+            "ar": "موشن جرافيك ونصوص",
+            "en": "Motion graphics & titles"
+          },
+          "price": 300
+        },
+        {
+          "id": "subtitles",
+          "label": {
+            "ar": "ترجمة وتسميات",
+            "en": "Subtitles"
+          },
+          "price": 150
+        }
+      ]
+    },
+    {
+      "id": "reels",
+      "label": {
+        "ar": "ريلز وسوشيال ميديا",
+        "en": "Reels & social"
+      },
+      "base": [
+        350,
+        550
+      ],
+      "durations": [
+        {
+          "id": "1",
+          "label": {
+            "ar": "ريل واحد",
+            "en": "1 reel"
+          },
+          "factor": 1
+        },
+        {
+          "id": "4",
+          "label": {
+            "ar": "باقة 4 ريلز (شهرياً)",
+            "en": "4 reels / month"
+          },
+          "factor": 3.4
+        },
+        {
+          "id": "8",
+          "label": {
+            "ar": "باقة 8 ريلز (شهرياً)",
+            "en": "8 reels / month"
+          },
+          "factor": 6.2
+        }
+      ],
+      "deliverables": [
+        {
+          "id": "script",
+          "label": {
+            "ar": "كتابة سكربت وأفكار",
+            "en": "Script & ideas"
+          },
+          "price": 150
+        },
+        {
+          "id": "covers",
+          "label": {
+            "ar": "أغلفة مصممة للريلز",
+            "en": "Designed reel covers"
+          },
+          "price": 100
+        },
+        {
+          "id": "stories",
+          "label": {
+            "ar": "ستوريز إضافية (لكل 5)",
+            "en": "Extra stories (per 5)"
+          },
+          "price": 120,
+          "perUnit": true,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "id": "branding",
+      "label": {
+        "ar": "هوية بصرية وشعار",
+        "en": "Branding & logo"
+      },
+      "base": [
+        900,
+        1500
+      ],
+      "durations": [
+        {
+          "id": "logo",
+          "label": {
+            "ar": "شعار فقط",
+            "en": "Logo only"
+          },
+          "factor": 1
+        },
+        {
+          "id": "identity",
+          "label": {
+            "ar": "هوية بصرية أساسية",
+            "en": "Core identity"
+          },
+          "factor": 2
+        },
+        {
+          "id": "full",
+          "label": {
+            "ar": "هوية كاملة + دليل استخدام",
+            "en": "Full identity + guidelines"
+          },
+          "factor": 3.5
+        }
+      ],
+      "deliverables": [
+        {
+          "id": "social-kit",
+          "label": {
+            "ar": "قوالب سوشيال ميديا",
+            "en": "Social media templates"
+          },
+          "price": 300
+        },
+        {
+          "id": "print",
+          "label": {
+            "ar": "مطبوعات (كرت، ورق رسمي)",
+            "en": "Print (cards, letterhead)"
+          },
+          "price": 250
+        },
+        {
+          "id": "menu",
+          "label": {
+            "ar": "تصميم منيو / بروشور",
+            "en": "Menu / brochure design"
+          },
+          "price": 400
+        }
+      ]
+    }
+  ]
+}

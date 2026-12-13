@@ -1,0 +1,53 @@
+{
+  "slug": "layla-omar-wedding-film",
+  "placeholder": true,
+  "year": 2025,
+  "category": "video",
+  "industries": ["events"],
+  "featured": false,
+  "order": 5,
+  "cover": "/uploads/projects/layla-omar-wedding-film/cover.jpg",
+  "tools": ["Sony A7 IV", "Godox V1", "Premiere Pro", "Lightroom"],
+  "ar": {
+    "title": "ليلى وعمر — فيلم زفاف",
+    "summary": "فيلم زفاف سينمائي من خمس دقائق ونسخة ريل للسوشيال ميديا.",
+    "client": "عائلة خاصة (اسم تجريبي)",
+    "role": "تصوير فيديو وفوتوغرافي، مونتاج",
+    "brief": "توثيق يوم الزفاف بأسلوب هادئ وطبيعي يركّز على المشاعر لا على الاستعراض، مع احترام خصوصية العائلة.",
+    "process": "تصوير التحضيرات وحفل الحناء ويوم الزفاف، بإضاءة فلاش خفيفة في القاعة، ومونتاج يبني القصة على كلمات العروسين.",
+    "result": "تسليم الفيلم خلال 3 أسابيع، ونسخة ريل بعد 48 ساعة من الحفل لمشاركتها مع العائلة.",
+    "whatIDid": ["تصوير فيديو وفوتو", "فيلم 5 دقائق", "ريل 60 ثانية", "ألبوم 300 صورة معدّلة"],
+    "coverAlt": "يدا العروسين متشابكتان مع الحناء وضوء دافئ",
+    "metrics": [
+      { "label": "ساعات تغطية", "value": 14 },
+      { "label": "صورة معدّلة", "value": 300 },
+      { "label": "ساعة لتسليم الريل", "value": 48 }
+    ],
+    "gallery": [
+      { "src": "/uploads/projects/layla-omar-wedding-film/g1.jpg", "alt": "تفاصيل فستان الزفاف" },
+      { "src": "/uploads/projects/layla-omar-wedding-film/g2.jpg", "alt": "قاعة الحفل بإضاءة ذهبية" }
+    ],
+    "beforeAfter": []
+  },
+  "en": {
+    "title": "Layla & Omar — wedding film",
+    "summary": "A five-minute cinematic wedding film plus a reel for social media.",
+    "client": "Private family (sample name)",
+    "role": "Video & photo, editing",
+    "brief": "Document the wedding day in a calm, natural style that focuses on emotion rather than spectacle, while respecting the family's privacy.",
+    "process": "Covered the preparations, henna night and wedding day with subtle flash in the hall, and built the edit around the couple's own words.",
+    "result": "Film delivered in 3 weeks, and a highlight reel within 48 hours of the party for the family to share.",
+    "whatIDid": ["Video & photo coverage", "5-minute film", "60-second reel", "300 edited photos"],
+    "coverAlt": "Couple's hands with henna, held together in warm light",
+    "metrics": [
+      { "label": "Hours of coverage", "value": 14 },
+      { "label": "Edited photos", "value": 300 },
+      { "label": "Hours to reel", "value": 48 }
+    ],
+    "gallery": [
+      { "src": "/uploads/projects/layla-omar-wedding-film/g1.jpg", "alt": "Wedding dress details" },
+      { "src": "/uploads/projects/layla-omar-wedding-film/g2.jpg", "alt": "Wedding hall in golden light" }
+    ],
+    "beforeAfter": []
+  }
+}

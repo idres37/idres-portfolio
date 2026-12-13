@@ -1,0 +1,154 @@
+# ─────────────────────────────────────────────────────────────
+#  Netlify config — static export (no server runtime needed).
+#  Docs: DEPLOYMENT.md
+# ─────────────────────────────────────────────────────────────
+
+[build]
+  command   = "npm run images && npm test && npm run build"
+  publish   = "out"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # The site is a pure static export (output: "export"); skip Netlify's Next.js server adapter.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+[functions]
+  node_bundler = "esbuild"
+
+# ── Redirects ────────────────────────────────────────────────
+# Language detection on the bare domain. English browsers → /en/, everyone else → /ar/ (default).
+[[redirects]]
+  from = "/"
+  to = "/en/"
+  status = 302
+  force = true
+  conditions = { Language = ["en"] }
+
+[[redirects]]
+  from = "/"
+  to = "/ar/"
+  status = 302
+  force = true
+
+# Private client galleries: /ar/client/<gallery-id>/ is served by the one static client page.
+[[redirects]]
+  from = "/ar/client/*"
+  to = "/ar/client/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/en/client/*"
+  to = "/en/client/index.html"
+  status = 200
+
+# Old/likely URLs → real pages (add your own here)
+[[redirects]]
+  from = "/cv"
+  to = "/cv/idres-alsharif-cv.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/hire"
+  to = "/en/hire/"
+  status = 301
+
+# Per-language 404 pages (must stay last).
+[[redirects]]
+  from = "/ar/*"
+  to = "/ar/lost/"
+  status = 404
+
+[[redirects]]
+  from = "/en/*"
+  to = "/en/lost/"
+  status = 404
+
+# ── Security headers ─────────────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Cross-Origin-Opener-Policy = "same-origin"
+    # Next.js static export uses small inline bootstrap scripts, hence 'unsafe-inline' for scripts.
+    # Add the host of any new embed / analytics / video CDN here.
+    Content-Security-Policy = """
+      default-src 'self';
+      script-src 'self' 'unsafe-inline' https://plausible.io https://cloud.umami.is https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/;
+      style-src 'self' 'unsafe-inline';
+      img-src 'self' data: blob: https:;
+      font-src 'self';
+      media-src 'self' https: blob:;
+      connect-src 'self' https://plausible.io https://cloud.umami.is https://api-gateway.umami.dev;
+      frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://cal.com https://app.cal.com https://www.google.com/recaptcha/ https://recaptcha.google.com;
+      object-src 'none';
+      base-uri 'self';
+      form-action 'self';
+      frame-ancestors 'none';
+      upgrade-insecure-requests
+    """
+
+# Decap CMS needs its CDN script + GitHub API.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://api.netlify.com https://unpkg.com https://raw.githubusercontent.com; frame-src 'self' https://api.netlify.com https://github.com; font-src 'self' data: https:"
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/*/client/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/*/insights/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# ── Caching ──────────────────────────────────────────────────
+# Fingerprinted / content-addressed files: cache for a year.
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/_img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/og/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/uploads/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/*.vcf"
+  [headers.values]
+    Content-Type = "text/vcard; charset=utf-8"
+    Content-Disposition = "attachment; filename=\"idres-alsharif.vcf\""
+
+[[headers]]
+  for = "/*.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"

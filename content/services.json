@@ -1,0 +1,60 @@
+{
+  "services": [
+    { "id": "photography", "icon": "camera", "title": { "ar": "تصوير فوتوغرافي", "en": "Photography" }, "description": { "ar": "منتجات، طعام، عقارات، فعاليات وبورتريه — صور تبيع.", "en": "Products, food, real estate, events and portraits — images that sell." } },
+    { "id": "video", "icon": "film", "title": { "ar": "إنتاج فيديو", "en": "Video production" }, "description": { "ar": "أفلام تعريفية وإعلانية ووثائقية، من الفكرة حتى التسليم.", "en": "Brand, ad and documentary films, from idea to delivery." } },
+    { "id": "editing", "icon": "scissors", "title": { "ar": "مونتاج وتلوين", "en": "Editing & grading" }, "description": { "ar": "عندك اللقطات؟ أحوّلها إلى قصة واضحة بألوان سينمائية.", "en": "Have footage? I turn it into a clear story with a cinematic grade." } },
+    { "id": "reels", "icon": "phone", "title": { "ar": "ريلز وسوشيال ميديا", "en": "Reels & social" }, "description": { "ar": "ريلز عمودية بخطاف قوي في أول ثانيتين، شهرياً أو حسب الحملة.", "en": "Vertical reels with a strong two-second hook — monthly or per campaign." } },
+    { "id": "branding", "icon": "pen", "title": { "ar": "هوية بصرية وشعارات", "en": "Branding & logos" }, "description": { "ar": "شعار عربي/لاتيني وهوية متكاملة تعمل في كل مكان.", "en": "Bilingual logos and complete identities that work everywhere." } }
+  ],
+  "packages": [
+    {
+      "id": "reels-starter", "service": "reels", "highlight": true,
+      "name": { "ar": "باقة الريلز الشهرية", "en": "Monthly reels" },
+      "price": { "ar": "من 1,400 د.ل / شهرياً", "en": "From 1,400 LYD / month" },
+      "description": { "ar": "الأنسب للمطاعم والمتاجر والعيادات التي تحتاج محتوى ثابتاً.", "en": "Best for restaurants, shops and clinics that need steady content." },
+      "includes": { "ar": ["4 ريلز عمودية 9:16", "يوم تصوير واحد", "أفكار وسكربت", "أغلفة مصممة", "تعديلان لكل ريل"], "en": ["4 vertical 9:16 reels", "One shoot day", "Concepts & script", "Designed covers", "Two revisions per reel"] }
+    },
+    {
+      "id": "brand-film", "service": "video", "highlight": false,
+      "name": { "ar": "فيلم تعريفي", "en": "Brand film" },
+      "price": { "ar": "من 3,000 د.ل", "en": "From 3,000 LYD" },
+      "description": { "ar": "فيلم 60–120 ثانية يعرّف بنشاطك ويبني الثقة.", "en": "A 60–120 second film that introduces your business and builds trust." },
+      "includes": { "ar": ["يوم تصوير كامل", "مقابلة مع صوت احترافي", "تلوين سينمائي", "3 نسخ قصيرة للإعلانات", "ترجمة عربي/إنجليزي"], "en": ["Full shoot day", "Interview with pro audio", "Cinematic grade", "3 short ad cutdowns", "Arabic/English subtitles"] }
+    },
+    {
+      "id": "product-photo", "service": "photography", "highlight": false,
+      "name": { "ar": "تصوير منتجات", "en": "Product photography" },
+      "price": { "ar": "من 900 د.ل", "en": "From 900 LYD" },
+      "description": { "ar": "صور متجر وإعلانات بخلفيات نظيفة وإضاءة احترافية.", "en": "Store and ad images with clean backgrounds and pro lighting." },
+      "includes": { "ar": ["حتى 10 منتجات", "3 زوايا لكل منتج", "ريتاتش", "خلفية بيضاء + صورة أجواء", "تسليم خلال 5 أيام"], "en": ["Up to 10 products", "3 angles per product", "Retouching", "White background + lifestyle shot", "5-day delivery"] }
+    },
+    {
+      "id": "edit-only", "service": "editing", "highlight": false,
+      "name": { "ar": "مونتاج فقط", "en": "Editing only" },
+      "price": { "ar": "من 400 د.ل", "en": "From 400 LYD" },
+      "description": { "ar": "أرسل لقطاتك وأعيدها لك جاهزة للنشر.", "en": "Send your footage and get it back ready to publish." },
+      "includes": { "ar": ["مونتاج حتى دقيقة", "تصحيح ألوان", "موسيقى مرخصة", "تعديلان"], "en": ["Edit up to 1 minute", "Colour correction", "Licensed music", "Two revisions"] }
+    },
+    {
+      "id": "identity", "service": "branding", "highlight": false,
+      "name": { "ar": "هوية بصرية", "en": "Brand identity" },
+      "price": { "ar": "من 1,800 د.ل", "en": "From 1,800 LYD" },
+      "description": { "ar": "شعار ونظام بصري جاهز للطباعة والسوشيال ميديا.", "en": "A logo and visual system ready for print and social." },
+      "includes": { "ar": ["3 اتجاهات للشعار", "ألوان وخطوط", "كرت وورق رسمي", "6 قوالب سوشيال", "دليل استخدام مختصر"], "en": ["3 logo directions", "Colours & typography", "Business card & letterhead", "6 social templates", "Short brand guide"] }
+    }
+  ],
+  "process": [
+    { "title": { "ar": "الفكرة والبريف", "en": "Brief" }, "body": { "ar": "مكالمة أو رسالة واتساب نحدد فيها الهدف والجمهور والميزانية، ثم أرسل عرضاً مكتوباً.", "en": "A call or WhatsApp chat to define the goal, audience and budget, then a written proposal." }, "duration": { "ar": "1–2 يوم", "en": "1–2 days" } },
+    { "title": { "ar": "التصوير", "en": "Shoot" }, "body": { "ar": "خطة لقطات واضحة، ومعدات احترافية، وأقل إزعاج ممكن لعملك.", "en": "A clear shot list, pro gear and as little disruption to your business as possible." }, "duration": { "ar": "نصف يوم – يومان", "en": "Half day – 2 days" } },
+    { "title": { "ar": "المونتاج", "en": "Edit" }, "body": { "ar": "مونتاج وتلوين وتصميم، مع جولتين من التعديلات.", "en": "Editing, grading and design, with two rounds of revisions." }, "duration": { "ar": "3–10 أيام", "en": "3–10 days" } },
+    { "title": { "ar": "التسليم", "en": "Deliver" }, "body": { "ar": "ملفات جاهزة لكل منصة عبر معرض خاص محمي بكلمة مرور.", "en": "Files ready for every platform, delivered in a private password-protected gallery." }, "duration": { "ar": "نفس اليوم", "en": "Same day" } }
+  ],
+  "faq": [
+    { "q": { "ar": "كيف تحدد الأسعار؟", "en": "How do you price projects?" }, "a": { "ar": "حسب أيام التصوير، وعدد المخرجات، والتعديلات، وحقوق الاستخدام. استخدم حاسبة الأسعار للحصول على نطاق تقريبي فوراً، ثم أؤكد السعر النهائي كتابةً.", "en": "By shoot days, number of deliverables, revisions and usage rights. Use the quote builder for an instant range; I confirm the final price in writing." } },
+    { "q": { "ar": "كم يستغرق التسليم؟", "en": "How long is delivery?" }, "a": { "ar": "الصور خلال 3–5 أيام، الريلز خلال 2–4 أيام، والأفلام خلال 1–3 أسابيع. يتوفر تسليم مستعجل برسوم إضافية.", "en": "Photos in 3–5 days, reels in 2–4 days, films in 1–3 weeks. Rush delivery is available for an extra fee." } },
+    { "q": { "ar": "كم عدد التعديلات؟", "en": "How many revisions?" }, "a": { "ar": "جولتان من التعديلات مشمولتان في كل باقة. التعديلات الإضافية بسعر الساعة.", "en": "Two rounds of revisions are included in every package. Extra rounds are billed hourly." } },
+    { "q": { "ar": "من يملك حقوق الاستخدام؟", "en": "Who owns the usage rights?" }, "a": { "ar": "تحصل على حق استخدام تجاري كامل للمواد على منصاتك وإعلاناتك. أحتفظ بحق عرض العمل في ملفي ما لم نتفق على غير ذلك.", "en": "You get full commercial usage on your channels and ads. I keep the right to show the work in my portfolio unless we agree otherwise." } },
+    { "q": { "ar": "هل تعمل خارج بنغازي؟", "en": "Do you work outside Benghazi?" }, "a": { "ar": "نعم، في كل ليبيا مع رسوم تنقل، وأقبل مشاريع المونتاج والتصميم عن بُعد من الخليج.", "en": "Yes — anywhere in Libya with a travel fee, and remote editing/design for Gulf clients." } },
+    { "q": { "ar": "كيف أحجز؟", "en": "How do I book?" }, "a": { "ar": "أرسل رسالة واتساب أو املأ نموذج التواصل. يُثبّت الموعد بعربون 30%.", "en": "Send a WhatsApp message or fill in the contact form. Dates are confirmed with a 30% deposit." } }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "slug": "atlas-coffee-identity",
+  "placeholder": true,
+  "year": 2024,
+  "category": "branding",
+  "industries": ["brands", "restaurants"],
+  "featured": true,
+  "order": 6,
+  "cover": "/uploads/projects/atlas-coffee-identity/cover.jpg",
+  "tools": ["Illustrator", "Photoshop", "Sony A7 IV"],
+  "ar": {
+    "title": "أطلس كوفي — هوية بصرية",
+    "summary": "شعار وهوية كاملة لمقهى مختص في البيضاء، من الأكواب حتى إنستغرام.",
+    "client": "أطلس كوفي (اسم تجريبي)",
+    "role": "تصميم هوية، تصوير منتجات",
+    "brief": "مقهى جديد يريد هوية تبدو عالمية لكنها قريبة من المدينة، تعمل على الأكواب واللافتة والسوشيال ميديا.",
+    "process": "بحث بصري، ثلاثة اتجاهات للشعار، ثم نظام ألوان وخطوط عربية/لاتينية متناسقة، وتصوير المنتجات بالهوية الجديدة.",
+    "result": "افتتاح بهوية متكاملة، ونمو حساب إنستغرام إلى 8 آلاف متابع خلال ثلاثة أشهر.",
+    "whatIDid": ["شعار عربي/لاتيني", "نظام ألوان وخطوط", "تصميم أكواب وتغليف", "قوالب سوشيال ميديا", "تصوير المنتجات"],
+    "coverAlt": "كوب قهوة يحمل شعار أطلس على خلفية داكنة",
+    "metrics": [
+      { "label": "متابع في 3 أشهر", "value": 8000 },
+      { "label": "عنصر مصمم", "value": 24 }
+    ],
+    "gallery": [
+      { "src": "/uploads/projects/atlas-coffee-identity/g1.jpg", "alt": "لوحة الشعار والألوان" },
+      { "src": "/uploads/projects/atlas-coffee-identity/g2.jpg", "alt": "أكواب وتغليف بالهوية الجديدة" },
+      { "src": "/uploads/projects/atlas-coffee-identity/g3.jpg", "alt": "قالب منشور إنستغرام" }
+    ],
+    "beforeAfter": []
+  },
+  "en": {
+    "title": "Atlas Coffee — brand identity",
+    "summary": "Logo and full identity for a specialty café in Al-Bayda, from cups to Instagram.",
+    "client": "Atlas Coffee (sample name)",
+    "role": "Identity design, product photography",
+    "brief": "A new café wanted an identity that feels international but local, working on cups, signage and social media.",
+    "process": "Visual research, three logo directions, then a colour system and matching Arabic/Latin typography, and product photography in the new identity.",
+    "result": "Opened with a complete identity; Instagram grew to 8k followers in three months.",
+    "whatIDid": ["Bilingual logo", "Colour & type system", "Cups & packaging", "Social templates", "Product photography"],
+    "coverAlt": "Coffee cup with the Atlas logo on a dark background",
+    "metrics": [
+      { "label": "Followers in 3 months", "value": 8000 },
+      { "label": "Designed assets", "value": 24 }
+    ],
+    "gallery": [
+      { "src": "/uploads/projects/atlas-coffee-identity/g1.jpg", "alt": "Logo and colour board" },
+      { "src": "/uploads/projects/atlas-coffee-identity/g2.jpg", "alt": "Cups and packaging in the new identity" },
+      { "src": "/uploads/projects/atlas-coffee-identity/g3.jpg", "alt": "Instagram post template" }
+    ],
+    "beforeAfter": []
+  }
+}

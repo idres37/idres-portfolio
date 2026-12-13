@@ -1,0 +1,52 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# next.js
+/.next/
+/out/
+/build
+
+# generated at build time (scripts/optimize-images.mjs)
+/public/_img/
+/src/generated/images.json
+
+# Netlify
+.netlify/
+
+# private client-gallery manifests — NEVER commit (uploaded to Netlify Blobs)
+/private-galleries/*
+!/private-galleries/README.md
+!/private-galleries/example.json
+
+# misc
+.DS_Store
+Thumbs.db
+*.pem
+
+# debug
+npm-debug.log*
+
+# env files
+.env*
+!.env.example
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# never commit raw footage
+*.mp4
+!/public/uploads/previews/*.mp4
+*.MP4
+*.mov
+*.MOV
+/public/og/
