@@ -110,12 +110,12 @@ Captions (`.vtt`) and chapters work for MP4 files. Chapters also work for YouTub
 | Instagram block | `content/social.json` → `instagram` | 6 square images that link to your posts. No Instagram script loads, which keeps it fast and private. |
 | Testimonials and client logos | `content/testimonials.json` | Optional `video` (vertical works). Logos as light-coloured SVG/PNG. |
 | Services, packages, process, FAQ | `content/services.json` | Package price labels are text, e.g. "from 1,500 LYD". |
-| Quote-builder prices | `src/config/pricing.ts` | Code file. Change only the numbers. |
+| Quote-builder prices | `content/pricing.json` | Dashboard → الإعدادات / Settings → Quote builder prices. |
 | Industry landing pages | `content/industries.json` | Their SEO titles and keywords drive local search ("تصوير فيديو بنغازي"). |
 | About, timeline, skills, tools, Hire-me, CV | `content/about.json` | Regenerate the CV PDF afterwards (below). |
 | Gear page | `content/gear.json` | Images in `public/uploads/gear/` |
 | Journal and behind the scenes | `content/journal/<slug>.json` | `"bts": true` also shows the post on the About page. |
-| Contact details, availability, stats | `src/config/site.ts` | See the README section "Common edits". |
+| Contact details, availability, socials, stats | `content/settings.json` | Dashboard → الإعدادات / Settings → Contact, availability & numbers. |
 
 ### CV PDF
 
