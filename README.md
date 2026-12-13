@@ -10,7 +10,7 @@ The site is built to turn visitors into **WhatsApp messages, booking requests an
 | Guide | For |
 | --- | --- |
 | [CONTENT_GUIDE.md](CONTENT_GUIDE.md) | Adding projects, photos, reels and journal posts, editing without code (Decap CMS), private client galleries |
-| [DEPLOYMENT.md](DEPLOYMENT.md) | Netlify setup, domain, forms, environment variables, post-deploy checklist, Google Business Profile |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Cloudflare Pages setup, domain, contact form, secrets, post-deploy checklist, Google Business Profile |
 | [.env.example](.env.example) | Every optional setting and secret |
 
 ---
@@ -23,8 +23,8 @@ The site is built to turn visitors into **WhatsApp messages, booking requests an
 | **Tailwind CSS v4** | Design tokens live in one place (`src/app/globals.css`). |
 | **next-intl** | Arabic and English routes (`/ar/…`, `/en/…`), `dir="rtl"`/`ltr`, translated UI strings, hreflang. |
 | **JSON content + zod** | Content is plain files in `content/`. It is validated at build time, so a typo fails the build instead of breaking a page. |
-| **Decap CMS (GitHub backend)** | Edit content in the browser at `/admin/`. Every save is a commit. It does not use Netlify Identity or Git Gateway. |
-| **Netlify** | Static hosting plus **Netlify Forms** (contact form), **Functions** (private galleries, insights) and **Blobs** (gallery data and comments). The free tier is enough. |
+| **Decap CMS (GitHub backend)** | Edit content in the browser at `/admin/`. Every save is a commit. Login runs through two small Pages Functions (`functions/api/auth.ts`, `callback.ts`). It does not use Netlify Identity or Git Gateway. |
+| **Cloudflare Pages** | Static hosting plus **Pages Functions** (`functions/`: contact form, private galleries, insights, dashboard login) and one **KV** namespace (gallery data, comments, form backups). The free tier is enough. |
 | **sharp** build pipeline | Every image becomes AVIF/WebP/JPG at up to 4 widths, with a blur placeholder. Open Graph images are generated for each project. |
 | **No animation library** | Fades, slide-ups, image zoom and page transitions are CSS plus one IntersectionObserver, and they respect `prefers-reduced-motion`. Framer Motion was skipped on purpose to keep JavaScript small for phones on slow networks. |
 
@@ -42,13 +42,13 @@ npm run build
 npm run preview
 ```
 
-`build` optimises the images, generates the OG images and exports the site to `./out`. `preview` serves `./out` like Netlify on http://localhost:3100.
+`build` optimises the images, generates the OG images and exports the site to `./out`. `preview` serves `./out` like Cloudflare Pages on http://localhost:3100.
 
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Development server (runs `images` first). |
 | `npm run build` | Production static export into `out/`. |
-| `npm run preview` | Netlify-like local server for `out/` (redirects, 404s, form POSTs). The gallery and insights APIs need `netlify dev`. |
+| `npm run preview` | Local server for `out/` (redirects, 404s, form POSTs). The gallery and insights APIs need `npm run dev:functions` (wrangler). |
 | `npm run images` | Encode new or changed images in `public/uploads/` and regenerate OG images and icons. |
 | `npm run placeholders` | Re-create the grey placeholder images (only missing ones; `-- --force` for all). |
 | `npm test` | Unit tests (Vitest): quote builder, WhatsApp links, form validation, gallery auth, content and translation checks. |
@@ -77,8 +77,9 @@ src/messages/ar.json en.json ← UI text
 src/app/[locale]/…       ← pages
 src/components/          ← server components (client/ = interactive ones)
 src/lib/                 ← content loading, SEO/schema.org, WhatsApp, quote maths, gallery auth
-netlify/functions/       ← private gallery + insights APIs
-netlify.toml             ← build, redirects, security headers, caching
+functions/                ← Cloudflare Pages Functions: contact, galleries, insights, CMS login
+wrangler.toml            ← Pages project settings (KV binding)
+public/_headers, _redirects ← security headers, caching, redirects
 private-galleries/       ← your local gallery definitions (git-ignored)
 tests/unit tests/e2e     ← Vitest + Playwright
 ```
@@ -92,7 +93,7 @@ tests/unit tests/e2e     ← Vitest + Playwright
 | `/reels/` | 9:16 reels in a phone frame |
 | `/services/` | Services, packages, **instant quote builder**, **"Which package fits?" finder**, 4-step process, FAQ |
 | `/about/` | Story, timeline, skills, tools, gear teaser, behind the scenes |
-| `/contact/` | Form (Netlify Forms), WhatsApp, availability, Cal.com booking (optional) |
+| `/contact/` | Form (/api/contact), WhatsApp, availability, Cal.com booking (optional) |
 | `/hire/` | For employers (English-first in the nav): profile, CV download, key results, LinkedIn, intro video, **portfolio PDF builder** (`/portfolio-pdf/`) |
 | `/industries/<id>/` | Restaurants, clinics, real estate, events, brands. These are local-SEO landing pages. |
 | `/journal/` | Blog and behind-the-scenes posts |
@@ -111,7 +112,7 @@ Everything below can be edited from the dashboard at `/admin/` (Settings), or di
 - **Prices**: `content/pricing.json` (quote builder) and `content/services.json` (package cards).
 - **Results counters**: `content/settings.json` → `stats`.
 
-Netlify runs the unit tests before every build, so an invalid value saved from the dashboard (e.g. a WhatsApp number with spaces) stops that deploy and the live site keeps the previous version.
+Cloudflare runs the unit tests before every build, so an invalid value saved from the dashboard (e.g. a WhatsApp number with spaces) stops that deploy and the live site keeps the previous version.
 
 ## Adding a language
 
@@ -119,7 +120,7 @@ Netlify runs the unit tests before every build, so an invalid value saved from t
 2. Copy `src/messages/en.json` to `src/messages/<code>.json` and translate it. A unit test checks that the keys match.
 3. Content files carry `ar` and `en` objects. Add a `<code>` object to each, add it to the zod schemas in `src/lib/schemas.ts` (`loc`, `locList`, `projectFileSchema`, `journalSchema`), and update the `locale === "ar" ? ar : en` picks in `src/lib/content.ts`.
 4. Add the hreflang code in `src/lib/seo.ts` → `alternates`, and an OG locale in `pageMeta`.
-5. Add redirect and 404 rules for `/<code>/*` in `netlify.toml` and `scripts/serve-out.mjs`.
+5. Add the `/<code>/` rules in `functions/index.ts`, `functions/[locale]/client`, `public/_routes.json`, `scripts/postbuild.mjs` (404 page) and `scripts/serve-out.mjs`.
 6. Add the new object to the collections in `public/admin/config.yml`.
 
 ## Quality

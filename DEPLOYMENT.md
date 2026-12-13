@@ -1,11 +1,12 @@
-# Deployment (Netlify)
+# Deployment (Cloudflare Pages)
 
-The site is a static export, built into `out/`. Netlify serves it and adds forms, functions and redirects.
-Everything below fits in Netlify's **free** plan.
+The site is a static export, built into `out/`. Cloudflare Pages serves it, and the small server-side parts
+(contact form, private galleries, insights, dashboard login) run as **Pages Functions** from `functions/`.
+Everything below fits in Cloudflare's **free** plan: unlimited bandwidth, 500 builds a month, 100,000 function calls a day.
 
 ## Before the first deploy
 
-1. Replace the placeholders in `src/config/site.ts`: WhatsApp number, phone, email, social links and `url`.
+1. Replace the placeholders: `content/settings.json` (WhatsApp, email, social links) or use the dashboard at `/admin/`.
    Search the repo for `TODO(placeholder)`.
 2. Put your real CV text in `content/about.json`. Then run `npm run build` and `npm run cv:pdf` (see CONTENT_GUIDE.md).
 3. Check that it builds and the tests pass. Run these one after another:
@@ -24,79 +25,77 @@ npm run test:e2e
 
 ## 1. Push to GitHub
 
-1. Create an **empty** repository on GitHub, e.g. `idres-portfolio` (private or public).
-2. In the project folder, run:
+`.gitignore` already keeps out `node_modules`, the build output, generated images, `.env*` files, raw video files and your private gallery files.
+The repository for this site is `idres37/idres-portfolio` (public, so no paid plan is needed anywhere).
+
+## 2. Create the Pages project (connected to GitHub)
+
+1. https://dash.cloudflare.com → **Workers & Pages → Create → Pages → Connect to Git** → pick the repository and the `main` branch.
+2. Build settings:
+   - Framework preset: **None**
+   - Build command: `npm run images && npm test && npm run build`
+   - Build output directory: `out`
+   - Environment variables: `NODE_VERSION = 22` and `NEXT_PUBLIC_SITE_URL = https://YOUR-DOMAIN`
+3. **Save and Deploy**. The first build takes about 3–5 minutes because it encodes every image.
+4. `wrangler.toml` in the repo declares the KV storage binding (`DATA`) and the public GitHub app id, so you do not set those by hand.
+   Create the KV namespace once with `npx wrangler kv namespace create idres-portfolio-data` and put its id in `wrangler.toml`.
+
+A project created with "Direct Upload" (`wrangler pages deploy`) can never be connected to Git later, so always create it from Git.
+Every push to `main` (including each "Publish" in the dashboard) rebuilds the site in about 2–4 minutes.
+
+## 3. Variables and secrets
+
+Secrets are set from a terminal, one at a time (the value is asked for, never stored in the repo):
 
 ```powershell
-git init
-git add .
-git commit -m "Portfolio site"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/idres-portfolio.git
-git push -u origin main
+npx wrangler pages secret put GALLERY_SECRET --project-name idres-alsharif
 ```
 
-`.gitignore` already keeps out `node_modules`, the build output, generated images, `.env*` files, raw video files and your private gallery files.
-
-## 2. Connect the repo in Netlify
-
-1. https://app.netlify.com → **Add new site → Import an existing project → GitHub** → pick the repo.
-2. The build settings are read from `netlify.toml`, so leave the form as it is:
-   - Build command: `npm run build`
-   - Publish directory: `out`
-   - Functions directory: `netlify/functions`
-   - Node version: 22
-3. **Deploy**. The first build takes about 3–5 minutes because it encodes every image; later builds are faster.
-
-`netlify.toml` sets `NETLIFY_NEXT_PLUGIN_SKIP=true`. This is a pure static site and doesn't need Netlify's Next.js server adapter.
-
-## 3. Environment variables
-
-Netlify → **Site configuration → Environment variables**. All of them are optional; add only what you use.
-`.env.example` explains each one.
-
-| Variable | Needed for |
+| Name | Needed for |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Your final domain (canonical links, sitemap, Open Graph). **Set this.** |
-| `NEXT_PUBLIC_SHOWREEL_MP4` | Hero video loop |
-| `NEXT_PUBLIC_CAL_LINK` | Booking calendar on the contact page |
-| `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` or `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Analytics |
-| `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`, `SITE_RECAPTCHA_KEY`, `SITE_RECAPTCHA_SECRET` | Optional reCAPTCHA on the contact form |
-| `GALLERY_SECRET` | Private client galleries |
-| `ADMIN_PASSWORD`, `PLAUSIBLE_API_KEY` | `/insights/` dashboard |
+| `GALLERY_SECRET` | Private client galleries (random, 32+ characters: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`) |
+| `ADMIN_PASSWORD` | Uploading galleries (`npm run gallery:upload`) and the `/en/insights/` dashboard |
+| `GITHUB_CLIENT_SECRET` | Login to `/admin/` (secret of the GitHub OAuth app; its public id is in `wrangler.toml`) |
+| `RESEND_API_KEY`, `CONTACT_TO_EMAIL` | Email notification for every contact-form message (see section 6) |
+| `RECAPTCHA_SECRET` | Optional reCAPTCHA on the contact form |
+| `PLAUSIBLE_API_KEY`, `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | `/insights/` dashboard data |
 
-`NEXT_PUBLIC_*` values are built into the pages. After changing one, trigger a new deploy (**Deploys → Trigger deploy**).
+Build-time values (`NEXT_PUBLIC_*`, see `.env.example`) go in **Settings → Variables and Secrets → Build** in the Cloudflare dashboard.
+After changing one, trigger a new deploy.
 
 ## 4. Domain and HTTPS
 
-1. **Domain management → Add a domain**, e.g. `idres-alsharif.com` (a `.com` or `.ly`).
-2. Either point your registrar's nameservers to Netlify DNS (simplest), or add the records Netlify shows: `A` for the root domain and `CNAME www`.
-3. HTTPS: Netlify issues a free Let's Encrypt certificate automatically. Then turn on **Force HTTPS**.
-4. Update `NEXT_PUBLIC_SITE_URL` and `site_url` in `public/admin/config.yml` to the new domain, and redeploy.
+1. **Custom domains → Set up a custom domain**, e.g. `idres-alsharif.com`. If the domain is not on Cloudflare yet, Cloudflare guides you to add it (free) and change the nameservers at your registrar.
+2. HTTPS is automatic.
+3. Update `NEXT_PUBLIC_SITE_URL`, `base_url` and `site_url` in `public/admin/config.yml`, and the redirect URI of your GitHub OAuth app (`https://YOUR-DOMAIN/api/callback`), then redeploy.
 
-## 5. Redirects (already in `netlify.toml`)
+## 5. Redirects and headers
+
+Redirects live in `public/_redirects` (static) and `functions/` (dynamic); headers live in `public/_headers`.
 
 | From | To |
 | --- | --- |
-| `/` | `/en/` for browsers set to English, otherwise `/ar/` (302) |
-| `/ar/client/<id>/`, `/en/client/<id>/` | the gallery page (rewrite) |
+| `/` | `/en/` for browsers set to English, otherwise `/ar/` (302, `functions/index.ts`) |
+| `/ar/client/<id>/`, `/en/client/<id>/` | the gallery page (`functions/[locale]/client`) |
 | `/cv` | the CV PDF |
 | `/hire` | `/en/hire/` |
-| unknown `/ar/…`, `/en/…` | the Arabic / English 404 page |
+| unknown URLs | a bilingual 404 page (`out/404.html`, written by `scripts/postbuild.mjs`) |
 
-Add your own short links in the same file (e.g. `/ig` → `/ar/?utm_source=instagram`).
+Add your own short links in `public/_redirects` (e.g. `/ig https://instagram.com/idres_alsharif 302`).
 
-## 6. Contact form (Netlify Forms)
+## 6. Contact form
 
-The form is detected automatically from `public/__forms.html` on each deploy.
+The form posts to `/api/contact` (`functions/api/contact.ts`).
 
-1. **Forms** tab → confirm a form named **contact** appears after the first deploy. If it doesn't, check **Forms → Enable form detection**.
-2. **Email notifications**: Site configuration → **Notifications → Emails and webhooks → Form submission notifications → Add notification → Email**. Enter your email and choose the form `contact`.
-3. **Spam**: honeypot and Netlify's built-in Akismet filter are always on. Suspected spam goes to **Forms → Spam submissions**; check it once a week.
-4. **Optional reCAPTCHA v2**: create keys at https://www.google.com/recaptcha/admin (type "Checkbox v2", add your domain). Add the three variables from section 3, add `data-netlify-recaptcha="true"` to the `<form>` in `public/__forms.html`, and redeploy.
-   Only do this when spam actually becomes a problem: the honeypot is usually enough, and the checkbox slows real clients down.
+1. Every valid message is saved in KV for 90 days (Cloudflare dashboard → **Storage & Databases → KV → idres-portfolio-data**, keys starting with `contact:`).
+2. **Email notification** (recommended): create a free account at https://resend.com, make an API key, then set two secrets:
+   `RESEND_API_KEY` and `CONTACT_TO_EMAIL` (your own email, the one used for the Resend account). Without a verified domain, Resend only
+   delivers to the account owner's address, which is exactly what you need here.
+3. **Spam**: a hidden honeypot field and a per-visitor limit (5 messages per minute) are always on.
+4. **Optional reCAPTCHA v2**: create keys at https://www.google.com/recaptcha/admin (type "Checkbox v2"). Set `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`
+   as a build variable and `RECAPTCHA_SECRET` as a secret. Only do this when spam really becomes a problem.
 
-The free plan includes 100 submissions per month. Most inquiries will arrive on WhatsApp anyway.
+Most inquiries will arrive on WhatsApp anyway.
 
 ## 7. Speed on the free tier
 
@@ -108,7 +107,7 @@ The free plan includes 100 submissions per month. Most inquiries will arrive on 
 
 - [ ] `https://YOUR-DOMAIN/` redirects to `/ar/` (and to `/en/` from an English browser).
 - [ ] The language switch keeps you on the same page. Arabic is right-to-left, English left-to-right.
-- [ ] Send a test message from `/ar/contact/` and `/en/contact/`: the success message shows, it appears in **Forms**, and the email notification arrives.
+- [ ] Send a test message from `/ar/contact/` and `/en/contact/`: the success message shows, it appears in the KV namespace, and the email notification arrives (if Resend is set up).
 - [ ] The WhatsApp buttons open a chat with **your** number and a message that matches the page (project or package name).
 - [ ] `/en/hire/` → **Download CV** downloads the PDF, and the LinkedIn link is yours.
 - [ ] `/ar/card/` → "Save contact" adds you to a phone's contacts. Scan the QR code with a phone.
@@ -139,5 +138,5 @@ A Business Profile is the biggest single boost for searches like "مصور في 
 ## Updating the site later
 
 - Content: use `/admin/` or edit files and push. Every push to `main` redeploys automatically.
-- Deploy previews: open a pull request and Netlify builds a preview link, which is useful before big changes.
-- Roll back: **Deploys** → pick an older deploy → **Publish deploy**.
+- Preview: every branch and pull request gets its own preview link, which is useful before big changes.
+- Roll back: **Deployments** → pick an older deployment → **Rollback to this deployment**.
