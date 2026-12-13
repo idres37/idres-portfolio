@@ -39,6 +39,7 @@ GitHub repository (no API token or GitHub secret needed). Setup, once: Cloudflar
 
 - Build command: `npm test && npm run build`
 - Deploy command: `npx wrangler deploy`
+- Build caching: on. Preview builds (other branches): off.
 
 The unit tests run before the build, so a bad value saved from the dashboard stops the deploy and the live site keeps its
 previous version. Build logs: the Worker → **Deployments** (or **Builds**). `.github/workflows/ci.yml` runs the same
