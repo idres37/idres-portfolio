@@ -28,18 +28,21 @@ npm run test:e2e
 `.gitignore` already keeps out `node_modules`, the build output, generated images, `.env*` files, raw video files and your private gallery files.
 The repository for this site is `idres37/idres-portfolio` (public, so no paid plan is needed anywhere).
 
-## 2. Deploy (Cloudflare Workers + GitHub Actions)
+## 2. Deploy (Cloudflare Workers + Workers Builds)
 
 The live site is a Cloudflare **Worker with static assets**: `wrangler.toml` points at `out/` (the site), `worker/index.ts` (the server-side routes)
 and the KV namespace `DATA`. Address: https://idres-alsharif.e-alsharife.workers.dev
 
-**Automatic deploys (every push, including dashboard "Publish")** use `.github/workflows/deploy.yml`. One-time setup:
+**Automatic deploys (every push, including dashboard "Publish")** use Cloudflare **Workers Builds**, connected to the
+GitHub repository (no API token or GitHub secret needed). Setup, once: Cloudflare dashboard → Workers & Pages →
+`idres-alsharif` → **Settings → Builds → Connect** → GitHub → `idres37/idres-portfolio`, branch `main`, with:
 
-1. Cloudflare dashboard → **My Profile → API Tokens → Create Token** → template **Edit Cloudflare Workers** → account: yours → create, and copy the token.
-2. GitHub → the repository → **Settings → Secrets and variables → Actions → New repository secret**: name `CLOUDFLARE_API_TOKEN`, value = the token.
-3. Push anything (or **Actions → Deploy to Cloudflare → Run workflow**). The first run takes about 5 minutes.
+- Build command: `npm test && npm run build`
+- Deploy command: `npx wrangler deploy`
 
-The workflow runs the unit tests before deploying, so a bad value saved from the dashboard stops the deploy and the live site keeps its previous version.
+The unit tests run before the build, so a bad value saved from the dashboard stops the deploy and the live site keeps its
+previous version. Build logs: the Worker → **Deployments** (or **Builds**). `.github/workflows/ci.yml` runs the same
+tests on GitHub for every push, without deploying.
 
 **Manual deploy** from your computer (after `npx wrangler login`):
 
@@ -65,12 +68,12 @@ npx wrangler secret put GALLERY_SECRET
 | --- | --- |
 | `GALLERY_SECRET` | Private client galleries (random, 32+ characters: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`) |
 | `ADMIN_PASSWORD` | Uploading galleries (`npm run gallery:upload`) and the `/en/insights/` dashboard |
-| `GITHUB_CLIENT_SECRET` | Login to `/admin/` (secret of the GitHub OAuth app; its public id is in `wrangler.toml`) |
+| `GITHUB_CLIENT_SECRET` | Optional. Without it, `/admin/` login uses GitHub's device flow (a short code); with it, the classic one-click GitHub login |
 | `RESEND_API_KEY`, `CONTACT_TO_EMAIL` | Email notification for every contact-form message (see section 6) |
 | `RECAPTCHA_SECRET` | Optional reCAPTCHA on the contact form |
 | `PLAUSIBLE_API_KEY`, `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | `/insights/` dashboard data |
 
-Build-time values (`NEXT_PUBLIC_*`, see `.env.example`) go in `.github/workflows/deploy.yml` (`env:`). After changing one, push to redeploy.
+Build-time values (`NEXT_PUBLIC_*`, see `.env.example`) go in the Worker → **Settings → Builds → Build variables**. After changing one, push to redeploy.
 
 ## 4. Domain and HTTPS
 

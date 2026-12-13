@@ -189,7 +189,15 @@ With Plausible analytics turned on (`NEXT_PUBLIC_PLAUSIBLE_DOMAIN`), the site re
 ## 6. Editing without code (Decap CMS)
 
 The editor at `/admin/` saves straight to GitHub. Netlify Identity and Git Gateway are **not** used (they are deprecated).
-You log in with your GitHub account, through a GitHub OAuth app, with two small functions of this site doing the sign-in (`functions/api/auth.ts` and `callback.ts`).
+You log in with your GitHub account, through a GitHub OAuth app (`Idres Portfolio CMS`), with small functions of this site doing the sign-in (`functions/api/auth.ts`, `auth-device.ts`, `callback.ts`).
+
+**How login works now (no secret needed):** "Login with GitHub" opens a small window with an 8-character code.
+Press **Copy & open GitHub**, paste the code on GitHub, press **Continue** then **Authorize**. The window closes by itself
+and you stay logged in on that browser. (GitHub may first ask you to confirm by email: enter the code it sends you.)
+This uses GitHub's *device flow*, enabled in the OAuth app ("Enable Device Flow").
+
+Optional, for one-click login instead: generate a client secret in the OAuth app and set it with
+`npx.cmd wrangler secret put GITHUB_CLIENT_SECRET` (on Windows PowerShell use `npx.cmd`).
 
 **One-time setup (about 10 minutes)**
 
@@ -212,6 +220,6 @@ You log in with your GitHub account, through a GitHub OAuth app, with two small 
 - **Projects** and **Journal** are lists: "New Project" creates a new file. Fill the `slug` first (English, dashes).
 - **Site content** holds About/CV, Services, Testimonials, Industries, Gear and Social.
 - Images you upload go to `public/uploads/projects/<slug>/` automatically.
-- Each "Publish" is a commit, and the site updates after the Cloudflare build (2–4 minutes).
+- Each "Publish" is a commit, and the site updates after the Cloudflare build (about 3–6 minutes).
 
 To edit locally without logging in, run `npm run dev` and, in a second terminal, `npx decap-server`. Then open http://localhost:3000/admin/index.html.

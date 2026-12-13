@@ -17,6 +17,7 @@ import * as insights from "../functions/api/insights";
 import * as contact from "../functions/api/contact";
 import * as auth from "../functions/api/auth";
 import * as callback from "../functions/api/callback";
+import * as authDevice from "../functions/api/auth-device";
 
 type Handler = (ctx: Ctx) => Response | Promise<Response>;
 type Methods = Partial<Record<"GET" | "POST" | "PUT" | "DELETE", Handler>>;
@@ -35,6 +36,8 @@ const routes: Route[] = [
   route(/^\/api\/contact\/?$/, [], { POST: contact.onRequestPost }),
   route(/^\/api\/auth\/?$/, [], { GET: auth.onRequestGet }),
   route(/^\/api\/callback\/?$/, [], { GET: callback.onRequestGet }),
+  route(/^\/api\/auth\/device\/?$/, [], { POST: authDevice.onRequestPostStart }),
+  route(/^\/api\/auth\/device\/token\/?$/, [], { POST: authDevice.onRequestPostToken }),
 ];
 
 export default {
