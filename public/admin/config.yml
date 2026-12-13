@@ -3,7 +3,7 @@
 # Setup steps: CONTENT_GUIDE.md → "Editing without code (Decap CMS)".
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/idres-portfolio # TODO(placeholder): your GitHub "owner/repo"
+  repo: idres37/idres-portfolio
   branch: main
   # Netlify's OAuth proxy: add a GitHub OAuth app in Netlify → Site configuration → Access & security → OAuth
   base_url: https://api.netlify.com
