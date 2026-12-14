@@ -3,57 +3,120 @@
   "placeholder": true,
   "year": 2025,
   "category": "photography",
-  "industries": ["real-estate"],
+  "industries": [
+    "real-estate"
+  ],
   "featured": true,
   "order": 3,
   "cover": "/uploads/projects/corniche-residences/cover.jpg",
-  "tools": ["Sony A7 IV", "DJI Air 3S", "Lightroom", "Photoshop"],
+  "tools": [
+    "Sony A7 IV",
+    "DJI Air 3S",
+    "Lightroom",
+    "Photoshop"
+  ],
   "ar": {
-    "title": "شقق الكورنيش — تصوير عقاري",
-    "summary": "تصوير داخلي وخارجي وجوي لمشروع سكني على كورنيش بنغازي.",
-    "client": "شركة الكورنيش للتطوير (اسم تجريبي)",
-    "role": "تصوير فوتوغرافي وجوي، ريتاتش",
-    "brief": "المطوّر يحتاج إلى صور تبيع الشقق قبل اكتمال الحي، للكتيّب والإعلانات وصفحات العرض.",
-    "process": "تصوير الداخل بتقنية الدمج (HDR) للحفاظ على المنظر من النوافذ، ولقطات جوية وقت الغروب تُظهر القرب من البحر، ثم ريتاتش لإزالة مخلفات البناء.",
-    "result": "بيعت 60% من الوحدات المعروضة خلال الشهرين الأولين من إطلاق الحملة وفق المطوّر.",
-    "whatIDid": ["تصوير داخلي HDR", "تصوير جوي بالدرون", "ريتاتش وتنظيف المشهد", "صور جاهزة للطباعة والسوشيال"],
+    "title": "الماموث للمقاولات — تصوير المواقع وفيلم إعادة بناء مسجد",
+    "summary": "تصوير مواقع شركة مقاولات بقالب يحمل الشعار واسم الموقع والتاريخ، وفيلم وثائقي سينمائي عن إعادة بناء مسجد، إضافة إلى المخيمات ومطار الأبرق.",
+    "client": "شركة الماموث للمقاولات",
+    "role": "تصوير المواقع، تصوير الفيلم الوثائقي",
+    "brief": "توثيق مواقع عمل الشركة بصور موحّدة تحمل هويتها، وتوثيق إعادة بناء مسجد من البداية حتى الاكتمال.",
+    "process": "صور المواقع في قالب ثابت يضم الشعار واسم الموقع والتاريخ. فيلم المسجد يتتبّع المراحل كلها: المسجد القديم، ثم الهدم، ثم البناء، ثم المسجد مكتملاً، بصوت الموقع الحقيقي ودون تعليق صوتي.",
+    "result": "صور مواقع بقالب موحّد، وفيلم وثائقي لإعادة بناء المسجد، وتغطية المخيمات ومطار الأبرق.",
+    "whatIDid": [
+      "قالب صور للمواقع (الشعار، اسم الموقع، التاريخ)",
+      "فيلم المسجد: القديم، الهدم، البناء، المسجد مكتملاً",
+      "صوت الموقع الحقيقي دون تعليق صوتي",
+      "تصوير المخيمات ومطار الأبرق"
+    ],
     "coverAlt": "مبنى سكني حديث على الكورنيش وقت الغروب مع البحر في الخلفية",
     "metrics": [
-      { "label": "وحدات مباعة", "value": 60, "suffix": "%" },
-      { "label": "صورة مسلّمة", "value": 85 },
-      { "label": "يوم تسليم", "value": 4 }
+      {
+        "label": "وحدات مباعة",
+        "value": 60,
+        "suffix": "%"
+      },
+      {
+        "label": "صورة مسلّمة",
+        "value": 85
+      },
+      {
+        "label": "يوم تسليم",
+        "value": 4
+      }
     ],
     "gallery": [
-      { "src": "/uploads/projects/corniche-residences/g1.jpg", "alt": "صالة واسعة بإضاءة طبيعية ونافذة على البحر" },
-      { "src": "/uploads/projects/corniche-residences/g2.jpg", "alt": "لقطة جوية للمشروع والكورنيش" },
-      { "src": "/uploads/projects/corniche-residences/g3.jpg", "alt": "مطبخ حديث بتشطيبات رخامية" }
+      {
+        "src": "/uploads/projects/corniche-residences/g1.jpg",
+        "alt": "صالة واسعة بإضاءة طبيعية ونافذة على البحر"
+      },
+      {
+        "src": "/uploads/projects/corniche-residences/g2.jpg",
+        "alt": "لقطة جوية للمشروع والكورنيش"
+      },
+      {
+        "src": "/uploads/projects/corniche-residences/g3.jpg",
+        "alt": "مطبخ حديث بتشطيبات رخامية"
+      }
     ],
     "beforeAfter": [
-      { "before": "/uploads/projects/corniche-residences/ba-before.jpg", "after": "/uploads/projects/corniche-residences/ba-after.jpg", "label": "ريتاتش ودمج HDR: قبل وبعد" }
+      {
+        "before": "/uploads/projects/corniche-residences/ba-before.jpg",
+        "after": "/uploads/projects/corniche-residences/ba-after.jpg",
+        "label": "ريتاتش ودمج HDR: قبل وبعد"
+      }
     ]
   },
   "en": {
-    "title": "Corniche Residences — real estate photography",
-    "summary": "Interior, exterior and aerial photography for a residential project on the Benghazi corniche.",
-    "client": "Corniche Development Co. (sample name)",
-    "role": "Photography, aerials, retouching",
-    "brief": "The developer needed images that sell apartments before the neighbourhood was finished — for the brochure, ads and listings.",
-    "process": "Interiors shot with exposure blending to keep the sea view through the windows, sunset aerials that show how close the sea is, and retouching to remove construction debris.",
-    "result": "According to the developer, 60% of the listed units sold within the first two months of the campaign.",
-    "whatIDid": ["HDR interiors", "Drone aerials", "Retouch & scene clean-up", "Print- and social-ready exports"],
+    "title": "Al-Mammoth Contracting — site photography & a mosque rebuild film",
+    "summary": "Site photography for a contracting company in a branded template (logo, site name, date), a cinematic documentary of a mosque rebuild, plus camps and Al-Abraq airport.",
+    "client": "Al-Mammoth (contracting company)",
+    "role": "Site photography, documentary filming",
+    "brief": "Document the company's sites in consistent, branded photos, and follow a mosque rebuild from start to finish.",
+    "process": "Site photos in a fixed template with the logo, site name and date. The mosque film follows every stage: the old mosque, demolition, construction and the finished mosque, with real site sound and no voice-over.",
+    "result": "Branded site photos, a documentary of the mosque rebuild, and coverage of the camps and Al-Abraq airport.",
+    "whatIDid": [
+      "Branded site-photo template (logo, site name, date)",
+      "Mosque film: old mosque, demolition, construction, finished mosque",
+      "Real site sound, no voice-over",
+      "Camps and Al-Abraq airport"
+    ],
     "coverAlt": "Modern residential building on the corniche at sunset with the sea behind",
     "metrics": [
-      { "label": "Units sold", "value": 60, "suffix": "%" },
-      { "label": "Photos delivered", "value": 85 },
-      { "label": "Days to deliver", "value": 4 }
+      {
+        "label": "Units sold",
+        "value": 60,
+        "suffix": "%"
+      },
+      {
+        "label": "Photos delivered",
+        "value": 85
+      },
+      {
+        "label": "Days to deliver",
+        "value": 4
+      }
     ],
     "gallery": [
-      { "src": "/uploads/projects/corniche-residences/g1.jpg", "alt": "Bright living room with a window onto the sea" },
-      { "src": "/uploads/projects/corniche-residences/g2.jpg", "alt": "Aerial view of the project and the corniche" },
-      { "src": "/uploads/projects/corniche-residences/g3.jpg", "alt": "Modern kitchen with marble finishes" }
+      {
+        "src": "/uploads/projects/corniche-residences/g1.jpg",
+        "alt": "Bright living room with a window onto the sea"
+      },
+      {
+        "src": "/uploads/projects/corniche-residences/g2.jpg",
+        "alt": "Aerial view of the project and the corniche"
+      },
+      {
+        "src": "/uploads/projects/corniche-residences/g3.jpg",
+        "alt": "Modern kitchen with marble finishes"
+      }
     ],
     "beforeAfter": [
-      { "before": "/uploads/projects/corniche-residences/ba-before.jpg", "after": "/uploads/projects/corniche-residences/ba-after.jpg", "label": "Retouch & HDR blend: before / after" }
+      {
+        "before": "/uploads/projects/corniche-residences/ba-before.jpg",
+        "after": "/uploads/projects/corniche-residences/ba-after.jpg",
+        "label": "Retouch & HDR blend: before / after"
+      }
     ]
   }
 }

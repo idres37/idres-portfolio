@@ -8,6 +8,7 @@ import { SocialLinks } from "@/components/SocialLinks";
 import { Icon } from "@/components/Icon";
 import { ContactForm } from "@/components/client/ContactForm";
 import { WhatsAppButton } from "@/components/client/WhatsApp";
+import { SplitWords } from "@/components/SplitWords";
 import { CalEmbed } from "@/components/client/CalEmbed";
 
 type Props = { params: Promise<{ locale: Locale }> };
@@ -28,7 +29,9 @@ export default async function ContactPage({ params }: Props) {
       <div className="grid gap-14 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <aside className="space-y-10">
           <div>
-            <h1 className="h-display reveal">{t("title")}</h1>
+            <h1 className="h-display reveal">
+              <SplitWords text={t("title")} />
+            </h1>
             <p className="reveal mt-5 text-lg text-muted">{t("intro")}</p>
           </div>
           <div className="reveal">

@@ -11,6 +11,8 @@ import { ProjectCard } from "./ProjectCard";
 import { SectionHeading } from "./Section";
 import { Counter } from "./client/Counter";
 import { VideoLightbox } from "./client/VideoLightbox";
+import { SplitWords } from "./SplitWords";
+import { HeroViewfinder } from "./client/HeroViewfinder";
 import { WhatsAppButton } from "./client/WhatsApp";
 
 /* ───────── Hero ───────── */
@@ -30,15 +32,19 @@ export async function Hero({ locale }: { locale: Locale }) {
         {/* Copy */}
         <div className="relative z-10 flex flex-col justify-center px-6 pb-4 pt-12 sm:px-12 sm:pt-16 lg:py-16 lg:ps-16">
           <p className="eyebrow intro" style={{ ["--d" as string]: "60ms" }}>{t("eyebrow")}</p>
-          <h1 className="h-display mt-5 lg:text-[clamp(3rem,4.6vw,4.5rem)]">
-            <span className="intro block" style={{ ["--d" as string]: "140ms" }}>{t("headline1")}</span>
-            <span className="intro block text-soft" style={{ ["--d" as string]: "260ms" }}>{t("headline2")}</span>
+          <h1 className="h-display words-intro mt-5 lg:text-[clamp(3rem,4.6vw,4.5rem)]">
+            <span className="block">
+              <SplitWords text={t("headline1")} start={150} />
+            </span>
+            <span className="block text-soft">
+              <SplitWords text={t("headline2")} start={330} />
+            </span>
           </h1>
           <p className="intro mt-6 max-w-md text-base text-muted sm:text-lg" style={{ ["--d" as string]: "380ms" }}>
             {t("sub")}
           </p>
           <div className="intro mt-8 flex flex-wrap gap-3" style={{ ["--d" as string]: "480ms" }}>
-            <Link href={lp(locale, "/work")} className="btn-primary">
+            <Link href={lp(locale, "/work")} className="btn-primary" data-magnetic>
               {tc("viewWork")} <Icon name="arrow" size={16} className="nudge rtl:-scale-x-100" />
             </Link>
             <WhatsAppButton source="hero" variant="ghost" />
@@ -68,7 +74,7 @@ export async function Hero({ locale }: { locale: Locale }) {
 
         {/* Portrait — multiply blends the photo's white backdrop into the card */}
         <div className="relative min-h-[440px] overflow-hidden sm:min-h-[560px] lg:min-h-0">
-          <div className="intro-zoom absolute inset-0 mix-blend-multiply lg:[mask-image:linear-gradient(to_right,transparent,black_22%)] lg:rtl:[mask-image:linear-gradient(to_left,transparent,black_22%)]">
+          <div className="hero-portrait absolute inset-0 mix-blend-multiply lg:[mask-image:linear-gradient(to_right,transparent,black_22%)] lg:rtl:[mask-image:linear-gradient(to_left,transparent,black_22%)]">
             <Picture
               src={about.portrait}
               alt={about.portraitAlt[locale]}
@@ -78,6 +84,7 @@ export async function Hero({ locale }: { locale: Locale }) {
               imgClassName="object-[50%_18%] grayscale"
             />
           </div>
+          <HeroViewfinder />
           <Link
             href={lp(locale, "/contact")}
             className="glass intro group absolute inset-x-4 bottom-4 flex items-center gap-4 p-4 transition-colors hover:bg-fg/70 sm:inset-x-auto sm:end-6 sm:bottom-6 sm:w-80 sm:p-5"
@@ -332,11 +339,13 @@ export async function FinalCta({ locale, ctx }: { locale: Locale; ctx?: Paramete
   return (
     <section className="border-t border-line">
       <div className="container-x section text-center">
-        <h2 className="h-section reveal mx-auto max-w-2xl">{t("finalTitle")}</h2>
+        <h2 className="h-section reveal mx-auto max-w-2xl">
+          <SplitWords text={t("finalTitle")} />
+        </h2>
         <p className="reveal mx-auto mt-4 max-w-md text-muted">{t("finalBody")}</p>
         <div className="reveal mt-8 flex flex-wrap justify-center gap-3">
           <WhatsAppButton source="final-cta" ctx={ctx} />
-          <Link href={lp(locale, "/contact")} className="btn-ghost">
+          <Link href={lp(locale, "/contact")} className="btn-ghost" data-magnetic>
             {tc("requestQuote")}
           </Link>
         </div>

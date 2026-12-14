@@ -8,6 +8,7 @@ import { pageMeta } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
 import { Picture } from "@/components/Picture";
 import { SectionHeading } from "@/components/Section";
+import { SplitWords } from "@/components/SplitWords";
 import { FinalCta, StatsStrip } from "@/components/sections";
 
 type Props = { params: Promise<{ locale: Locale }> };
@@ -34,7 +35,9 @@ export default async function AboutPage({ params }: Props) {
           <Picture src={about.portrait} alt={about.portraitAlt[locale]} sizes="(min-width: 1024px) 45vw, 100vw" fill priority />
         </div>
         <div>
-          <h1 className="h-display reveal">{t("title")}</h1>
+          <h1 className="h-display reveal">
+            <SplitWords text={t("title")} />
+          </h1>
           <div className="reveal mt-8 space-y-4 text-lg leading-relaxed text-muted">
             {about.story[locale].split("\n\n").map((para, i) => (
               <p key={i}>{para}</p>
@@ -56,6 +59,52 @@ export default async function AboutPage({ params }: Props) {
           ))}
         </ol>
       </section>
+
+      {about.experience && (
+        <section className="container-x section border-t border-line" aria-labelledby="experience-h">
+          <SectionHeading id="experience-h" title={t("experience")} />
+          <div className="grid gap-14 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
+            <div className="reveal">
+              <h3 className="eyebrow mb-4">{t("companies")}</h3>
+              <ul className="divide-y divide-line border-y border-line">
+                {about.experience.companies.map((c) => (
+                  <li key={c.name.en} className="grid gap-1 py-5 sm:grid-cols-[1fr_auto] sm:gap-x-6">
+                    <span className="text-lg">{c.name[locale]}</span>
+                    {c.years && (
+                      <span className="text-sm text-muted tabular-nums sm:text-end" dir="ltr">
+                        {c.years}
+                      </span>
+                    )}
+                    <span className="text-muted sm:col-span-2">{c.role[locale]}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="space-y-12">
+              <div className="reveal">
+                <h3 className="eyebrow mb-4">{t("organizations")}</h3>
+                <ul className="flex flex-wrap gap-2">
+                  {about.experience.organizations.map((o) => (
+                    <li key={o} className="chip" dir="ltr">
+                      {o}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="reveal">
+                <h3 className="eyebrow mb-4">{t("events")}</h3>
+                <ul className="divide-y divide-line border-y border-line">
+                  {about.experience.events[locale].map((e) => (
+                    <li key={e} className="py-4">
+                      {e}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       <StatsStrip locale={locale} />
 

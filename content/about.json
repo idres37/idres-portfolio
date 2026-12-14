@@ -1,27 +1,271 @@
 {
   "portrait": "/uploads/site/portrait.jpg",
-  "portraitAlt": { "ar": "صورة شخصية لإدريس الشريف بالأبيض والأسود", "en": "Black-and-white portrait of Idres Alsharif" },
+  "portraitAlt": {
+    "ar": "صورة شخصية لإدريس الشريف بالأبيض والأسود",
+    "en": "Black-and-white portrait of Idres Alsharif"
+  },
   "story": {
-    "ar": "أنا إدريس الشريف، مصوّر وصانع أفلام ومصمم جرافيك من البيضاء في الجبل الأخضر. بدأت التصوير هوايةً عام 2015 بهاتفي، ثم تعلّمت التصميم في 2020، وتحوّلت إلى التصوير الاحترافي في 2022. اليوم أصنع صوراً وفيديوهات وريلز تساعد الشركات على أن تُرى وتُصدَّق — للمطاعم والعيادات والعقارات والعلامات التجارية. أنتقل إلى بنغازي للعمل في مجال الإعلان، ومنفتح على فرص في الخليج.\n\n[نص تجريبي — استبدله بقصتك]",
-    "en": "I'm Idres Alsharif, a photographer, filmmaker and graphic designer from Al-Bayda in Libya's Green Mountain. I started shooting as a hobby in 2015 on my phone, learned design in 2020 and went professional in 2022. Today I make photos, films and reels that help businesses get seen and trusted — restaurants, clinics, real estate and brands. I'm moving to Benghazi to work in advertising, and I'm open to opportunities in the Gulf.\n\n[Placeholder text — replace with your story]"
+    "ar": "أنا إدريس الشريف، مصوّر فوتوغرافي ومصوّر فيديو من البيضاء، ليبيا. بدأت التصوير هوايةً عام 2014، وبدأت العمل مصوّراً فوتوغرافياً ومصوّر فيديو بشكل حر عام 2017، ثم احترفت المجال عام 2022. أتخصّص في التصوير الإعلاني والفيديوهات التجارية، ولديّ خبرة في تغطية الفعاليات والعمل مع منظمات محلية ودولية. أعمل أيضاً في التصميم الجرافيكي والمونتاج وبناء الهويات البصرية.\n\nحاصل على بكالوريوس هندسة الحاسوب من جامعة عمر المختار بالبيضاء (2024)، وشهادة الثانوية العامة (2017).\n\nأنتقل إلى بنغازي للعمل في مجال الإعلان، ومنفتح على فرص في الخليج.",
+    "en": "I'm Idres Alsharif, a photographer and videographer from Al-Bayda, Libya. I started photography as a hobby in 2014, began working as a freelance photographer and videographer in 2017, and went professional in 2022. I specialize in advertising photography and commercial videos, with experience covering events and working with local and international organizations. I also do graphic design, video editing and branding.\n\nI hold a Bachelor's degree in Computer Engineering from Omar Al-Mukhtar University, Al-Bayda (2024), and a high school diploma (2017).\n\nI'm moving to Benghazi to work in advertising, and I'm open to opportunities in the Gulf."
   },
   "timeline": [
-    { "year": "2015", "title": { "ar": "البداية: التصوير كهواية", "en": "The start: photography as a hobby" }, "body": { "ar": "أول صور بالهاتف لطبيعة الجبل الأخضر.", "en": "First phone photos of the Green Mountain landscapes." } },
-    { "year": "2020", "title": { "ar": "التصميم الجرافيكي", "en": "Graphic design" }, "body": { "ar": "تعلّمت فوتوشوب وإليستريتور وبدأت تصميم شعارات ومنشورات لأصحاب الأعمال المحليين.", "en": "Learned Photoshop and Illustrator and started designing logos and posts for local businesses." } },
-    { "year": "2022", "title": { "ar": "التصوير الاحترافي", "en": "Professional photography" }, "body": { "ar": "أول كاميرا احترافية وأول عملاء في تصوير المنتجات والمناسبات.", "en": "First professional camera and first clients in product and event photography." } },
-    { "year": "2023+", "title": { "ar": "الفيديو والمونتاج", "en": "Video & editing" }, "body": { "ar": "أفلام تعريفية وريلز ووثائقيات قصيرة، والآن أتعلّم أفتر إفكتس.", "en": "Brand films, reels and short documentaries — now learning After Effects." } }
+    {
+      "year": "2015",
+      "title": {
+        "ar": "البداية: التصوير كهواية",
+        "en": "The start: photography as a hobby"
+      },
+      "body": {
+        "ar": "أول صور بالهاتف لطبيعة الجبل الأخضر.",
+        "en": "First phone photos of the Green Mountain landscapes."
+      }
+    },
+    {
+      "year": "2020",
+      "title": {
+        "ar": "التصميم الجرافيكي",
+        "en": "Graphic design"
+      },
+      "body": {
+        "ar": "تعلّمت فوتوشوب وإليستريتور وبدأت تصميم شعارات ومنشورات لأصحاب الأعمال المحليين.",
+        "en": "Learned Photoshop and Illustrator and started designing logos and posts for local businesses."
+      }
+    },
+    {
+      "year": "2022",
+      "title": {
+        "ar": "التصوير الاحترافي",
+        "en": "Professional photography"
+      },
+      "body": {
+        "ar": "أول كاميرا احترافية وأول عملاء في تصوير المنتجات والمناسبات.",
+        "en": "First professional camera and first clients in product and event photography."
+      }
+    },
+    {
+      "year": "2023+",
+      "title": {
+        "ar": "الفيديو والمونتاج",
+        "en": "Video & editing"
+      },
+      "body": {
+        "ar": "أفلام تعريفية وريلز ووثائقيات قصيرة، والآن أتعلّم أفتر إفكتس.",
+        "en": "Brand films, reels and short documentaries — now learning After Effects."
+      }
+    }
   ],
   "skills": {
-    "ar": ["تصوير المنتجات والطعام", "تصوير العقارات والجوي", "إنتاج الفيديو والإخراج", "مونتاج الريلز والسوشيال", "تصحيح وتلوين الألوان", "تصميم الهويات والشعارات", "كتابة أفكار المحتوى"],
-    "en": ["Product & food photography", "Real estate & aerial", "Video production & direction", "Reels & social editing", "Colour correction & grading", "Identity & logo design", "Content concepts"]
+    "ar": [
+      "التصوير الإعلاني",
+      "الفيديوهات التجارية",
+      "تغطية الفعاليات",
+      "المونتاج",
+      "التصميم الجرافيكي",
+      "الهوية البصرية",
+      "العمل ضمن فريق",
+      "إدارة الوقت",
+      "التكيّف",
+      "حل المشكلات",
+      "التواصل"
+    ],
+    "en": [
+      "Advertising photography",
+      "Commercial videos",
+      "Event coverage",
+      "Video editing",
+      "Graphic design",
+      "Branding",
+      "Teamwork",
+      "Time management",
+      "Adaptability",
+      "Problem solving",
+      "Communication"
+    ]
   },
   "tools": [
-    { "name": "Photoshop", "level": { "ar": "متقدم", "en": "Advanced" } },
-    { "name": "Premiere Pro", "level": { "ar": "متقدم", "en": "Advanced" } },
-    { "name": "Lightroom", "level": { "ar": "متقدم", "en": "Advanced" } },
-    { "name": "Illustrator", "level": { "ar": "جيد جداً", "en": "Strong" } },
-    { "name": "After Effects", "level": { "ar": "أتعلّمه حالياً", "en": "Learning" } }
+    {
+      "name": "Photoshop",
+      "level": {
+        "ar": "متقدم",
+        "en": "Advanced"
+      }
+    },
+    {
+      "name": "Premiere Pro",
+      "level": {
+        "ar": "المحرر الأساسي",
+        "en": "Main editor"
+      }
+    },
+    {
+      "name": "Lightroom",
+      "level": {
+        "ar": "متقدم",
+        "en": "Advanced"
+      }
+    },
+    {
+      "name": "Illustrator",
+      "level": {
+        "ar": "مستوى أساسي",
+        "en": "Some experience"
+      }
+    },
+    {
+      "name": "After Effects",
+      "level": {
+        "ar": "أتعلّمه حالياً",
+        "en": "Learning"
+      }
+    }
   ],
+  "experience": {
+    "organizations": [
+      "ACTED",
+      "Women for Women",
+      "Mazed",
+      "Tamkeen",
+      "Hive Space"
+    ],
+    "companies": [
+      {
+        "name": {
+          "ar": "وكالة Effect Media",
+          "en": "Effect Media Agency"
+        },
+        "role": {
+          "ar": "مصوّر مشاريع صندوق إعادة الإعمار، ومنها فيديو متابعة لمدرسة Wajda للتعليم الأساسي في البيضاء (فبراير 2025)",
+          "en": "Photographer for Reconstruction Fund projects, including a follow-up video for Wajda Basic Education School in Al-Bayda (Feb 2025)"
+        },
+        "years": "2024–2025"
+      },
+      {
+        "name": {
+          "ar": "شركة Zina للتسويق",
+          "en": "Zina Marketing Company"
+        },
+        "role": {
+          "ar": "المصوّر الرسمي",
+          "en": "Official photographer"
+        },
+        "years": "2024–2025"
+      },
+      {
+        "name": {
+          "ar": "حاضنة Silphium Labs",
+          "en": "Silphium Labs (incubator)"
+        },
+        "role": {
+          "ar": "الهوية البصرية والمحتوى التسويقي",
+          "en": "Visual identity and marketing content"
+        }
+      },
+      {
+        "name": {
+          "ar": "Offset",
+          "en": "Offset"
+        },
+        "role": {
+          "ar": "مصمم جرافيك",
+          "en": "Graphic designer"
+        },
+        "years": "2021–2023"
+      },
+      {
+        "name": {
+          "ar": "شركة علي",
+          "en": "Ali company"
+        },
+        "role": {
+          "ar": "مصمم جرافيك",
+          "en": "Graphic designer"
+        },
+        "years": "2019–2020"
+      },
+      {
+        "name": {
+          "ar": "أعمال تصميم حرّة",
+          "en": "Freelance design work"
+        },
+        "role": {
+          "ar": "تصميم جرافيك لعملاء مختلفين",
+          "en": "Graphic design for various clients"
+        }
+      },
+      {
+        "name": {
+          "ar": "شركة الماموث للمقاولات",
+          "en": "Al-Mammoth (contracting company)"
+        },
+        "role": {
+          "ar": "تصوير المواقع بقالب يحمل الشعار واسم الموقع والتاريخ، وفيلم وثائقي سينمائي عن إعادة بناء مسجد، إضافة إلى المخيمات ومطار الأبرق",
+          "en": "Site photography with a branded template (logo, site name, date), a cinematic documentary of a mosque rebuild, plus camps and Al-Abraq airport"
+        }
+      },
+      {
+        "name": {
+          "ar": "منظمة حبر",
+          "en": "Hibr (organization)"
+        },
+        "role": {
+          "ar": "سلسلة من 3 أفلام وثائقية قصيرة: Al-Hadma (سُلِّم، 15 دقيقة)، واللباس الليبي التقليدي والتنّور (قيد الإنجاز)",
+          "en": "Documentary series of 3 shorts: Al-Hadma (delivered, 15 min); Libyan traditional dress and Al-Tannour (in progress)"
+        }
+      },
+      {
+        "name": {
+          "ar": "منصة نبراس",
+          "en": "Nibras"
+        },
+        "role": {
+          "ar": "فيديوهات ترويجية لمنصة المدرسة والروضة والدورات",
+          "en": "Promo videos for the school, kindergarten and courses platform"
+        }
+      },
+      {
+        "name": {
+          "ar": "إعمار البيضاء",
+          "en": "Aamar Al-Bayda"
+        },
+        "role": {
+          "ar": "محتوى لصفحة صندوق إعادة الإعمار على فيسبوك",
+          "en": "Content for the Reconstruction Fund's Facebook page"
+        }
+      },
+      {
+        "name": {
+          "ar": "متجر VERO للتجميل",
+          "en": "VERO beauty store"
+        },
+        "role": {
+          "ar": "تصوير منتجات في الاستوديو: عطور ومكياج وإكسسوارات",
+          "en": "Studio product photography: perfumes, makeup, accessories"
+        }
+      },
+      {
+        "name": {
+          "ar": "شركة Pilot لتوصيل المطاعم — البيضاء",
+          "en": "Pilot (restaurant delivery, Al-Bayda)"
+        },
+        "role": {
+          "ar": "أعمال إعلانية سابقة",
+          "en": "Past advertising work"
+        }
+      }
+    ],
+    "events": {
+      "ar": [
+        "المهرجان الهندسي في جامعة عمر المختار (2018)",
+        "فعاليات الكشافة والمرشدات",
+        "فعاليات المركز الثقافي في البيضاء (2022)"
+      ],
+      "en": [
+        "Engineering Festival, Omar Al-Mukhtar University (2018)",
+        "Scouts and Guides events",
+        "Cultural Center events, Al-Bayda (2022)"
+      ]
+    }
+  },
   "hire": {
     "headline": {
       "ar": "مصوّر ومونتير ومصمم — جاهز لفريق إعلاني",
@@ -32,16 +276,42 @@
       "en": "Four years of freelance work with businesses in Libya — concept, shoot, edit and design, from idea to publish. Looking for a role in an advertising agency or in-house marketing team in Benghazi or the Gulf (open to relocation)."
     },
     "results": {
-      "ar": ["+3.5 مليون مشاهدة لمحتوى العملاء", "حملة ريلز ضاعفت حجوزات مطعم", "فيلم تعريفي خفّض تكلفة الرسالة 42%", "120+ مشروع لـ 45+ عميلاً"],
-      "en": ["3.5M+ views generated for clients", "A reels campaign that doubled a restaurant's bookings", "A brand film that cut cost per message by 42%", "120+ projects for 45+ clients"]
+      "ar": [
+        "+3.5 مليون مشاهدة لمحتوى العملاء",
+        "حملة ريلز ضاعفت حجوزات مطعم",
+        "فيلم تعريفي خفّض تكلفة الرسالة 42%",
+        "120+ مشروع لـ 45+ عميلاً"
+      ],
+      "en": [
+        "3.5M+ views generated for clients",
+        "A reels campaign that doubled a restaurant's bookings",
+        "A brand film that cut cost per message by 42%",
+        "120+ projects for 45+ clients"
+      ]
     },
     "roles": {
-      "ar": ["صانع محتوى / مصوّر فيديو", "مونتير فيديو", "مصمم جرافيك", "مصوّر فوتوغرافي"],
-      "en": ["Content creator / videographer", "Video editor", "Graphic designer", "Photographer"]
+      "ar": [
+        "صانع محتوى / مصوّر فيديو",
+        "مونتير فيديو",
+        "مصمم جرافيك",
+        "مصوّر فوتوغرافي"
+      ],
+      "en": [
+        "Content creator / videographer",
+        "Video editor",
+        "Graphic designer",
+        "Photographer"
+      ]
     },
     "languages": {
-      "ar": ["العربية (اللغة الأم)", "الإنجليزية (مهنية)"],
-      "en": ["Arabic (native)", "English (professional)"]
+      "ar": [
+        "العربية (اللغة الأم)",
+        "الإنجليزية (مهنية)"
+      ],
+      "en": [
+        "Arabic (native)",
+        "English (professional)"
+      ]
     }
   }
 }

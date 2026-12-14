@@ -13,6 +13,7 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHeading } from "@/components/Section";
 import { WhatsAppButton, WhatsAppContextSetter } from "@/components/client/WhatsApp";
 import { IndustriesList, Testimonials } from "@/components/sections";
+import { SplitWords } from "@/components/SplitWords";
 import Link from "next/link";
 
 type Props = { params: Promise<{ locale: Locale; industry: string }> };
@@ -71,7 +72,9 @@ export default async function IndustryPage({ params }: Props) {
         </div>
         <div className="container-x pt-28 pb-16 sm:pt-40 sm:pb-24">
           <p className="eyebrow reveal">{it.title[locale]}</p>
-          <h1 className="h-display reveal mt-4 max-w-4xl">{it.headline[locale]}</h1>
+          <h1 className="h-display reveal mt-4 max-w-4xl">
+            <SplitWords text={it.headline[locale]} />
+          </h1>
           <p className="reveal mt-6 max-w-2xl text-lg text-muted">{it.pitch[locale]}</p>
           <div className="reveal mt-8 flex flex-wrap gap-3">
             <WhatsAppButton source={`industry-${it.id}`} ctx={{ type: "industry", title: it.title[locale] }} />

@@ -3,67 +3,145 @@
   "placeholder": true,
   "year": 2026,
   "category": "reels",
-  "industries": ["restaurants"],
+  "industries": [
+    "restaurants"
+  ],
   "featured": true,
   "order": 1,
   "cover": "/uploads/projects/saffron-kitchen-reels/cover.jpg",
-  "tools": ["Sony A7 IV", "Premiere Pro", "Lightroom", "Nanlite PavoTube II"],
+  "tools": [
+    "Sony A7 IV",
+    "Premiere Pro",
+    "Lightroom",
+    "Nanlite PavoTube II"
+  ],
   "video": {
     "provider": "youtube",
     "id": "WhWc3b3KhnY",
     "vertical": true,
     "chapters": [
-      { "time": 0, "label": "Hook" },
-      { "time": 4, "label": "Dish reveal" },
-      { "time": 11, "label": "Call to action" }
+      {
+        "time": 0,
+        "label": "Hook"
+      },
+      {
+        "time": 4,
+        "label": "Dish reveal"
+      },
+      {
+        "time": 11,
+        "label": "Call to action"
+      }
     ]
   },
   "ar": {
-    "title": "مطعم زعفران — حملة ريلز رمضان",
-    "summary": "12 ريل عمودي لمطعم في بنغازي خلال رمضان، ركّزت على الأطباق والأجواء.",
-    "client": "مطعم زعفران (اسم تجريبي)",
-    "role": "تصوير، مونتاج، تصحيح ألوان، كتابة أفكار",
+    "title": "Pilot — أعمال إعلانية لشركة توصيل مطاعم",
+    "summary": "أعمال إعلانية سابقة لشركة Pilot لتوصيل طلبات المطاعم في البيضاء.",
+    "client": "شركة Pilot لتوصيل المطاعم — البيضاء",
+    "role": "أعمال إعلانية",
     "brief": "أراد المطعم زيادة الحجوزات على الإفطار والسحور خلال رمضان، وجذب جمهور أصغر سناً عبر إنستغرام وتيك توك.",
     "process": "خطة محتوى لأربعة أسابيع، يوما تصوير بإضاءة دافئة تُبرز البخار والقوام، ثم مونتاج سريع الإيقاع بأول ثانيتين جاذبتين ونصوص عربية واضحة.",
     "result": "تضاعفت الحجوزات عبر واتساب في الأسبوع الثاني، وأصبح حساب المطعم من الأكثر تفاعلاً بين مطاعم المدينة خلال الشهر.",
-    "whatIDid": ["كتابة 12 فكرة ريل", "تصوير الأطباق والفريق", "مونتاج عمودي 9:16", "تصحيح ألوان دافئ موحّد", "أغلفة ريلز مصممة"],
+    "whatIDid": [
+      "كتابة 12 فكرة ريل",
+      "تصوير الأطباق والفريق",
+      "مونتاج عمودي 9:16",
+      "تصحيح ألوان دافئ موحّد",
+      "أغلفة ريلز مصممة"
+    ],
     "coverAlt": "طبق أرز بالزعفران يتصاعد منه البخار على طاولة خشبية داكنة",
     "metrics": [
-      { "label": "مشاهدة", "value": 1200000, "suffix": "+" },
-      { "label": "نمو المتابعين", "value": 38, "suffix": "%" },
-      { "label": "حجوزات عبر واتساب", "value": 2, "suffix": "×" }
+      {
+        "label": "مشاهدة",
+        "value": 1200000,
+        "suffix": "+"
+      },
+      {
+        "label": "نمو المتابعين",
+        "value": 38,
+        "suffix": "%"
+      },
+      {
+        "label": "حجوزات عبر واتساب",
+        "value": 2,
+        "suffix": "×"
+      }
     ],
     "gallery": [
-      { "src": "/uploads/projects/saffron-kitchen-reels/g1.jpg", "alt": "الطاهي يسكب الصلصة على طبق رئيسي" },
-      { "src": "/uploads/projects/saffron-kitchen-reels/g2.jpg", "alt": "مائدة إفطار رمضانية مضاءة بفوانيس" },
-      { "src": "/uploads/projects/saffron-kitchen-reels/g3.jpg", "alt": "لقطة قريبة لحلويات رمضانية" }
+      {
+        "src": "/uploads/projects/saffron-kitchen-reels/g1.jpg",
+        "alt": "الطاهي يسكب الصلصة على طبق رئيسي"
+      },
+      {
+        "src": "/uploads/projects/saffron-kitchen-reels/g2.jpg",
+        "alt": "مائدة إفطار رمضانية مضاءة بفوانيس"
+      },
+      {
+        "src": "/uploads/projects/saffron-kitchen-reels/g3.jpg",
+        "alt": "لقطة قريبة لحلويات رمضانية"
+      }
     ],
     "beforeAfter": [
-      { "before": "/uploads/projects/saffron-kitchen-reels/ba-before.jpg", "after": "/uploads/projects/saffron-kitchen-reels/ba-after.jpg", "label": "تصحيح الألوان: قبل وبعد" }
+      {
+        "before": "/uploads/projects/saffron-kitchen-reels/ba-before.jpg",
+        "after": "/uploads/projects/saffron-kitchen-reels/ba-after.jpg",
+        "label": "تصحيح الألوان: قبل وبعد"
+      }
     ]
   },
   "en": {
-    "title": "Saffron Kitchen — Ramadan reels campaign",
-    "summary": "12 vertical reels for a Benghazi restaurant during Ramadan, built around the food and the atmosphere.",
-    "client": "Saffron Kitchen (sample name)",
-    "role": "Shooting, editing, colour grading, concepts",
+    "title": "Pilot — advertising for a restaurant delivery company",
+    "summary": "Past advertising work for Pilot, a restaurant delivery company in Al-Bayda.",
+    "client": "Pilot (restaurant delivery, Al-Bayda)",
+    "role": "Advertising work",
     "brief": "The restaurant wanted more iftar and suhoor bookings during Ramadan and a younger audience on Instagram and TikTok.",
     "process": "A four-week content plan, two shoot days with warm lighting that brings out steam and texture, then fast-paced edits with a strong two-second hook and clear Arabic on-screen text.",
     "result": "WhatsApp bookings doubled by week two, and the account became one of the most engaged restaurant pages in the city that month.",
-    "whatIDid": ["Wrote 12 reel concepts", "Shot food and team", "Vertical 9:16 edits", "Consistent warm colour grade", "Designed reel covers"],
+    "whatIDid": [
+      "Wrote 12 reel concepts",
+      "Shot food and team",
+      "Vertical 9:16 edits",
+      "Consistent warm colour grade",
+      "Designed reel covers"
+    ],
     "coverAlt": "Steaming saffron rice dish on a dark wooden table",
     "metrics": [
-      { "label": "Views", "value": 1200000, "suffix": "+" },
-      { "label": "Follower growth", "value": 38, "suffix": "%" },
-      { "label": "WhatsApp bookings", "value": 2, "suffix": "×" }
+      {
+        "label": "Views",
+        "value": 1200000,
+        "suffix": "+"
+      },
+      {
+        "label": "Follower growth",
+        "value": 38,
+        "suffix": "%"
+      },
+      {
+        "label": "WhatsApp bookings",
+        "value": 2,
+        "suffix": "×"
+      }
     ],
     "gallery": [
-      { "src": "/uploads/projects/saffron-kitchen-reels/g1.jpg", "alt": "Chef pouring sauce over a main dish" },
-      { "src": "/uploads/projects/saffron-kitchen-reels/g2.jpg", "alt": "Ramadan iftar table lit by lanterns" },
-      { "src": "/uploads/projects/saffron-kitchen-reels/g3.jpg", "alt": "Close-up of Ramadan desserts" }
+      {
+        "src": "/uploads/projects/saffron-kitchen-reels/g1.jpg",
+        "alt": "Chef pouring sauce over a main dish"
+      },
+      {
+        "src": "/uploads/projects/saffron-kitchen-reels/g2.jpg",
+        "alt": "Ramadan iftar table lit by lanterns"
+      },
+      {
+        "src": "/uploads/projects/saffron-kitchen-reels/g3.jpg",
+        "alt": "Close-up of Ramadan desserts"
+      }
     ],
     "beforeAfter": [
-      { "before": "/uploads/projects/saffron-kitchen-reels/ba-before.jpg", "after": "/uploads/projects/saffron-kitchen-reels/ba-after.jpg", "label": "Colour grade: before / after" }
+      {
+        "before": "/uploads/projects/saffron-kitchen-reels/ba-before.jpg",
+        "after": "/uploads/projects/saffron-kitchen-reels/ba-after.jpg",
+        "label": "Colour grade: before / after"
+      }
     ]
   }
 }

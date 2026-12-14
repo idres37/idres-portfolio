@@ -166,6 +166,14 @@ export const aboutSchema = z.object({
   timeline: z.array(timelineSchema),
   skills: locList,
   tools: z.array(z.object({ name: z.string(), level: loc })),
+  /** "Where I've worked" on the About page (optional). */
+  experience: z
+    .object({
+      organizations: z.array(z.string()),
+      companies: z.array(z.object({ name: loc, role: loc, years: z.string().optional() })),
+      events: locList,
+    })
+    .optional(),
   hire: z.object({
     headline: loc,
     summary: loc,

@@ -12,6 +12,7 @@ import { WhatsAppFloat } from "@/components/client/WhatsApp";
 import { RevealObserver } from "@/components/client/RevealObserver";
 import { Analytics } from "@/components/client/Analytics";
 import { ServiceWorkerRegister } from "@/components/client/ServiceWorkerRegister";
+import { MotionFX } from "@/components/client/MotionFX";
 import { localBusinessLd, personLd } from "@/lib/seo";
 
 // Two weights only (400 + 600), self-hosted by next/font at build time.
@@ -78,7 +79,15 @@ export default async function LocaleLayout({
     <html lang={locale} dir={dirOf(locale as Locale)} className={`${arabic.variable} ${latin.variable} ${serifLatin.variable} ${serifArabic.variable}`}>
       <head>
         {/* Enables reveal-on-scroll only when JS runs (content stays visible without JS). */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js');" +
+              "(function(){var r=function(){var h=document.querySelectorAll('.hero-portrait');for(var i=0;i<h.length;i++)h[i].classList.add('is-ready')};" +
+              "var f=function(e){var t=e.target;if(t&&t.closest&&t.closest('.hero-portrait'))r()};" +
+              "document.addEventListener('load',f,true);document.addEventListener('error',f,true);setTimeout(r,4000)})()",
+          }}
+        />
       </head>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider locale={locale} messages={messages}>
@@ -89,6 +98,7 @@ export default async function LocaleLayout({
           <Footer locale={locale} />
           <WhatsAppFloat />
           <RevealObserver />
+          <MotionFX />
           <Analytics />
           <ServiceWorkerRegister />
         </NextIntlClientProvider>

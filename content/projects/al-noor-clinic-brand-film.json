@@ -1,65 +1,129 @@
 {
   "slug": "al-noor-clinic-brand-film",
   "placeholder": true,
-  "year": 2026,
+  "year": 2025,
   "category": "video",
-  "industries": ["clinics"],
+  "industries": [
+    "clinics"
+  ],
   "featured": true,
   "order": 2,
   "cover": "/uploads/projects/al-noor-clinic-brand-film/cover.jpg",
-  "tools": ["Sony A7 IV", "Sigma 24-70 f/2.8 II", "RØDE Wireless GO II", "Premiere Pro", "After Effects"],
+  "tools": [
+    "Sony A7 IV",
+    "Sigma 24-70 f/2.8 II",
+    "RØDE Wireless GO II",
+    "Premiere Pro",
+    "After Effects"
+  ],
   "video": {
     "provider": "youtube",
     "id": "R6MlUcmOul8",
     "vertical": false,
     "chapters": [
-      { "time": 0, "label": "Opening" },
-      { "time": 20, "label": "Doctor interview" },
-      { "time": 65, "label": "Patient journey" },
-      { "time": 110, "label": "Closing" }
+      {
+        "time": 0,
+        "label": "Opening"
+      },
+      {
+        "time": 20,
+        "label": "Doctor interview"
+      },
+      {
+        "time": 65,
+        "label": "Patient journey"
+      },
+      {
+        "time": 110,
+        "label": "Closing"
+      }
     ]
   },
   "ar": {
-    "title": "عيادة النور — فيلم تعريفي",
-    "summary": "فيلم تعريفي مدته دقيقتان يبني الثقة بعيادة أسنان جديدة في بنغازي.",
-    "client": "عيادة النور لطب الأسنان (اسم تجريبي)",
-    "role": "إخراج، تصوير، صوت، مونتاج",
-    "brief": "عيادة جديدة تحتاج إلى فيلم يقدّم الأطباء والأجهزة الحديثة ويطمئن المرضى، للاستخدام على الموقع والإعلانات الممولة.",
+    "title": "وكالة Effect Media — مشاريع صندوق إعادة الإعمار",
+    "summary": "مصوّر لمشاريع صندوق إعادة الإعمار مع وكالة Effect Media (2024–2025)، ومنها فيديو متابعة لمدرسة Wajda للتعليم الأساسي في البيضاء (فبراير 2025).",
+    "client": "وكالة Effect Media — صندوق إعادة الإعمار",
+    "role": "مصوّر",
+    "brief": "فيديو متابعة لأعمال صندوق إعادة الإعمار في مدرسة Wajda للتعليم الأساسي بالبيضاء (فبراير 2025).",
     "process": "مقابلات مع الطبيب المؤسس بإضاءة ناعمة، لقطات تفصيلية للأجهزة، ورحلة مريض من الاستقبال حتى الابتسامة الأخيرة. صوت نظيف بميكروفونات لاسلكية.",
     "result": "استُخدم الفيلم في حملة ممولة حققت تكلفة أقل لكل رسالة مقارنة بالإعلانات المصورة، وأصبح المقطع الأساسي في صفحة العيادة.",
-    "whatIDid": ["كتابة الهيكل والأسئلة", "إخراج المقابلات", "تصوير وصوت", "مونتاج ونسخ قصيرة للإعلانات", "ترجمة عربي/إنجليزي"],
+    "whatIDid": [
+      "تصوير مشاريع صندوق إعادة الإعمار (2024–2025)",
+      "فيديو متابعة: مدرسة Wajda للتعليم الأساسي، البيضاء (فبراير 2025)"
+    ],
     "coverAlt": "طبيب أسنان يبتسم في عيادة حديثة بإضاءة ناعمة",
     "metrics": [
-      { "label": "مشاهدة الإعلان", "value": 240000 },
-      { "label": "انخفاض تكلفة الرسالة", "value": 42, "suffix": "%" },
-      { "label": "نسخ قصيرة", "value": 6 }
+      {
+        "label": "مشاهدة الإعلان",
+        "value": 240000
+      },
+      {
+        "label": "انخفاض تكلفة الرسالة",
+        "value": 42,
+        "suffix": "%"
+      },
+      {
+        "label": "نسخ قصيرة",
+        "value": 6
+      }
     ],
     "gallery": [
-      { "src": "/uploads/projects/al-noor-clinic-brand-film/g1.jpg", "alt": "كادر من مقابلة الطبيب" },
-      { "src": "/uploads/projects/al-noor-clinic-brand-film/g2.jpg", "alt": "لقطة تفصيلية لأدوات طب الأسنان" },
-      { "src": "/uploads/projects/al-noor-clinic-brand-film/g3.jpg", "alt": "منطقة الاستقبال في العيادة" }
+      {
+        "src": "/uploads/projects/al-noor-clinic-brand-film/g1.jpg",
+        "alt": "كادر من مقابلة الطبيب"
+      },
+      {
+        "src": "/uploads/projects/al-noor-clinic-brand-film/g2.jpg",
+        "alt": "لقطة تفصيلية لأدوات طب الأسنان"
+      },
+      {
+        "src": "/uploads/projects/al-noor-clinic-brand-film/g3.jpg",
+        "alt": "منطقة الاستقبال في العيادة"
+      }
     ],
     "beforeAfter": []
   },
   "en": {
-    "title": "Al-Noor Clinic — brand film",
-    "summary": "A two-minute brand film that builds trust in a new dental clinic in Benghazi.",
-    "client": "Al-Noor Dental Clinic (sample name)",
-    "role": "Direction, camera, sound, editing",
-    "brief": "A new clinic needed a film introducing its doctors and modern equipment and reassuring patients — for the website and paid ads.",
+    "title": "Effect Media Agency — Reconstruction Fund projects",
+    "summary": "Photographer for Reconstruction Fund projects with Effect Media Agency (2024–2025), including a follow-up video for Wajda Basic Education School in Al-Bayda (Feb 2025).",
+    "client": "Effect Media Agency — Reconstruction Fund",
+    "role": "Photographer",
+    "brief": "A follow-up video on the Reconstruction Fund's work at Wajda Basic Education School in Al-Bayda (Feb 2025).",
     "process": "Soft-lit interviews with the founding doctor, detail shots of the equipment, and a patient journey from reception to the final smile. Clean audio with wireless mics.",
     "result": "The film powered a paid campaign with a lower cost per message than the clinic's photo ads, and became the main video on its page.",
-    "whatIDid": ["Structure & interview questions", "Directed interviews", "Camera & sound", "Edit + short ad cutdowns", "Arabic/English subtitles"],
+    "whatIDid": [
+      "Photography for Reconstruction Fund projects (2024–2025)",
+      "Follow-up video: Wajda Basic Education School, Al-Bayda (Feb 2025)"
+    ],
     "coverAlt": "Smiling dentist in a modern, softly lit clinic",
     "metrics": [
-      { "label": "Ad views", "value": 240000 },
-      { "label": "Lower cost per message", "value": 42, "suffix": "%" },
-      { "label": "Ad cutdowns", "value": 6 }
+      {
+        "label": "Ad views",
+        "value": 240000
+      },
+      {
+        "label": "Lower cost per message",
+        "value": 42,
+        "suffix": "%"
+      },
+      {
+        "label": "Ad cutdowns",
+        "value": 6
+      }
     ],
     "gallery": [
-      { "src": "/uploads/projects/al-noor-clinic-brand-film/g1.jpg", "alt": "Frame from the doctor interview" },
-      { "src": "/uploads/projects/al-noor-clinic-brand-film/g2.jpg", "alt": "Detail shot of dental tools" },
-      { "src": "/uploads/projects/al-noor-clinic-brand-film/g3.jpg", "alt": "The clinic reception area" }
+      {
+        "src": "/uploads/projects/al-noor-clinic-brand-film/g1.jpg",
+        "alt": "Frame from the doctor interview"
+      },
+      {
+        "src": "/uploads/projects/al-noor-clinic-brand-film/g2.jpg",
+        "alt": "Detail shot of dental tools"
+      },
+      {
+        "src": "/uploads/projects/al-noor-clinic-brand-film/g3.jpg",
+        "alt": "The clinic reception area"
+      }
     ],
     "beforeAfter": []
   }

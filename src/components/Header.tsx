@@ -65,7 +65,7 @@ export async function Header({ locale }: { locale: Locale }) {
 
           <div className="flex items-center gap-2">
             <LanguageSwitcher />
-            <Link href={lp(locale, "/contact")} className="btn-primary hidden min-h-10 px-5 py-2 lg:inline-flex">
+            <Link href={lp(locale, "/contact")} className="btn-primary hidden min-h-10 px-5 py-2 lg:inline-flex" data-magnetic>
               {t("startProject")}
             </Link>
             <MobileMenu items={items}>

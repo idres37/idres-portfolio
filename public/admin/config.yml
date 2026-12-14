@@ -254,6 +254,25 @@ collections:
             fields:
               - { name: name, label: Name, widget: string }
               - { name: level, label: Level, widget: object, fields: *loc }
+          - name: experience
+            label: "أين عملت / Where I've worked"
+            widget: object
+            required: false
+            fields:
+              - { name: organizations, label: "المنظمات / Organizations", widget: list }
+              - name: companies
+                label: "الشركات والوكالات / Companies & agencies"
+                widget: list
+                fields:
+                  - { name: name, label: "الاسم / Name", widget: object, fields: [{ name: ar, label: "AR", widget: string }, { name: en, label: "EN", widget: string }] }
+                  - { name: role, label: "ماذا عملت / What I did", widget: object, fields: [{ name: ar, label: "AR", widget: text }, { name: en, label: "EN", widget: text }] }
+                  - { name: years, label: "السنوات / Years", widget: string, required: false }
+              - name: events
+                label: "فعاليات غطّيتها / Events covered"
+                widget: object
+                fields:
+                  - { name: ar, label: "AR", widget: list }
+                  - { name: en, label: "EN", widget: list }
           - name: hire
             label: "Hire me page / CV"
             widget: object

@@ -15,6 +15,7 @@ import { PlaceholderNote } from "@/components/Section";
 import { BeforeAfter } from "@/components/client/BeforeAfter";
 import { Counter } from "@/components/client/Counter";
 import { VideoLightbox } from "@/components/client/VideoLightbox";
+import { SplitWords } from "@/components/SplitWords";
 import { WhatsAppButton, WhatsAppContextSetter } from "@/components/client/WhatsApp";
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
@@ -99,7 +100,9 @@ export default async function ProjectPage({ params }: Props) {
           <span>{tw(p.category)}</span>
         </nav>
         <PlaceholderNote show={p.placeholder} text={t("placeholder")} />
-        <h1 className="h-display reveal max-w-5xl">{p.title}</h1>
+        <h1 className="h-display reveal max-w-5xl">
+          <SplitWords text={p.title} />
+        </h1>
         <p className="reveal mt-5 max-w-2xl text-lg text-muted">{p.summary}</p>
       </header>
 

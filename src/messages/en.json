@@ -159,7 +159,11 @@
     "tools": "Tools",
     "gear": "Gear",
     "gearLink": "See my full camera kit",
-    "bts": "Behind the scenes"
+    "bts": "Behind the scenes",
+    "experience": "Where I've worked",
+    "organizations": "Organizations",
+    "companies": "Companies & agencies",
+    "events": "Events covered"
   },
   "gear": {
     "title": "The kit",

@@ -24,7 +24,10 @@ export function ProjectCard({
   return (
     <TrackClick event="Project Click" props={{ project: project.slug, category: project.category }}>
       <Link href={lp(locale, `/work/${project.slug}`)} className="group block" data-category={project.category}>
-        <div className={`zoom-media lift relative overflow-hidden rounded-(--radius-card) bg-surface ${aspect}`}>
+        <div
+          className={`zoom-media lift relative overflow-hidden rounded-(--radius-card) bg-surface ${aspect}`}
+          data-cursor={locale === "ar" ? "شاهد" : "View"}
+        >
           <Picture src={project.cover} alt={project.coverAlt} sizes={sizes} fill priority={priority} />
           {project.previewVideo && <HoverPreview src={project.previewVideo} />}
           <span className="absolute start-3 top-3 rounded-full bg-bg/70 px-3 py-1 text-xs text-fg backdrop-blur">

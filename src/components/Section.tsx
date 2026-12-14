@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SplitWords } from "./SplitWords";
 import { Icon } from "./Icon";
 
 export function SectionHeading({
@@ -21,7 +22,7 @@ export function SectionHeading({
       <div className="max-w-2xl">
         {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
         <As id={id} className={As === "h1" ? "h-display" : "h-section"}>
-          {title}
+          <SplitWords text={title} />
         </As>
         {intro && <p className="mt-4 text-muted">{intro}</p>}
       </div>

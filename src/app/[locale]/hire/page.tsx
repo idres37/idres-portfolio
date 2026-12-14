@@ -14,6 +14,7 @@ import { VideoLightbox } from "@/components/client/VideoLightbox";
 import { WhatsAppButton, WhatsAppContextSetter } from "@/components/client/WhatsApp";
 import { Picture } from "@/components/Picture";
 import { isRealUrl } from "@/lib/social";
+import { SplitWords } from "@/components/SplitWords";
 import { StatsStrip } from "@/components/sections";
 
 type Props = { params: Promise<{ locale: Locale }> };
@@ -42,7 +43,9 @@ export default async function HirePage({ params }: Props) {
       <WhatsAppContextSetter ctx={{ type: "hire" }} />
       <section className="container-x pt-14 pb-16 sm:pt-20">
         <p className="eyebrow reveal">{t("eyebrow")}</p>
-        <h1 className="h-display reveal mt-4 max-w-4xl">{hire.headline[locale]}</h1>
+        <h1 className="h-display reveal mt-4 max-w-4xl">
+          <SplitWords text={hire.headline[locale]} />
+        </h1>
         <p className="reveal mt-6 max-w-2xl text-lg text-muted">{hire.summary[locale]}</p>
         <p className="reveal mt-3 max-w-2xl text-sm text-muted">{t("relocation")}</p>
 
