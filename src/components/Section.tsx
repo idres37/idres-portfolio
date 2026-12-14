@@ -27,7 +27,7 @@ export function SectionHeading({
       </div>
       {action && (
         <Link href={action.href} className="link-accent inline-flex shrink-0 items-center gap-2 text-sm">
-          {action.label} <Icon name="arrow" size={16} className="rtl:-scale-x-100" />
+          {action.label} <Icon name="arrow" size={16} className="nudge rtl:-scale-x-100" />
         </Link>
       )}
     </div>

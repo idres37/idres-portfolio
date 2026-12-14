@@ -13,6 +13,7 @@ import { TrackClick } from "@/components/client/TrackClick";
 import { VideoLightbox } from "@/components/client/VideoLightbox";
 import { WhatsAppButton, WhatsAppContextSetter } from "@/components/client/WhatsApp";
 import { Picture } from "@/components/Picture";
+import { isRealUrl } from "@/lib/social";
 import { StatsStrip } from "@/components/sections";
 
 type Props = { params: Promise<{ locale: Locale }> };
@@ -51,9 +52,11 @@ export default async function HirePage({ params }: Props) {
               <Icon name="download" size={18} /> {tc("downloadCv")}
             </a>
           </TrackClick>
-          <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-            <Icon name="linkedin" size={18} /> {t("linkedin")}
-          </a>
+          {isRealUrl(site.social.linkedin) && (
+            <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+              <Icon name="linkedin" size={18} /> {t("linkedin")}
+            </a>
+          )}
           <WhatsAppButton source="hire" ctx={{ type: "hire" }} variant="ghost" />
           <Link href={lp(locale, "/portfolio-pdf")} className="btn-ghost">
             {t("buildPdf")}

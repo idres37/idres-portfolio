@@ -61,9 +61,9 @@ collections:
             fields:
               - { name: instagram, label: "Instagram URL", widget: string }
               - { name: instagramHandle, label: "Instagram @handle", widget: string }
-              - { name: linkedin, label: "LinkedIn URL", widget: string }
-              - { name: behance, label: "Behance URL", widget: string }
-              - { name: youtube, label: "YouTube URL", widget: string }
+              - { name: linkedin, label: "LinkedIn URL", widget: string, required: false, hint: "اتركه فارغاً لإخفاء الأيقونة · Leave empty to hide the icon" }
+              - { name: behance, label: "Behance URL", widget: string, required: false, hint: "اتركه فارغاً لإخفاء الأيقونة · Leave empty to hide the icon" }
+              - { name: youtube, label: "YouTube URL", widget: string, required: false, hint: "اتركه فارغاً لإخفاء الأيقونة · Leave empty to hide the icon" }
           - name: location
             label: "الموقع / Location"
             widget: object

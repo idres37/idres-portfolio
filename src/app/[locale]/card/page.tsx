@@ -9,6 +9,7 @@ import { lp } from "@/lib/paths";
 import { absolute, pageMeta } from "@/lib/seo";
 import { Icon } from "@/components/Icon";
 import { Picture } from "@/components/Picture";
+import { socialLinks } from "@/lib/social";
 import { WhatsAppButton } from "@/components/client/WhatsApp";
 
 type Props = { params: Promise<{ locale: Locale }> };
@@ -38,9 +39,11 @@ export default async function CardPage({ params }: Props) {
   });
 
   const links = [
-    { href: site.social.instagram, icon: "instagram", label: `Instagram ${site.social.instagramHandle}` },
-    { href: site.social.linkedin, icon: "linkedin", label: "LinkedIn" },
-    { href: site.social.behance, icon: "behance", label: "Behance" },
+    ...socialLinks().map((l) => ({
+      href: l.href,
+      icon: l.key,
+      label: l.key === "instagram" ? `Instagram ${site.social.instagramHandle}` : l.label,
+    })),
     { href: `mailto:${site.contact.email}`, icon: "mail", label: site.contact.email },
   ];
 
@@ -66,7 +69,7 @@ export default async function CardPage({ params }: Props) {
           </a>
         ))}
         <Link href={lp(locale, "/work")} className="btn-ghost w-full">
-          {t("portfolio")} <Icon name="arrow" size={16} className="rtl:-scale-x-100" />
+          {t("portfolio")} <Icon name="arrow" size={16} className="nudge rtl:-scale-x-100" />
         </Link>
       </div>
 

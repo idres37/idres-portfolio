@@ -26,7 +26,7 @@ export default async function GearPage({ params }: Props) {
       <SectionHeading as="h1" title={t("title")} intro={t("intro")} />
       <ul className="grid gap-6 md:grid-cols-2">
         {gear.map((g, i) => (
-          <li key={g.name} className="reveal card overflow-hidden" style={{ ["--reveal-delay" as string]: `${(i % 2) * 80}ms` }}>
+          <li key={g.name} className="reveal card lift-card overflow-hidden" style={{ ["--reveal-delay" as string]: `${(i % 2) * 80}ms` }}>
             <div className="zoom-media relative aspect-[4/3] overflow-hidden">
               <Picture src={g.image} alt={g.name} sizes="(min-width: 768px) 50vw, 100vw" fill />
             </div>

@@ -5,13 +5,14 @@ import { usePathname } from "next/navigation";
 
 /**
  * One observer for the whole site: any element with class "reveal" fades/slides in
- * once when it enters the viewport. Without JS, content is simply visible.
+ * once when it enters the viewport (only fades with reduced motion). Without JS, content is simply visible.
  */
 export function RevealObserver() {
   const pathname = usePathname();
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>(".reveal:not(.is-visible)"));
-    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // With reduced motion the CSS turns the slide into a plain fade, so keep observing.
+    if (!("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("is-visible"));
       return;
     }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/config/site";
 import { locales, type Locale } from "@/i18n/routing";
+import { socialUrls } from "./social";
 import { lp } from "./paths";
 
 export const absolute = (path: string) => new URL(path, site.url).toString();
@@ -68,7 +69,7 @@ export function personLd(locale: Locale) {
     homeLocation: { "@type": "Place", name: "Al-Bayda, Libya" },
     knowsLanguage: ["ar", "en"],
     knowsAbout: ["Photography", "Videography", "Video editing", "Graphic design", "Social media reels", "Branding"],
-    sameAs: [site.social.instagram, site.social.linkedin, site.social.behance, site.social.youtube],
+    sameAs: socialUrls(),
   };
 }
 
@@ -95,7 +96,7 @@ export function localBusinessLd(locale: Locale) {
       { "@type": "City", name: "Al-Bayda" },
       { "@type": "Country", name: "Libya" },
     ],
-    sameAs: [site.social.instagram, site.social.linkedin, site.social.behance],
+    sameAs: socialUrls(),
   };
 }
 

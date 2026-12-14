@@ -4,32 +4,7 @@ import { site } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 import { lp, nav } from "@/lib/paths";
 import { Icon } from "./Icon";
-
-export function SocialLinks({ className = "", size = 20 }: { className?: string; size?: number }) {
-  const links = [
-    { href: site.social.instagram, icon: "instagram", label: "Instagram" },
-    { href: site.social.linkedin, icon: "linkedin", label: "LinkedIn" },
-    { href: site.social.behance, icon: "behance", label: "Behance" },
-    { href: site.social.youtube, icon: "youtube", label: "YouTube" },
-  ];
-  return (
-    <ul className={`flex items-center gap-2 ${className}`}>
-      {links.map((l) => (
-        <li key={l.label}>
-          <a
-            href={l.href}
-            target="_blank"
-            rel="noopener noreferrer me"
-            aria-label={l.label}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-fg/40 hover:text-fg"
-          >
-            <Icon name={l.icon} size={size} />
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
+import { SocialLinks } from "./SocialLinks";
 
 export async function Footer({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "footer" });
@@ -41,7 +16,7 @@ export async function Footer({ locale }: { locale: Locale }) {
         <div>
           <p className="text-lg font-semibold">{site.name[locale]}</p>
           <p className="mt-2 max-w-sm text-sm text-muted">{t("builtFor")}</p>
-          <SocialLinks className="mt-6" />
+          <SocialLinks className="mt-6" label={tn("socials")} />
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-2 text-sm">
           {nav.map((n) => (

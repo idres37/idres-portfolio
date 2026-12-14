@@ -41,7 +41,7 @@ export default async function ServicesPage({ params }: Props) {
         <SectionHeading as="h1" title={t("title")} intro={t("intro")} />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {services.map((s) => (
-            <li key={s.id} id={s.id} className="reveal card scroll-mt-28 p-6">
+            <li key={s.id} id={s.id} className="reveal card lift-card scroll-mt-28 p-6">
               <Icon name={s.icon} size={26} className="text-accent" />
               <h2 className="mt-4 text-lg">{s.title[locale]}</h2>
               <p className="mt-2 text-sm text-muted">{s.description[locale]}</p>
@@ -56,7 +56,7 @@ export default async function ServicesPage({ params }: Props) {
           {packages.map((p) => (
             <li
               key={p.id}
-              className={`reveal card relative flex flex-col p-7 ${p.highlight ? "border-accent/60" : ""}`}
+              className={`reveal card lift-card relative flex flex-col p-7 ${p.highlight ? "border-accent/60" : ""}`}
               data-testid={`package-${p.id}`}
             >
               {p.highlight && (

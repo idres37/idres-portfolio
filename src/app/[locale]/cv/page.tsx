@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { site } from "@/config/site";
 import { getAbout, getGear, getProjects } from "@/lib/content";
+import { isRealUrl } from "@/lib/social";
 import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: Locale }> };
@@ -38,7 +39,7 @@ export default async function CvPage({ params }: Props) {
         <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted" dir="ltr">
           <span>{site.contact.phoneDisplay}</span>
           <span>{site.contact.email}</span>
-          <span>{site.social.linkedin.replace(/^https?:\/\/(www\.)?/, "")}</span>
+          {isRealUrl(site.social.linkedin) && <span>{site.social.linkedin.replace(/^https?:\/\/(www\.)?/, "")}</span>}
           <span>{site.url.replace(/^https?:\/\//, "")}</span>
           <span>{site.location.primary[locale]}</span>
         </p>

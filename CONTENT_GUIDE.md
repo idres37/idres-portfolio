@@ -116,6 +116,7 @@ Captions (`.vtt`) and chapters work for MP4 files. Chapters also work for YouTub
 | Gear page | `content/gear.json` | Images in `public/uploads/gear/` |
 | Journal and behind the scenes | `content/journal/<slug>.json` | `"bts": true` also shows the post on the About page. |
 | Contact details, availability, socials, stats | `content/settings.json` | Dashboard → الإعدادات / Settings → Contact, availability & numbers. |
+| Social icons (top bar, footer, menu, card) | `content/settings.json` → `social` | An icon appears as soon as its link is filled in and hides when the field is empty or still a placeholder. Order: Instagram, YouTube, Behance, LinkedIn. |
 
 ### CV PDF
 

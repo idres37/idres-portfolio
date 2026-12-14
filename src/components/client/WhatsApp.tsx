@@ -28,7 +28,7 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => track("WhatsApp Click", { source: "float", context: ctx.type })}
-      className="fixed bottom-5 end-5 z-40 inline-flex h-14 items-center gap-2 rounded-full bg-accent ps-4 pe-5 text-on-accent shadow-[0_10px_30px_-10px_rgb(224_168_79/0.6)] transition-transform duration-200 hover:scale-[1.03] active:scale-95 no-print"
+      className="fixed bottom-5 end-5 z-40 inline-flex h-14 items-center gap-2 rounded-full bg-accent ps-4 pe-5 text-on-accent shadow-[0_12px_30px_-12px_rgb(20_20_22/0.5)] transition-transform duration-200 hover:scale-[1.03] active:scale-95 no-print float-in"
       aria-label={t("whatsapp")}
     >
       <Icon name="whatsapp" size={24} />

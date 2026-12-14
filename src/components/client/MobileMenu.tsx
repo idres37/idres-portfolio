@@ -56,14 +56,15 @@ export function MobileMenu({ items, children }: { items: Item[]; children?: Reac
             </button>
           </div>
           <nav aria-label={t("menu")} className="mt-8 flex flex-col">
-            {items.map((it) => {
+            {items.map((it, i) => {
               const active = pathname?.startsWith(it.href);
               return (
                 <a
                   key={it.href}
                   href={it.href}
                   aria-current={active ? "page" : undefined}
-                  className={`border-b border-line py-4 text-2xl ${active ? "text-accent" : ""}`}
+                  style={{ ["--i" as string]: i }}
+                  className={`menu-link border-b border-line py-4 text-2xl ${active ? "text-accent" : ""}`}
                 >
                   {it.label}
                 </a>

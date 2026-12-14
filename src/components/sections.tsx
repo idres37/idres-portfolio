@@ -29,17 +29,17 @@ export async function Hero({ locale }: { locale: Locale }) {
       <div className="relative grid overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#ececee] to-[#dcdce0] lg:min-h-[min(78svh,720px)] lg:grid-cols-[1.1fr_1fr]">
         {/* Copy */}
         <div className="relative z-10 flex flex-col justify-center px-6 pb-4 pt-12 sm:px-12 sm:pt-16 lg:py-16 lg:ps-16">
-          <p className="eyebrow reveal">{t("eyebrow")}</p>
-          <h1 className="h-display reveal mt-5 lg:text-[clamp(3rem,4.6vw,4.5rem)]" style={{ ["--reveal-delay" as string]: "80ms" }}>
-            <span className="block">{t("headline1")}</span>
-            <span className="block text-soft">{t("headline2")}</span>
+          <p className="eyebrow intro" style={{ ["--d" as string]: "60ms" }}>{t("eyebrow")}</p>
+          <h1 className="h-display mt-5 lg:text-[clamp(3rem,4.6vw,4.5rem)]">
+            <span className="intro block" style={{ ["--d" as string]: "140ms" }}>{t("headline1")}</span>
+            <span className="intro block text-soft" style={{ ["--d" as string]: "260ms" }}>{t("headline2")}</span>
           </h1>
-          <p className="reveal mt-6 max-w-md text-base text-muted sm:text-lg" style={{ ["--reveal-delay" as string]: "160ms" }}>
+          <p className="intro mt-6 max-w-md text-base text-muted sm:text-lg" style={{ ["--d" as string]: "380ms" }}>
             {t("sub")}
           </p>
-          <div className="reveal mt-8 flex flex-wrap gap-3" style={{ ["--reveal-delay" as string]: "240ms" }}>
+          <div className="intro mt-8 flex flex-wrap gap-3" style={{ ["--d" as string]: "480ms" }}>
             <Link href={lp(locale, "/work")} className="btn-primary">
-              {tc("viewWork")} <Icon name="arrow" size={16} className="rtl:-scale-x-100" />
+              {tc("viewWork")} <Icon name="arrow" size={16} className="nudge rtl:-scale-x-100" />
             </Link>
             <WhatsAppButton source="hero" variant="ghost" />
             {site.showreel.youtubeId && (
@@ -54,7 +54,7 @@ export async function Hero({ locale }: { locale: Locale }) {
               </VideoLightbox>
             )}
           </div>
-          <dl className="reveal mt-10 flex gap-8 sm:gap-12" style={{ ["--reveal-delay" as string]: "320ms" }}>
+          <dl className="intro mt-10 flex gap-8 sm:gap-12" style={{ ["--d" as string]: "580ms" }}>
             {stats.map((it) => (
               <div key={it.label} className="flex flex-col-reverse gap-1">
                 <dt className="text-xs text-muted sm:text-sm">{it.label}</dt>
@@ -67,8 +67,8 @@ export async function Hero({ locale }: { locale: Locale }) {
         </div>
 
         {/* Portrait — multiply blends the photo's white backdrop into the card */}
-        <div className="relative min-h-[440px] sm:min-h-[560px] lg:min-h-0">
-          <div className="absolute inset-0 mix-blend-multiply lg:[mask-image:linear-gradient(to_right,transparent,black_22%)] lg:rtl:[mask-image:linear-gradient(to_left,transparent,black_22%)]">
+        <div className="relative min-h-[440px] overflow-hidden sm:min-h-[560px] lg:min-h-0">
+          <div className="intro-zoom absolute inset-0 mix-blend-multiply lg:[mask-image:linear-gradient(to_right,transparent,black_22%)] lg:rtl:[mask-image:linear-gradient(to_left,transparent,black_22%)]">
             <Picture
               src={about.portrait}
               alt={about.portraitAlt[locale]}
@@ -80,7 +80,8 @@ export async function Hero({ locale }: { locale: Locale }) {
           </div>
           <Link
             href={lp(locale, "/contact")}
-            className="glass group absolute inset-x-4 bottom-4 flex items-center gap-4 p-4 transition-colors hover:bg-fg/70 sm:inset-x-auto sm:end-6 sm:bottom-6 sm:w-80 sm:p-5"
+            className="glass intro group absolute inset-x-4 bottom-4 flex items-center gap-4 p-4 transition-colors hover:bg-fg/70 sm:inset-x-auto sm:end-6 sm:bottom-6 sm:w-80 sm:p-5"
+            style={{ ["--d" as string]: "760ms" }}
           >
             <span className="min-w-0 flex-1">
               <span className="flex items-center gap-2 text-xs text-white/70">

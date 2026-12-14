@@ -6,6 +6,7 @@ import { getAbout, getProjects } from "@/lib/content";
 import { absolute } from "@/lib/seo";
 import { lp } from "@/lib/paths";
 import { imageUrl } from "@/components/Picture";
+import { isRealUrl } from "@/lib/social";
 import { PortfolioPdf, type PdfProject } from "@/components/client/PortfolioPdf";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -51,7 +52,12 @@ export default async function PortfolioPdfPage({ params }: { params: Promise<{ l
         header={{
           name: site.name[locale],
           headline: about.hire.headline[locale],
-          contact: [site.contact.phoneDisplay, site.contact.email, site.social.linkedin.replace(/^https?:\/\//, ""), site.url.replace(/^https?:\/\//, "")],
+          contact: [
+            site.contact.phoneDisplay,
+            site.contact.email,
+            ...(isRealUrl(site.social.linkedin) ? [site.social.linkedin.replace(/^https?:\/\//, "")] : []),
+            site.url.replace(/^https?:\/\//, ""),
+          ],
           site: site.url,
         }}
       />

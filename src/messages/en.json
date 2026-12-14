@@ -18,7 +18,9 @@
     "skip": "Skip to content",
     "switchTo": "العربية",
     "switchLabel": "Switch to Arabic",
-    "startProject": "Start a project"
+    "startProject": "Start a project",
+    "socials": "Social links",
+    "follow": "Follow"
   },
   "availability": {
     "available": "Available from {date}",

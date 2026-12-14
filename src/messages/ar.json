@@ -18,7 +18,9 @@
     "skip": "انتقل إلى المحتوى",
     "switchTo": "English",
     "switchLabel": "التبديل إلى الإنجليزية",
-    "startProject": "ابدأ مشروعك"
+    "startProject": "ابدأ مشروعك",
+    "socials": "روابط التواصل",
+    "follow": "تابعني"
   },
   "availability": {
     "available": "متاح من {date}",

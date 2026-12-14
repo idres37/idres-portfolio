@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/routing";
 import { site } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 import { AvailabilityBadge } from "@/components/AvailabilityBadge";
-import { SocialLinks } from "@/components/Footer";
+import { SocialLinks } from "@/components/SocialLinks";
 import { Icon } from "@/components/Icon";
 import { ContactForm } from "@/components/client/ContactForm";
 import { WhatsAppButton } from "@/components/client/WhatsApp";
