@@ -50,7 +50,7 @@ export default async function CardPage({ params }: Props) {
   return (
     <section className="container-x flex max-w-md flex-col items-center py-12 text-center">
       <span className="relative h-28 w-28 overflow-hidden rounded-full border border-line">
-        <Picture src={about.portrait} alt={about.portraitAlt[locale]} sizes="112px" fill priority />
+        <Picture src={about.portrait} alt={about.portraitAlt[locale]} sizes="112px" fill priority imgClassName="object-[50%_4%]" />
       </span>
       <h1 className="mt-5 text-2xl">{site.name[locale]}</h1>
       <p className="mt-1 text-sm text-muted">{th("eyebrow")}</p>
