@@ -1,9 +1,9 @@
 /* Service worker — offline-friendly pages, fast repeat visits.
- * - Static assets (/_next/static, /_img, fonts, icons): cache-first (they are fingerprinted / immutable)
+ * - Static assets (/_next/static, /_img, fonts, icons): cache-first (their file names carry a content hash)
  * - Pages: network-first, fall back to cache, then to /<locale>/offline/
  * - Never touches /api/*, /admin/*, forms, or cross-origin requests (YouTube, analytics…)
  */
-const VERSION = "v1";
+const VERSION = "v2"; // bump to make every visitor drop their cached images/pages
 const STATIC = `static-${VERSION}`;
 const PAGES = `pages-${VERSION}`;
 const PRECACHE = ["/ar/offline/", "/en/offline/", "/icons/icon.svg"];

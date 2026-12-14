@@ -2,7 +2,16 @@ import type { Metadata } from "next";
 import { site } from "@/config/site";
 import { locales, type Locale } from "@/i18n/routing";
 import { socialUrls } from "./social";
+import images from "@/generated/images.json";
 import { lp } from "./paths";
+
+/** URL of a processed JPEG (nearest available width), or the original file if it wasn't processed. */
+function generatedJpg(src: string, width: number) {
+  const e = (images as Record<string, { base: string; widths: number[] }>)[src];
+  if (!e) return src;
+  const w = e.widths.reduce((best, x) => (Math.abs(x - width) < Math.abs(best - width) ? x : best), e.widths[0]);
+  return `${e.base}-${w}.jpg`;
+}
 
 export const absolute = (path: string) => new URL(path, site.url).toString();
 
@@ -62,7 +71,7 @@ export function personLd(locale: Locale) {
     alternateName: site.name.ar,
     jobTitle: locale === "ar" ? "مصوّر وصانع فيديو ومصمم جرافيك" : "Photographer, Videographer & Graphic Designer",
     url: absolute(lp(locale)),
-    image: absolute("/_img/site/portrait-960.jpg"),
+    image: absolute(generatedJpg("/uploads/site/portrait.jpg", 960)),
     email: `mailto:${site.contact.email}`,
     telephone: site.contact.phoneDisplay,
     address: { "@type": "PostalAddress", addressLocality: "Benghazi", addressCountry: "LY" },
@@ -80,7 +89,7 @@ export function localBusinessLd(locale: Locale) {
     "@id": absolute("/#business"),
     name: locale === "ar" ? `${site.name.ar} — تصوير وإنتاج فيديو` : `${site.name.en} — Photography & Video Production`,
     url: absolute(lp(locale)),
-    image: absolute("/_img/site/showreel-poster-1600.jpg"),
+    image: absolute(generatedJpg("/uploads/site/showreel-poster.jpg", 1600)),
     telephone: site.contact.phoneDisplay,
     priceRange: "$$",
     founder: { "@id": absolute("/#person") },
